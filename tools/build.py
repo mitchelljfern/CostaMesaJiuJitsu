@@ -17,6 +17,7 @@ PHONE, PHONE_TEL, EMAIL = '949-556-1178', '+19495561178', 'info@costamesajiujits
 BOOK = 'https://eldojo.ossdojo.com/member'
 STRIPE_KIDS = 'https://buy.stripe.com/14A8wO9kZ0Kv40heN23Nm1X'   # Unlimited Kids checkout (same link as the Kids card in index.html)   # El Dojo member portal: booking, memberships, payments
 STRIPE_KIDS_12 = 'https://buy.stripe.com/28E7sKap3al5aoFbAQ3Nm20'  # Kids, 12 months paid in full
+STRIPE_KIDS_M2M = 'https://buy.stripe.com/4gM3cuap33WH54lcEU3Nm26'  # Kids, month-to-month (same link as the Kids card in index.html)
 
 index = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
 
@@ -246,7 +247,7 @@ cta_svgs = re.findall(r'<a class="tab[^"]*" href="[^"]+">(<svg.*?</svg>)', grab(
 NAV = [('Programs', '/#programs'), ('Schedule', '/#schedule'),
        ('Pricing', '/pricing/'), ('Kids', '/kids-jiu-jitsu/'), ('FAQ', '/#faq'), ('Contact', '/#contact')]
 
-QUICK_TABS = [('tab tab-primary', '/free-trial/', 'Free class'), ('tab', '/#schedule', 'Schedule'),
+QUICK_TABS = [('tab tab-primary', '/free-trial/', '3 days free'), ('tab', '/#schedule', 'Schedule'),
               ('tab', '/pricing/', 'Pricing'), ('tab', '/#programs', 'Programs')]
 
 def quick_tabs(active_tab):
@@ -267,7 +268,7 @@ def header(active):
       {header_socials}
       {theme_btn}
       {account_btn}
-      <a class="btn btn-primary header-cta" href="/free-trial/">Try a free class</a>
+      <a class="btn btn-primary header-cta" href="/free-trial/">Try 3 days free</a>
       <button class="menu-btn" type="button" id="menuOpen" aria-expanded="false" aria-controls="menu">
       Menu
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -298,7 +299,7 @@ def header(active):
     <li><a href="/#contact">Contact <span>→</span></a></li>
   </ul>
   <div class="menu-actions">
-    <a class="btn btn-primary btn-block" href="/free-trial/">Try a free class</a>
+    <a class="btn btn-primary btn-block" href="/free-trial/">Try 3 days free</a>
     <a class="btn btn-outline btn-block" href="/pricing/">See memberships</a>
     <p class="menu-phone">Questions? Call or text <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     {menu_socials}
@@ -458,7 +459,7 @@ mat_bg = '<div class="mat-bg" aria-hidden="true"><picture><source media="(max-wi
 
 # ================================================================ /free-trial/
 ft_faq = [
-    ("Is the free class really free?", "Yes. One class, any program, no card required and no pressure to join."),
+    ("Is the 3-day pass really free?", "Yes. Three days of classes, kids or adults, with no pressure to join. Your 3 days start the day you sign up. Use the form and you do not need a card."),
     ("Do I need any experience?", "No. Most of our students started with zero experience, and the coaches walk you through everything."),
     ("What should I wear?", "Athletic clothes with no zippers, buttons or pockets. A rash guard and shorts work great. Bring a water bottle."),
     ("How old do kids need to be?", "Little Ninjas starts at age 4. Youth Jiu Jitsu is ages 7 to 12. Teens 13 and up train in the adult classes."),
@@ -470,10 +471,10 @@ ft_body = f'''<section class="page-hero">
     <div class="page-hero-copy">
       {crumbs('Free trial')}
       <p class="kicker">Free trial<span class="tiny-star" aria-hidden="true"></span>Costa Mesa, CA</p>
-      <h1 class="display h1">Your first class is <em>free</em></h1>
+      <h1 class="display h1">Your first 3 days are <em>free</em></h1>
       <p class="lead">Whether you're a beginner, an experienced practitioner, or someone seeking a fun way to stay active, our gym offers options for everyone.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#book">Book my free class</a>
+        <a class="btn btn-primary" href="#book">Get my free 3-day pass</a>
         <a class="btn btn-outline" href="/#schedule">See the schedule</a>
       </div>
       <p class="kicker">No card<span class="tiny-star" aria-hidden="true"></span>No contract<span class="tiny-star" aria-hidden="true"></span>Kids and adults</p>
@@ -486,7 +487,7 @@ ft_body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="cards3">
       <div class="info-card reveal"><span class="num">01</span><h3>Small class sizes</h3><p>Get more one-on-one attention from coaches in a focused, supportive learning environment where you're never just a number.</p></div>
-      <div class="info-card reveal"><span class="num">02</span><h3>Risk-free trial</h3><p>Try any class for free. No pressure, no contracts, just a chance to experience what makes our community so special.</p></div>
+      <div class="info-card reveal"><span class="num">02</span><h3>Risk-free trial</h3><p>Try any class free for 3 days. No pressure, no contracts, just a chance to experience what makes our community so special.</p></div>
       <div class="info-card reveal"><span class="num">03</span><h3>Family-friendly culture</h3><p>Our gym is built on a welcoming, ego-free atmosphere where parents, kids, and adults of all skill levels train and grow together.</p></div>
     </div>
   </div>
@@ -498,8 +499,8 @@ ft_body = f'''<section class="page-hero">
     <div class="form-grid">
       <div class="form-side">
         <p class="kicker">Free trial sign up</p>
-        <h2 class="display h2">Pick your class</h2>
-        <p class="lead">Show up 10 minutes early and we will take it from there.</p>
+        <h2 class="display h2">Pick your first class</h2>
+        <p class="lead">Your 3 days start the day you sign up. Show up 10 minutes early and we will take it from there.</p>
         {checks(["Any program, kids or adults", "Small classes, so coaches actually know your name", "Gear available in adult and kid sizes if you need it", "Parents welcome to watch from the mat edge"])}
         <p class="form-fine">Prefer to talk to a person? Call or text <a href="tel:{PHONE_TEL}" style="color:var(--fg)">{PHONE}</a>.</p>
       </div>
@@ -516,20 +517,20 @@ ft_body = f'''<section class="page-hero">
   </div>
 </section>'''
 w('free-trial/index.html', page(
-    'Free Jiu Jitsu Class in Costa Mesa | Costa Mesa Jiu Jitsu',
-    'Try your first jiu jitsu class free at Costa Mesa Jiu Jitsu on Newport Blvd. Kids from age 4 and adults, Gi and NoGi. No experience, no card, no contract.',
+    'Free 3-Day Jiu Jitsu Pass in Costa Mesa | Costa Mesa Jiu Jitsu',
+    'Try jiu jitsu free for 3 days at Costa Mesa Jiu Jitsu on Newport Blvd. Kids from age 4 and adults, Gi and NoGi. No experience, no card, no contract.',
     '/free-trial/', ft_body, active_tab='/free-trial/',
-    og_title='Your First Jiu Jitsu Class Is Free | Costa Mesa Jiu Jitsu',
+    og_title='Your First 3 Days of Jiu Jitsu Are Free | Costa Mesa Jiu Jitsu',
     ld=[ORG, crumbs_ld('Free trial', '/free-trial/'), faq_ld(ft_faq)]))
 
 # ================================================================ /pricing/
 pricing_sec = grab('<div class="plans has-grip">', '<p class="plans-all">')[:-len('<p class="plans-all">')]
 pricing_sec = pricing_sec.replace('href="#free-class"', 'href="/free-trial/"').replace('src="photos/', 'src="/photos/')
 pr_faq = [
-    ("Are there contracts?", "You choose. Save with a 12-month contract, or go month-to-month at a slightly higher rate. Month-to-month has no minimum. You can also pay the year up front and save 10% (Adult $2,040, Kids $1,930)."),
+    ("Are there contracts?", "You choose. Save with a 6-month commitment, or go month-to-month at a slightly higher rate. Month-to-month has no minimum. You can also pay the year up front and save 10% (Adult $2,040, Kids $1,930)."),
     ("Is there a class pack?", "Yes. The 10-class pack is $250, paid up front, for adults or kids. It is valid 90 days, nontransferable, and it does not auto-renew."),
     ("Is there a sign-up fee?", "No. You pay for the membership or pack you choose, and that's it."),
-    ("Can I try a class before I buy?", "Yes. Your first class is free, any program, kids or adults. <a href=\"/free-trial/\">Book your free class</a>."),
+    ("Can I try a class before I buy?", "Yes. Your first 3 days are free, kids or adults, starting the day you sign up. <a href=\"/free-trial/\">Get a free 3-day pass</a>."),
     ("How does the Family Add-On work?", "Add a second family member to any unlimited membership for $120 a month. Call or text 949-556-1178 or email info@costamesajiujitsu.com to set it up."),
     ("How much are private lessons?", "<a href=\"/private-lessons/\">Send a quick request</a> and Coach Tony will walk you through pricing before anything is booked. Lessons are for 1 to 4 people, and groups split the cost."),
 ]
@@ -537,9 +538,9 @@ pr_body = f'''<section class="page-hero">
   <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
     <div class="page-hero-copy">
       {crumbs('Pricing')}
-      <p class="kicker">Memberships<span class="tiny-star" aria-hidden="true"></span>12-month, month-to-month, prepay, or a class pack</p>
+      <p class="kicker">Memberships<span class="tiny-star" aria-hidden="true"></span>6-month, month-to-month, prepay, or a class pack</p>
       <h1 class="display h1">Simple <em>pricing</em></h1>
-      <p class="lead">Costa Mesa Jiu Jitsu membership options. Train unlimited, add a family member, or buy a 10-class pack. Your first class is always free.</p>
+      <p class="lead">Costa Mesa Jiu Jitsu membership options. Train unlimited, add a family member, or buy a 10-class pack. Your first 3 days are always free.</p>
     </div>
   </div>
 </section>
@@ -550,10 +551,10 @@ pr_body = f'''<section class="page-hero">
     <div class="split2" style="margin-top:20px">
       <div class="panel reveal">
         <span class="plan-for">Not sure yet?</span>
-        <div class="plan-name">Your First Class</div>
+        <div class="plan-name">3-Day Pass</div>
         <div class="plan-price"><b>Free</b><span>no card required</span></div>
-        <p>Try any adult or kids class before you join. No experience needed and no pressure to sign up.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="/free-trial/">Book a free class</a></div>
+        <p>Try adult or kids classes for 3 days before you join. No experience needed and no pressure to sign up.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="/free-trial/">Get a free 3-day pass</a></div>
       </div>
       <div class="panel reveal">
         <span class="plan-for">Solo or small group</span>
@@ -573,17 +574,17 @@ pr_body = f'''<section class="page-hero">
 {faq_html(pr_faq)}
   </div>
 </section>'''
-offers = [("Unlimited Adult Jiu Jitsu, 12-month contract", "189", "month"),
+offers = [("Unlimited Adult Jiu Jitsu, 6-month commitment", "189", "month"),
           ("Unlimited Adult Jiu Jitsu, month-to-month", "229", "month"),
           ("Unlimited Adult Jiu Jitsu, 12 months paid in full", "2040", "12 months"),
-          ("Unlimited Kids Jiu Jitsu, 12-month contract", "179", "month"),
+          ("Unlimited Kids Jiu Jitsu, 6-month commitment", "179", "month"),
           ("Unlimited Kids Jiu Jitsu, month-to-month", "219", "month"),
           ("Unlimited Kids Jiu Jitsu, 12 months paid in full", "1930", "12 months"),
           ("Family Add-On", "120", "month"),
           ("10-Class Pack", "250", None)]
 w('pricing/index.html', page(
     'Jiu Jitsu Membership Pricing | Costa Mesa Jiu Jitsu',
-    'Unlimited adult jiu jitsu $189/month on a 12-month contract or $229/month month-to-month. Pay the year up front for $2,040. Unlimited kids $179/month on a 12-month contract or $219/month month-to-month. Pay the year up front for $1,930. 10-class pack $250, valid 90 days. Family add-on $120. Month-to-month has no minimum. Costa Mesa, CA.',
+    'Unlimited adult jiu jitsu $189/month with a 6-month commitment or $229/month month-to-month. Pay the year up front for $2,040. Unlimited kids $179/month with a 6-month commitment or $219/month month-to-month. Pay the year up front for $1,930. 10-class pack $250, valid 90 days. Family add-on $120. Month-to-month has no minimum. Costa Mesa, CA.',
     '/pricing/', pr_body, active_nav='/pricing/', active_tab='/pricing/',
     ld=[ORG, crumbs_ld('Pricing', '/pricing/'), faq_ld(pr_faq),
         {"@type": "OfferCatalog", "name": "Costa Mesa Jiu Jitsu memberships", "itemListElement": [
@@ -618,10 +619,10 @@ BRADY_FORM = r'''<section class="section form-band" id="request">
 BRADY_CTA = r'''<section class="section form-band">
   <div class="wrap cta-band">
     <p class="kicker">Train at Costa Mesa Jiu Jitsu</p>
-    <h2 class="display h2">Your first class is free</h2>
+    <h2 class="display h2">Your first 3 days are free</h2>
     <p class="lead" style="margin-inline:auto">Kids and adults, Gi and NoGi, with black belt coaching in Costa Mesa.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/free-trial/">Book my free class</a>
+      <a class="btn btn-primary" href="/free-trial/">Get my free 3-day pass</a>
       <a class="btn btn-outline" href="/#schedule">See the schedule</a>
     </div>
   </div>
@@ -703,8 +704,8 @@ bf_body = f'''<section class="page-hero">
       <h1 class="display h1">Coach <em>Brady Fink</em></h1>
       <p class="lead">Brady Fink is a Brazilian Jiu Jitsu Black Belt &amp; Martial Artist with over two decades of experience in competing in Brazilian Jiu Jitsu, MMA, and coaching at the highest levels of the sport.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{'#request' if BRADY_PRIVATES else '/free-trial/'}">{'Book a private with Brady' if BRADY_PRIVATES else 'Try a class free'}</a>
-        <a class="btn btn-outline" href="{'/free-trial/' if BRADY_PRIVATES else '/#schedule'}">{'Try a class free' if BRADY_PRIVATES else 'See the schedule'}</a>
+        <a class="btn btn-primary" href="{'#request' if BRADY_PRIVATES else '/free-trial/'}">{'Book a private with Brady' if BRADY_PRIVATES else 'Try 3 days free'}</a>
+        <a class="btn btn-outline" href="{'/free-trial/' if BRADY_PRIVATES else '/#schedule'}">{'Try 3 days free' if BRADY_PRIVATES else 'See the schedule'}</a>
       </div>
     </div>
     <div class="page-hero-media"><img src="/photos/brady-coaching.webp" width="900" height="1125" alt="Coach Brady Fink teaching a clinch position at Costa Mesa Jiu Jitsu" fetchpriority="high" decoding="async"></div>
@@ -723,7 +724,7 @@ bf_body = f'''<section class="page-hero">
       <div class="panel reveal">
         <p class="kicker">At a glance</p>
         {checks(["Brazilian Jiu Jitsu black belt", "20+ years competing in BJJ and MMA", "Coached former UFC Middleweight Champion Michael Bisping"] + (["Private lessons for kids and adults, any level"] if BRADY_PRIVATES else []))}
-        <a class="btn btn-primary" href="{'#request' if BRADY_PRIVATES else '/free-trial/'}">{'Request a private lesson' if BRADY_PRIVATES else 'Try a class free'}</a>
+        <a class="btn btn-primary" href="{'#request' if BRADY_PRIVATES else '/free-trial/'}">{'Request a private lesson' if BRADY_PRIVATES else 'Try 3 days free'}</a>
       </div>
     </div>
     <div class="gallery" style="margin-top:28px">
@@ -754,13 +755,13 @@ kid_form = kid_form[:kid_form.index('<optgroup label="Adults"')] + kid_form[kid_
 kid_form = kid_form.replace('<label for="age">Who is the class for?</label>', '<label for="age">How old is your child?</label>')
 kids_faq = [
     ("How old do kids need to be?", "Little Ninjas starts at age 4 and runs through 6. Youth Jiu Jitsu is ages 7 to 12. Teens 13 and up train in the adult classes."),
-    ("What should my child wear?", "Athletic clothes with no zippers, buttons or pockets, and a water bottle. Gi classes use a kimono, which we sell in kid sizes, but athletic clothes are fine for the free class."),
+    ("What should my child wear?", "Athletic clothes with no zippers, buttons or pockets, and a water bottle. Gi classes use a kimono, which we sell in kid sizes, but athletic clothes are fine for the free 3 days."),
     ("Can parents watch?", "Yes. Parents are welcome to watch from the edge of the mat."),
     ("Is jiu jitsu safe for kids?", "Jiu jitsu is a grappling art, so there is no striking in our kids classes. Kids learn to tap, keep good posture and protect their training partners from day one, with coaches watching every pairing."),
     ("How often should my child train?", "Two or three classes a week is a great pace for most kids. The Unlimited Kids membership covers classes five days a week."),
     ("Do kids have to compete?", "No. Competing is totally optional. Kids who want to can train for local tournaments, and we post upcoming events on our <a href=\"/upcoming-tournaments/\">tournaments page</a>."),
     ("Do you work with homeschool families?", "Yes. We partner with iLEAD, Sage Oak and Cabrillo Point Academy, so homeschool families can often use approved education funds for classes."),
-    ("How much does it cost?", "The first class is free. Unlimited Kids is $179 a month on a 12-month contract, or $219 a month month-to-month. Month-to-month has no minimum. Pay the year up front and save 10%: $1,930. A 10-class pack is $250, paid up front, valid 90 days, nontransferable, and it does not auto-renew. You can add a second family member for $120 a month."),
+    ("How much does it cost?", "The first 3 days are free. Unlimited Kids is $179 a month with a 6-month commitment, or $219 a month month-to-month. Month-to-month has no minimum. Pay the year up front and save 10%: $1,930. A 10-class pack is $250, paid up front, valid 90 days, nontransferable, and it does not auto-renew. You can add a second family member for $120 a month."),
 ]
 kids_body = f'''<section class="page-hero">
   <div class="wrap">
@@ -770,10 +771,10 @@ kids_body = f'''<section class="page-hero">
       <h1 class="display h1">Kids <em>Jiu Jitsu</em></h1>
       <p class="lead">Confidence that lasts longer than a trophy. Our kids program is built around three things: staying safe, staying calm, and treating people well.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#book">Book a free kids class</a>
+        <a class="btn btn-primary" href="#book">Try 3 days free</a>
         <a class="btn btn-outline" href="#programs">See class times</a>
       </div>
-      <p class="kicker">First class free<span class="tiny-star" aria-hidden="true"></span>12-month, month-to-month, or prepay<span class="tiny-star" aria-hidden="true"></span>Parents welcome to watch</p>
+      <p class="kicker">3 days free<span class="tiny-star" aria-hidden="true"></span>6-month, month-to-month, or prepay<span class="tiny-star" aria-hidden="true"></span>Parents welcome to watch</p>
     </div>
     <div class="page-hero-media"><img src="/photos/g-highfive.webp" width="800" height="800" alt="Two kids in white gis high-fiving at Costa Mesa Jiu Jitsu" fetchpriority="high" decoding="async"></div>
   </div>
@@ -803,9 +804,10 @@ kids_body = f'''<section class="page-hero">
       <div class="panel reveal">
         <span class="plan-for">Kids</span>
         <div class="plan-name">Unlimited Kids</div>
-        <div class="plan-price" style="display:block"><b>$179</b><span>/ month</span><span style="display:block;margin-top:8px">12-month contract, or $219/mo month-to-month</span><span style="display:block;margin-top:8px"><a href="{STRIPE_KIDS_12}" target="_blank" rel="noopener">Pay the year up front and save 10%: $1,930</a></span></div>
-        <p>Unlimited Little Ninjas or Youth Jiu Jitsu classes, five days a week.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="{STRIPE_KIDS}" target="_blank" rel="noopener">Sign up</a><a class="btn btn-ghost" href="#book">Try a class free</a></div>
+        <div class="plan-price" style="display:block"><b>$179</b><span>/ month</span><span style="display:block;margin-top:8px">6-month commitment</span></div>
+        <p>Unlimited Little Ninjas or Youth classes, five days a week.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="{STRIPE_KIDS}" target="_blank" rel="noopener">Sign up</a><a class="btn btn-ghost" href="{STRIPE_KIDS_M2M}" target="_blank" rel="noopener">Month-to-month $219</a></div>
+        <p class="form-fine" style="margin:0">Both start with 3 days free. Or <a href="{STRIPE_KIDS_12}" target="_blank" rel="noopener">prepay a year, save 10%</a>.</p>
       </div>
       <div class="panel reveal">
         <span class="plan-for">Families</span>
@@ -824,9 +826,9 @@ kids_body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="form-grid">
       <div class="form-side">
-        <p class="kicker">Free kids class</p>
-        <h2 class="display h2">Your child's first class is on us</h2>
-        <p class="lead">Pick a class, show up 10 minutes early, and we will take it from there. No card, no contract, no pressure.</p>
+        <p class="kicker">Free 3-day kids pass</p>
+        <h2 class="display h2">Your child's first 3 days are on us</h2>
+        <p class="lead">Pick a first class and come as often as you like for 3 days, starting the day you sign up. No card, no contract, no pressure.</p>
         {checks(["Little Ninjas (4 to 6) and Youth (7 to 12)", "Small classes, so coaches actually know your kid's name", "Kids gear available if you need it", "Parents welcome to watch from the mat edge"])}
         <p class="form-fine">Prefer to talk to a person? Call or text <a href="tel:{PHONE_TEL}" style="color:var(--fg)">{PHONE}</a>.</p>
       </div>
@@ -843,15 +845,15 @@ kids_body = f'''<section class="page-hero">
   </div>
 </section>'''
 w('kids-jiu-jitsu/index.html', page(
-    'Kids Jiu Jitsu in Costa Mesa | Ages 4 to 12 | Free Class',
-    'Kids jiu jitsu in Costa Mesa for ages 4 to 12. Little Ninjas and Youth classes build confidence, focus and bully-proof skills. Your first class is free.',
+    'Kids Jiu Jitsu in Costa Mesa | Ages 4 to 12 | 3 Days Free',
+    'Kids jiu jitsu in Costa Mesa for ages 4 to 12. Little Ninjas and Youth classes build confidence, focus and bully-proof skills. Try 3 days free.',
     '/kids-jiu-jitsu/', kids_body, active_nav='/kids-jiu-jitsu/',
-    og_title='Kids Jiu Jitsu in Costa Mesa | First Class Free',
+    og_title='Kids Jiu Jitsu in Costa Mesa | 3 Days Free',
     ld=[ORG, crumbs_ld('Kids jiu jitsu', '/kids-jiu-jitsu/'), faq_ld(kids_faq),
         {"@type": "Service", "name": "Kids Jiu Jitsu Classes", "serviceType": "Kids Brazilian Jiu Jitsu classes", "provider": {"@id": SITE + "/#gym"},
          "areaServed": "Costa Mesa, CA", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 12},
-         "offers": [{"@type": "Offer", "name": "Free trial class", "price": "0", "priceCurrency": "USD"},
-                    {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu", "price": "179", "priceCurrency": "USD"},
+         "offers": [{"@type": "Offer", "name": "Free 3-day pass", "price": "0", "priceCurrency": "USD"},
+                    {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, 6-month commitment", "price": "179", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, month-to-month", "price": "219", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, 12 months paid in full", "price": "1930", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "10-Class Pack", "price": "250", "priceCurrency": "USD"}]}]))

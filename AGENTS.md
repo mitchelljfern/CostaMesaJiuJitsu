@@ -71,7 +71,9 @@ Current schedule: Monday to Friday, Little Ninjas 4:15 PM, Youth 5:15 PM, Adults
 
 Current prices: Unlimited Adult $189/month, Unlimited Kids $179/month, Family Add-On $120/month, 10-Class Pack $250.
 
-The **Sign up** and **Buy a pack** buttons go to Stripe checkout links, one per plan. A Stripe link charges a fixed price, so a price change needs a new Stripe link from Mitchell or Tony. Never change a price on the site without the matching link. The Unlimited Kids link appears twice: on its card in `index.html` and as `STRIPE_KIDS` in `tools/build.py`.
+The **Sign up** and **Buy a pack** buttons go to Stripe checkout links, one per plan. A Stripe link charges a fixed price, so a price change needs a new Stripe link from Mitchell or Tony. Never change a price on the site without the matching link. The Unlimited Kids links appear twice: on the Kids card in `index.html` and as `STRIPE_KIDS` (6-month commitment), `STRIPE_KIDS_M2M` (month-to-month) and `STRIPE_KIDS_12` (year paid up front) in `tools/build.py`.
+
+Unlimited memberships are $189 (Adult) and $179 (Kids) a month with a 6-month commitment, or $229 and $219 month-to-month. Each card has a **Sign up** button (6-month) and a **Month-to-month** button. The free trial is a 3-day pass that starts the day someone signs up (it replaced the single free class in December 2026).
 
 ## Do not touch without asking Mitchell
 

@@ -807,7 +807,8 @@ kids_body = f'''<section class="page-hero">
         <div class="plan-price" style="display:block"><b>$179</b><span>/ month</span><span style="display:block;margin-top:8px">6-month commitment</span></div>
         <p>Unlimited Little Ninjas or Youth classes, five days a week.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="{STRIPE_KIDS}" target="_blank" rel="noopener">Sign up</a><a class="btn btn-ghost" href="{STRIPE_KIDS_M2M}" target="_blank" rel="noopener">Month-to-month $219</a></div>
-        <p class="form-fine" style="margin:0">Both start with 3 days free. Or <a href="{STRIPE_KIDS_12}" target="_blank" rel="noopener">prepay a year, save 10%</a>.</p>
+        <p class="form-fine" style="margin:0">Both start with 3 days free.</p>
+        <a class="link" href="{STRIPE_KIDS_12}" target="_blank" rel="noopener">Prepay &amp; Save 10% →</a>
       </div>
       <div class="panel reveal">
         <span class="plan-for">Families</span>

@@ -16,9 +16,8 @@
  *        Property: TURNSTILE_SECRET    Value: the Secret Key from Cloudflare Turnstile
  *      (Without it, the script still blocks spam using the other signals.)
  *   4. Optional: put an email address in ALERT_EMAIL below to get an email for every real lead.
- *   4b. Optional, client dashboard: to show real leads at dashboard.socialupgrades.com, add the script property
- *        Property: DASHBOARD_KEY    Value: the same key saved in Supabase as SITE_LEAD_KEY_CMJJ
- *      (Without it, nothing is sent to the dashboard. Spam is never sent.)
+ *      Real leads are also copied to the client dashboard at dashboard.socialupgrades.com (see sendToDashboard).
+ *      Nothing to set up for that: no key or password. Spam is never sent.
  *   5. Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  *      The URL stays the same, so the website needs no change.
  *      (First time ever: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.)
@@ -123,17 +122,18 @@ function verifyTurnstile(p) {
 /**
  * Copy a real lead to the Social Upgrades client dashboard. Runs after the lead is saved to the sheet,
  * and a problem here never stops the lead: the sheet, the alert email and HighLevel carry on as before.
+ * No password is involved. Each copy carries a one-time code, and the dashboard asks this script
+ * (doGet below) whether it really issued that code before it saves anything.
  */
 const DASHBOARD_URL = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/site-lead-intake';
 function sendToDashboard(p, classOrItem) {
   try {
-    const key = PropertiesService.getScriptProperties().getProperty('DASHBOARD_KEY');
-    if (!key) return;                           // not set up: skip
+    const code = Utilities.getUuid();
+    CacheService.getScriptCache().put('dash-' + code, '1', 300);
     UrlFetchApp.fetch(DASHBOARD_URL, {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-intake-key': key },
       payload: JSON.stringify({
-        client: 'cmjj', ts: Date.now(), form: p.form, name: p.name, phone: p.phone, email: p.email,
+        client: 'cmjj', code: code, ts: Date.now(), form: p.form, name: p.name, phone: p.phone, email: p.email,
         who: p.age || p.who, cls: classOrItem, when: p.when, goal: p.goal, coach: p.coach, heard: p.heard,
         page: p.page, utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign,
         utm_content: p.utm_content, utm_term: p.utm_term, referrer: p.referrer
@@ -154,7 +154,14 @@ function spamSheet() {
   return sh;
 }
 
-function doGet() {
+function doGet(e) {
+  const code = e && e.parameter && e.parameter.dash;
+  if (code) {                                   // the dashboard checking a one-time code (see sendToDashboard)
+    const cache = CacheService.getScriptCache();
+    const valid = cache.get('dash-' + code) === '1';
+    if (valid) cache.remove('dash-' + code);
+    return json({ ok: true, valid: valid });
+  }
   return json({ ok: true, message: 'CMJJ lead backup is running.' });
 }
 

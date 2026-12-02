@@ -16,6 +16,9 @@
  *        Property: TURNSTILE_SECRET    Value: the Secret Key from Cloudflare Turnstile
  *      (Without it, the script still blocks spam using the other signals.)
  *   4. Optional: put an email address in ALERT_EMAIL below to get an email for every real lead.
+ *   4b. Optional, client dashboard: to show real leads at dashboard.socialupgrades.com, add the script property
+ *        Property: DASHBOARD_KEY    Value: the same key saved in Supabase as SITE_LEAD_KEY_CMJJ
+ *      (Without it, nothing is sent to the dashboard. Spam is never sent.)
  *   5. Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  *      The URL stays the same, so the website needs no change.
  *      (First time ever: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.)
@@ -49,6 +52,7 @@ function doPost(e) {
       spamSheet().appendRow(row.concat([verdict.reasons.join(', ')]));
     } else {
       SpreadsheetApp.getActive().getSheetByName(SHEET_NAME).appendRow(row);
+      sendToDashboard(p, classOrItem);
       if (ALERT_EMAIL) {
         MailApp.sendEmail({
           to: ALERT_EMAIL,
@@ -114,6 +118,28 @@ function verifyTurnstile(p) {
   } catch (err) {
     return undefined;                           // Cloudflare unreachable: don't punish the visitor
   }
+}
+
+/**
+ * Copy a real lead to the Social Upgrades client dashboard. Runs after the lead is saved to the sheet,
+ * and a problem here never stops the lead: the sheet, the alert email and HighLevel carry on as before.
+ */
+const DASHBOARD_URL = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/site-lead-intake';
+function sendToDashboard(p, classOrItem) {
+  try {
+    const key = PropertiesService.getScriptProperties().getProperty('DASHBOARD_KEY');
+    if (!key) return;                           // not set up: skip
+    UrlFetchApp.fetch(DASHBOARD_URL, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-intake-key': key },
+      payload: JSON.stringify({
+        client: 'cmjj', ts: Date.now(), form: p.form, name: p.name, phone: p.phone, email: p.email,
+        who: p.age || p.who, cls: classOrItem, when: p.when, goal: p.goal, coach: p.coach, heard: p.heard,
+        page: p.page, utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign,
+        utm_content: p.utm_content, utm_term: p.utm_term, referrer: p.referrer
+      })
+    });
+  } catch (err) {}
 }
 
 function spamSheet() {

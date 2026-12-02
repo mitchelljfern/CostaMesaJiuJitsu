@@ -864,7 +864,7 @@ w('kids-jiu-jitsu/index.html', page(
 # Signed waivers go to the Google Apps Script (tools/google-sheet-backup.gs), which builds the PDF from the
 # frozen copy at /waiver/terms/<WAIVER_VERSION>.html and emails it. DRAFT pending attorney review.
 # Changing the agreement text? Bump WAIVER_VERSION (old versions stay published so old signatures still match).
-WAIVER_VERSION = '2026-11-22'
+WAIVER_VERSION = '2026-12-02'
 ENTITY_LEGAL = ''   # legal name of the company that owns the gym, e.g. 'Example Holdings LLC'. Shown in section 1.
 WAIVER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyZ0EI_Cq5wvFBlQ_vXDkqYB94jN8FJrmQJZ3XB3CKEXAgRZ8D8JnHimtU3FHQbKXPN/exec'
 _tools = os.path.dirname(os.path.abspath(__file__))

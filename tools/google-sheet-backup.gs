@@ -16,6 +16,8 @@
  *        Property: TURNSTILE_SECRET    Value: the Secret Key from Cloudflare Turnstile
  *      (Without it, the script still blocks spam using the other signals.)
  *   4. Optional: put an email address in ALERT_EMAIL below to get an email for every real lead.
+ *      Real leads are also copied to the client dashboard at dashboard.socialupgrades.com (see sendToDashboard).
+ *      Nothing to set up for that: no key or password. Spam is never sent.
  *   5. Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  *      The URL stays the same, so the website needs no change.
  *      (First time ever: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.)
@@ -49,6 +51,7 @@ function doPost(e) {
       spamSheet().appendRow(row.concat([verdict.reasons.join(', ')]));
     } else {
       SpreadsheetApp.getActive().getSheetByName(SHEET_NAME).appendRow(row);
+      sendToDashboard(p, classOrItem);
       if (ALERT_EMAIL) {
         MailApp.sendEmail({
           to: ALERT_EMAIL,
@@ -116,6 +119,29 @@ function verifyTurnstile(p) {
   }
 }
 
+/**
+ * Copy a real lead to the Social Upgrades client dashboard. Runs after the lead is saved to the sheet,
+ * and a problem here never stops the lead: the sheet, the alert email and HighLevel carry on as before.
+ * No password is involved. Each copy carries a one-time code, and the dashboard asks this script
+ * (doGet below) whether it really issued that code before it saves anything.
+ */
+const DASHBOARD_URL = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/site-lead-intake';
+function sendToDashboard(p, classOrItem) {
+  try {
+    const code = Utilities.getUuid();
+    CacheService.getScriptCache().put('dash-' + code, '1', 300);
+    UrlFetchApp.fetch(DASHBOARD_URL, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({
+        client: 'cmjj', code: code, ts: Date.now(), form: p.form, name: p.name, phone: p.phone, email: p.email,
+        who: p.age || p.who, cls: classOrItem, when: p.when, goal: p.goal, coach: p.coach, heard: p.heard,
+        page: p.page, utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign,
+        utm_content: p.utm_content, utm_term: p.utm_term, referrer: p.referrer
+      })
+    });
+  } catch (err) {}
+}
+
 function spamSheet() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(SPAM_SHEET);
@@ -128,7 +154,14 @@ function spamSheet() {
   return sh;
 }
 
-function doGet() {
+function doGet(e) {
+  const code = e && e.parameter && e.parameter.dash;
+  if (code) {                                   // the dashboard checking a one-time code (see sendToDashboard)
+    const cache = CacheService.getScriptCache();
+    const valid = cache.get('dash-' + code) === '1';
+    if (valid) cache.remove('dash-' + code);
+    return json({ ok: true, valid: valid });
+  }
   return json({ ok: true, message: 'CMJJ lead backup is running.' });
 }
 
@@ -185,7 +218,7 @@ function handleWaiver(p) {
     '.muted{color:#666}.box{border:2px solid #111;padding:8pt 10pt;margin:10pt 0}.w-warn{font-weight:bold;text-transform:uppercase}ul{margin:0 0 6pt 16pt;padding:0}p{margin:0 0 6pt}' +
     '</style></head><body>' +
     '<h1>Costa Mesa Jiu Jitsu: Signed Liability Waiver</h1>' +
-    '<p class="muted">2428 Newport Blvd, Costa Mesa, CA 92627 &middot; Confirmation ' + id + ' &middot; Agreement version ' + esc(version) + '</p>' +
+    '<p class="muted">2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627 &middot; Confirmation ' + id + ' &middot; Agreement version ' + esc(version) + '</p>' +
     '<h2>Signer and participants</h2><table>' +
     row('Signed by', esc(p.name)) + row('Signer date of birth', fmtDob(t(p.dob, 10))) + row('Email', esc(email)) + row('Phone', esc(p.phone)) +
     row('Waiver covers', esc(people.join(', '))) + (forKids ? row('Relationship to children', esc(p.relationship)) + kidsRows : '') +
@@ -232,7 +265,7 @@ function handleWaiver(p) {
       to: email,
       subject: 'Your Costa Mesa Jiu Jitsu waiver',
       htmlBody: '<p>Hi ' + esc(t(p.name).split(' ')[0]) + ',</p><p>Thanks for signing. Your waiver for ' + list + ' is on file, and a copy is attached for your records. ' +
-        'Confirmation number: ' + id + '.</p><p>See you on the mat!<br>Costa Mesa Jiu Jitsu<br>2428 Newport Blvd, Costa Mesa, CA 92627<br>949-556-1178</p>' +
+        'Confirmation number: ' + id + '.</p><p>See you on the mat!<br>Costa Mesa Jiu Jitsu<br>2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627<br>949-556-1178</p>' +
         '<p style="color:#666;font-size:12px">Questions, or want a paper copy? Reply to this email or write to info@costamesajiujitsu.com.</p>',
       attachments: [pdf],
       name: 'Costa Mesa Jiu Jitsu',

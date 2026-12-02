@@ -185,7 +185,7 @@ function handleWaiver(p) {
     '.muted{color:#666}.box{border:2px solid #111;padding:8pt 10pt;margin:10pt 0}.w-warn{font-weight:bold;text-transform:uppercase}ul{margin:0 0 6pt 16pt;padding:0}p{margin:0 0 6pt}' +
     '</style></head><body>' +
     '<h1>Costa Mesa Jiu Jitsu: Signed Liability Waiver</h1>' +
-    '<p class="muted">2428 Newport Blvd, Costa Mesa, CA 92627 &middot; Confirmation ' + id + ' &middot; Agreement version ' + esc(version) + '</p>' +
+    '<p class="muted">2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627 &middot; Confirmation ' + id + ' &middot; Agreement version ' + esc(version) + '</p>' +
     '<h2>Signer and participants</h2><table>' +
     row('Signed by', esc(p.name)) + row('Signer date of birth', fmtDob(t(p.dob, 10))) + row('Email', esc(email)) + row('Phone', esc(p.phone)) +
     row('Waiver covers', esc(people.join(', '))) + (forKids ? row('Relationship to children', esc(p.relationship)) + kidsRows : '') +
@@ -232,7 +232,7 @@ function handleWaiver(p) {
       to: email,
       subject: 'Your Costa Mesa Jiu Jitsu waiver',
       htmlBody: '<p>Hi ' + esc(t(p.name).split(' ')[0]) + ',</p><p>Thanks for signing. Your waiver for ' + list + ' is on file, and a copy is attached for your records. ' +
-        'Confirmation number: ' + id + '.</p><p>See you on the mat!<br>Costa Mesa Jiu Jitsu<br>2428 Newport Blvd, Costa Mesa, CA 92627<br>949-556-1178</p>' +
+        'Confirmation number: ' + id + '.</p><p>See you on the mat!<br>Costa Mesa Jiu Jitsu<br>2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627<br>949-556-1178</p>' +
         '<p style="color:#666;font-size:12px">Questions, or want a paper copy? Reply to this email or write to info@costamesajiujitsu.com.</p>',
       attachments: [pdf],
       name: 'Costa Mesa Jiu Jitsu',

@@ -275,7 +275,7 @@ html.phonefull .about { display: none; }
       <li>Tap the clock to start or pause.</li>
       <li>A 10 second Get Ready countdown runs before the first round. Tap Get Ready to turn it off.</li>
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
-      <li>A boxing bell starts and ends each round, soft pips count down the last 5 seconds, and a calm voice calls out "30 seconds" when there are 30 seconds left in the round.</li>
+      <li>A boxing bell starts and ends each round, soft pips count down the last 5 seconds, and a calm voice says "thirty" when there are 30 seconds left in the round.</li>
     </ul>
     <p>Want someone to roll with? Costa Mesa Jiu Jitsu has classes for adults and kids, all levels welcome.</p>
     <a class="cta" href="/free-trial/">Try 3 days free</a>
@@ -346,7 +346,7 @@ html.phonefull .about { display: none; }
       if ('speechSynthesis' in window) {
         try {
           speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance('Thirty seconds'); u.rate = 0.85; u.pitch = 1.05; u.volume = 0.75; u.lang = 'en-US';
+          var u = new SpeechSynthesisUtterance('Thirty'); u.rate = 0.8; u.pitch = 1.05; u.volume = 0.7; u.lang = 'en-US';
           var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)(US|GB|AU)/i.test(v.lang); });
           var soft = vs.filter(function (v) { return /Samantha|Ava|Allison|Susan|Karen|Moira|Serena|Google US English|Aria|Jenny|Zira/i.test(v.name); });
           if (soft.length || vs.length) u.voice = soft[0] || vs.filter(function (v) { return v.localService; })[0] || vs[0];

@@ -308,7 +308,7 @@ def header(active):
 '''
 
 FOOTER_LINKS = [('Member account', 'https://eldojo.ossdojo.com/member'), ('Home', '/'), ('Free trial', '/free-trial/'), ('Waiver', '/waiver/'), ('Pricing', '/pricing/'),
-                ('Kids jiu jitsu', '/kids-jiu-jitsu/'), ('Private lessons', '/private-lessons/'), ('Tournaments', '/upcoming-tournaments/'), ('Schedule', '/#schedule'),
+                ('Kids jiu jitsu', '/kids-jiu-jitsu/'), ('Private lessons', '/private-lessons/'), ('Tournaments', '/upcoming-tournaments/'), ('Round timer', '/timer/'), ('Schedule', '/#schedule'),
                 ('FAQ', '/#faq'), ('SMS terms', '/terms-of-service/'), ('Privacy', '/privacy-policy/')]
 
 def footer_links_html():
@@ -1000,7 +1000,7 @@ w('404.html', '''<!doctype html>
 ''')
 
 urls = [('/', '1.0', 'weekly'), ('/free-trial/', '0.9', 'monthly'), ('/kids-jiu-jitsu/', '0.9', 'monthly'),
-        ('/pricing/', '0.8', 'monthly'), ('/private-lessons/', '0.8', 'monthly'), ('/brady-fink/', '0.6', 'yearly'), ('/upcoming-tournaments/', '0.7', 'weekly'),
+        ('/pricing/', '0.8', 'monthly'), ('/private-lessons/', '0.8', 'monthly'), ('/brady-fink/', '0.6', 'yearly'), ('/upcoming-tournaments/', '0.7', 'weekly'), ('/timer/', '0.5', 'monthly'),
         ('/privacy-policy/', '0.2', 'yearly'), ('/terms-of-service/', '0.2', 'yearly')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u, p, c in urls) + '</urlset>\n'

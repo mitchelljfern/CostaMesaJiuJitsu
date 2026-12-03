@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Jiu Jitsu Round Timer | Costa Mesa Jiu Jitsu</title>
-<meta name="description" content="A free jiu jitsu round timer for your phone or gym TV. Rolling, drilling and situational presets, a 30 second call, 3 second countdown beeps and a mute button. From Costa Mesa Jiu Jitsu.">
+<meta name="description" content="A free jiu jitsu round timer for your phone or gym TV. Live rounds, drilling and situational presets, a 30 second call, 3 second countdown beeps and a mute button. From Costa Mesa Jiu Jitsu.">
 <link rel="canonical" href="https://costamesajiujitsu.com/timer/">
 <meta property="og:title" content="Free Jiu Jitsu Round Timer">
-<meta property="og:description" content="Rolling, drilling and situational rounds on your phone or gym TV. Free from Costa Mesa Jiu Jitsu.">
+<meta property="og:description" content="Live rounds, drilling and situationals on your phone or gym TV. Free from Costa Mesa Jiu Jitsu.">
 <meta property="og:url" content="https://costamesajiujitsu.com/timer/">
 <meta property="og:image" content="https://costamesajiujitsu.com/photos/brand/og-share-2026.jpg">
 <meta name="theme-color" content="#06090b">
@@ -67,7 +67,7 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .icon-btn[aria-pressed="true"] .on { display: block; }
 
 /* the big clock */
-.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; padding: 8px 0; }
+.stage { cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; padding: 8px 0; }
 .phase { font: 800 clamp(22px, min(4.2vw, 6vh), 64px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--phase); display: flex; align-items: center; gap: .45em; }
 .phase .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--phase); box-shadow: 0 0 0 .12em color-mix(in srgb, var(--phase) 30%, transparent); }
 .app[data-state="paused"] .phase .dot { animation: blink 1.2s steps(2, start) infinite; }
@@ -125,6 +125,10 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   .main-btns, .presets, .adjust { gap: 8px; }
   .btn, .preset, .adj, .adj button { min-height: 64px; height: 100%; }
   .adj { grid-template-columns: 44px 1fr 44px; }
+  .brand img { width: clamp(170px, 12vw, 280px); }
+  .top { align-items: flex-start; }
+  .clock { margin-top: 8px; }
+  .tools { margin-top: 4px; }
   .time { font-size: clamp(100px, min(31vw, 47vh), 760px); }
   .time.long { font-size: clamp(80px, min(24vw, 47vh), 760px); }
 }
@@ -194,11 +198,11 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     </div>
   </header>
 
-  <div class="stage">
+  <div class="stage" id="stage" title="Tap to start or pause">
     <div class="phase" id="phase"><span class="dot" aria-hidden="true"></span><span id="phaseText">Round 1</span></div>
     <div class="time" id="time" role="timer" aria-live="off">5:00</div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-    <p class="next" id="next">Press start when you are ready</p>
+    <p class="next" id="next">Tap the clock or press start</p>
   </div>
 
   <div class="controls">
@@ -211,7 +215,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       </button>
     </div>
     <div class="presets" role="group" aria-label="Presets">
-      <button class="preset" type="button" data-work="300" data-rest="60" aria-pressed="false"><b>Rolling</b><small>5:00 / 1:00</small></button>
+      <button class="preset" type="button" data-work="300" data-rest="60" aria-pressed="false"><b>Live Rounds</b><small>5:00 / 1:00</small></button>
       <button class="preset" type="button" data-work="60" data-rest="10" aria-pressed="false"><b>Drilling</b><small>1:00 / 0:10</small></button>
       <button class="preset" type="button" data-work="120" data-rest="30" aria-pressed="false"><b>Situationals</b><small>2:00 / 0:30</small></button>
     </div>
@@ -237,9 +241,10 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     <h1>Free jiu jitsu round timer</h1>
     <p>Put it on the gym TV or prop up your phone. It runs rounds and rest back to back until you stop it, and keeps the screen awake while it runs.</p>
     <ul>
-      <li><b>Rolling:</b> 5 minute rounds, 1 minute rest (the default)</li>
+      <li><b>Live Rounds:</b> 5 minute rounds, 1 minute rest (the default)</li>
       <li><b>Drilling:</b> 1 minute on, 10 seconds off</li>
       <li><b>Situationals:</b> 2 minutes on, 30 seconds rest</li>
+      <li>Tap the clock to start or pause.</li>
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
       <li>A bell starts each round, beeps count down the last 3 seconds, a buzzer ends it, and a voice calls out "30 seconds" when there are 30 seconds left in the round.</li>
     </ul>
@@ -271,7 +276,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 
   function fmt(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   function phaseLen() { return (phase === 'work' ? S.work : S.rest) * 1000; }
-  function workStep(dir) { var v = S.work; return (dir > 0 ? v >= 120 : v > 120) ? 30 : 15; }
+  // round time steps: 15 seconds under 1 minute, 30 seconds from 1 to 5 minutes, 1 minute above 5 minutes
+  function workStep(dir) { var v = dir > 0 ? S.work : S.work - 1; return v < 60 ? 15 : v < 300 ? 30 : 60; }
 
   // ---------- sound: generated tones, plus the phone or TV's own voice for "30 seconds"
   var ctx = null;
@@ -342,7 +348,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     app.dataset.phase = phase;
     app.dataset.state = running ? 'running' : (started ? 'paused' : 'ready');
     phaseText.textContent = (phase === 'work' ? 'Round ' + round : 'Rest') + (started && !running ? ' · Paused' : '');
-    if (!started) nextEl.innerHTML = 'Press start when you are ready';
+    if (!started) nextEl.innerHTML = 'Tap the clock or press start';
     else if (phase === 'work') nextEl.innerHTML = S.rest ? 'Next: <b>rest ' + fmt(S.rest) + '</b>' : 'Next: <b>round ' + (round + 1) + '</b>';
     else nextEl.innerHTML = 'Next: <b>round ' + (round + 1) + ' · ' + fmt(S.work) + '</b>';
     goText.textContent = running ? 'Pause' : (started ? 'Resume' : 'Start');
@@ -421,6 +427,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   function toggleMute() { S.muted = !S.muted; save(); if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
+  $('stage').addEventListener('click', toggle); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });

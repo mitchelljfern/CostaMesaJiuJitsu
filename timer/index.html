@@ -47,7 +47,7 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* app shell: fills the screen */
-.app { --pad: max(16px, env(safe-area-inset-left, 0px)); position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; padding: max(10px, env(safe-area-inset-top, 0px)) var(--pad) max(14px, env(safe-area-inset-bottom, 0px)); isolation: isolate; }
+.app { --pad: max(16px, env(safe-area-inset-left, 0px)); position: relative; min-height: 100vh; min-height: 100dvh; height: 100vh; height: 100dvh; container: app / size; display: grid; grid-template-rows: auto 1fr; padding: max(10px, env(safe-area-inset-top, 0px)) var(--pad) max(14px, env(safe-area-inset-bottom, 0px)); isolation: isolate; }
 .app::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .5s ease; opacity: 0;
   background: radial-gradient(ellipse 80% 60% at 50% 42%, color-mix(in srgb, var(--phase) 22%, transparent), transparent 70%); }
 .app[data-state="running"]::before { opacity: 1; }
@@ -55,11 +55,14 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .app[data-phase="rest"] { --phase: var(--rest); }
 .app[data-phase="prep"] { --phase: var(--prep); }
 
+/* stage and controls: stacked, or side by side on a phone held sideways */
+.main { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+
 /* top bar */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); min-width: 0; }
 .brand img { width: 120px; height: auto; flex: none; }
-.clock { font: 400 clamp(26px, 3.4vw, 44px)/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clock { margin-right: 6px; font: 400 clamp(22px, 3cqw, 40px)/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tools { display: flex; gap: 8px; align-items: center; }
 .icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--chip); }
 .icon-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -69,24 +72,24 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 
 /* the big clock */
 .stage { cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; padding: 8px 0; }
-.phase { font: 800 clamp(22px, min(4.2vw, 6vh), 64px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--phase); display: flex; align-items: center; gap: .45em; }
+.phase { font: 800 clamp(22px, min(4.2cqw, 6cqh), 64px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--phase); display: flex; align-items: center; gap: .45em; }
 .phase .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--phase); box-shadow: 0 0 0 .12em color-mix(in srgb, var(--phase) 30%, transparent); }
 .app[data-state="paused"] .phase .dot { animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
-.time { --block: #10d2e6; font: 900 clamp(76px, min(33vw, 30vh), 620px)/0.9 var(--font-display); letter-spacing: -0.03em; color: #06090b; background: var(--block); border-radius: .12em; padding: .07em .14em .03em; display: flex; justify-content: center; margin: .06em 0 .14em; transition: background-color .3s ease; }
+.time { --block: #10d2e6; font: 900 clamp(76px, min(33cqw, 30cqh), 620px)/0.9 var(--font-display); letter-spacing: -0.03em; color: #06090b; background: var(--block); border-radius: .12em; padding: .07em .14em .03em; display: flex; justify-content: center; margin: .06em 0 .14em; transition: background-color .3s ease; }
 .app[data-phase="rest"] .time { --block: #ff2a24; }
 .app[data-phase="prep"] .time { --block: #f9d1a8; }
 .app[data-state="paused"] .time { opacity: .55; }
-.time.long { font-size: clamp(60px, min(25vw, 30vh), 620px); }
+.time.long { font-size: clamp(60px, min(25cqw, 30cqh), 620px); }
 .time span { display: inline-block; width: .69em; text-align: center; }
 .time span.colon { width: .3em; position: relative; top: -.06em; }
 .app[data-state="running"] .time { box-shadow: 0 0 .25em color-mix(in srgb, var(--block) 35%, transparent); }
 html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .time.final { animation: pulse 1s ease-out infinite; }
 @keyframes pulse { 0% { transform: scale(1.04); } 40%, 100% { transform: scale(1); } }
-.bar { width: min(100%, 1100px); height: clamp(8px, 1.4vh, 16px); border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar { width: min(100%, 1100px); height: clamp(8px, 1.4cqh, 16px); border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--phase); border-radius: inherit; }
-.next { margin-top: 14px; font: 700 clamp(15px, min(1.8vw, 2.6vh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
+.next { margin-top: 14px; font: 700 clamp(15px, min(1.8cqw, 2.6cqh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
 .next b { color: var(--fg-body); }
 
 /* controls */
@@ -96,7 +99,7 @@ html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .btn.prep small { font: 400 20px/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg-muted); }
 .btn.prep[aria-pressed="true"] { border-color: var(--prep); box-shadow: inset 0 0 0 1px var(--prep); }
 .btn.prep[aria-pressed="true"] small { color: var(--prep); }
-.btn { min-height: 64px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--chip); color: var(--fg); font: 800 clamp(18px, 2vw, 24px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn { min-height: 64px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--chip); color: var(--fg); font: 800 clamp(18px, 2cqw, 24px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .btn svg { width: 1.1em; height: 1.1em; fill: currentColor; }
 .btn.go { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent); }
 .btn.go:hover { background: var(--glow); border-color: var(--glow); }
@@ -125,48 +128,50 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 @media (pointer: coarse) { .hint { display: none; } }
 
 /* TV and landscape: clock in the middle, buttons in one row along the bottom */
-@media (min-aspect-ratio: 4/3) and (min-width: 700px) {
+@container app (min-aspect-ratio: 4/3) and (min-width: 700px) {
   .controls { max-width: 1700px; grid-template-columns: minmax(260px, 1.3fr) minmax(330px, 1.6fr) minmax(300px, 1.4fr); align-items: stretch; gap: 12px; }
   .controls .hint, .controls .sound-note { grid-column: 1 / -1; }
   .main-btns, .presets, .adjust { gap: 8px; }
   .presets { grid-template-columns: repeat(4, 1fr); }
   .btn, .preset, .adj, .adj button { min-height: 64px; height: 100%; }
   .adj { grid-template-columns: 44px 1fr 44px; }
-  .brand img { width: clamp(170px, 12vw, 280px); }
+  .brand img { width: clamp(170px, 12cqw, 280px); }
   .top { align-items: flex-start; }
-  .clock { margin-top: 8px; }
   .tools { margin-top: 4px; }
-  .time { font-size: clamp(100px, min(31vw, 47vh), 760px); }
-  .time.long { font-size: clamp(80px, min(24vw, 47vh), 760px); }
+  .time { font-size: clamp(100px, min(31cqw, 47cqh), 760px); }
+  .time.long { font-size: clamp(80px, min(24cqw, 47cqh), 760px); }
 }
 /* phone held sideways: tighten everything */
-@media (min-aspect-ratio: 4/3) and (max-height: 520px) {
-  .app { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+@container app (min-aspect-ratio: 4/3) and (max-height: 520px) {
   .top { min-height: 40px; }
   .brand img { width: 84px; }
   .icon-btn { width: 40px; height: 40px; }
+  .clock { font-size: 24px; }
+  .main { grid-template-rows: none; grid-template-columns: 1fr minmax(290px, 44cqw); column-gap: 14px; align-items: center; }
   .stage { padding: 0; }
   .phase { font-size: 18px; }
-  .time { font-size: clamp(70px, min(26vw, 36vh), 400px); margin: .03em 0 .1em; }
-  .time.long { font-size: clamp(60px, min(20vw, 36vh), 400px); }
-  .controls { grid-template-columns: 1.1fr 1.5fr 1.3fr; gap: 6px; max-width: none; }
-  .btn, .preset, .adj, .adj button { min-height: 46px; }
-  .btn { font-size: 14px; gap: 6px; }
-  .btn.prep { font-size: 9.5px; gap: 2px; }
+  .time { font-size: clamp(60px, min(16cqw, 34cqh), 300px); margin: .05em 0 .12em; }
+  .time.long { font-size: clamp(50px, min(12.5cqw, 34cqh), 300px); }
+  .next { margin-top: 8px; font-size: 13px; }
+  .controls { grid-template-columns: 1fr; gap: 6px; max-width: none; }
+  .btn, .adj, .adj button { min-height: 48px; }
+  .preset { min-height: 42px; }
+  .btn { font-size: 15px; gap: 6px; }
+  .btn.prep { font-size: 10px; gap: 2px; }
   .btn.prep small { font-size: 15px; }
-  .main-btns, .presets, .adjust { gap: 5px; }
-  .presets { grid-template-columns: repeat(4, 1fr); }
-  .preset { padding: 4px 2px; }
-  .preset b { font-size: 9.5px; letter-spacing: 0.03em; }
-  .preset small { font-size: 14px; }
-  .adj { grid-template-columns: 28px 1fr 28px; }
-  .adj button { font-size: 24px; }
+  .main-btns, .presets, .adjust { gap: 6px; }
+  .presets { grid-template-columns: repeat(2, 1fr); }
+  .preset { padding: 3px 4px; gap: 1px; }
+  .preset b { font-size: 10.5px; letter-spacing: 0.04em; white-space: nowrap; }
+  .preset small { font-size: 15px; white-space: nowrap; }
+  .adj { grid-template-columns: 40px 1fr 40px; }
+  .adj button { font-size: 26px; }
   .adj div small { font-size: 9px; }
-  .adj div output { font-size: 19px; }
-  .hint, .sound-note, .next { display: none !important; }
+  .adj div output { font-size: 20px; }
+  .hint, .sound-note { display: none !important; }
 }
 /* small phones upright */
-@media (max-width: 380px) {
+@container app (max-width: 380px) {
   .brand img { width: 96px; }
   .preset b { font-size: 11px; }
 }
@@ -174,8 +179,16 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 .app.clean .controls, .app.clean .top .tools, .app.clean .brand { opacity: 0; pointer-events: none; }
 .controls, .top .tools, .brand { transition: opacity .4s ease; }
 .app.clean { cursor: none; }
-.app:fullscreen { background: var(--bg); min-height: 100vh; }
-.app:-webkit-full-screen { background: var(--bg); min-height: 100vh; }
+.app:fullscreen { background: var(--bg); height: 100vh; }
+.app:-webkit-full-screen { background: var(--bg); height: 100vh; }
+
+/* phone full screen: hide the rest of the page, and if the phone is still upright, turn the timer sideways */
+html.phonefull, html.phonefull body { overflow: hidden; }
+html.phonefull .about { display: none; }
+@media (orientation: portrait) {
+  html.phonefull .app { position: fixed; top: 0; left: 0; z-index: 50; width: 100vh; width: 100dvh; height: 100vw; min-height: 0; background: var(--bg);
+    transform-origin: top left; transform: translateX(100vw) rotate(90deg); padding: 10px max(16px, env(safe-area-inset-top, 0px)) 10px max(16px, env(safe-area-inset-bottom, 0px)); }
+}
 
 /* about section below the app */
 .about { border-top: 1px solid var(--line); padding: 40px max(16px, env(safe-area-inset-left, 0px)) 48px; }
@@ -194,8 +207,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 <section class="app" id="app" data-state="ready" data-phase="work" aria-label="Round timer">
   <header class="top">
     <a class="brand" href="/" aria-label="Costa Mesa Jiu Jitsu home"><img src="/photos/brand/cmjj-logo-360.webp" width="360" height="246" alt="Costa Mesa Jiu Jitsu"></a>
-    <div class="clock" id="clock" aria-label="Current time">--:--</div>
     <div class="tools">
+      <div class="clock" id="clock" aria-label="Current time">--:--</div>
       <button class="icon-btn" id="mute" type="button" aria-pressed="false" title="Mute sound (M)">
         <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
@@ -208,6 +221,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     </div>
   </header>
 
+  <div class="main">
   <div class="stage" id="stage" title="Tap to start or pause">
     <div class="phase" id="phase"><span class="dot" aria-hidden="true"></span><span id="phaseText">Round 1</span></div>
     <div class="time" id="time" role="timer" aria-live="off">5:00</div>
@@ -245,6 +259,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     </div>
     <p class="hint"><kbd>Space</kbd> start or pause &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>M</kbd> mute &nbsp; <kbd>F</kbd> full screen &nbsp; <kbd>G</kbd> get ready</p>
     <p class="sound-note">No sound? Turn off silent mode on your iPhone.</p>
+  </div>
   </div>
 </section>
 
@@ -450,7 +465,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   function toggleMute() { S.muted = !S.muted; save(); if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
-  $('stage').addEventListener('click', toggle); // tap the clock to start or pause
+  $('stage').addEventListener('click', function () { if (wasClean) { wasClean = false; return; } toggle(); }); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
@@ -458,25 +473,46 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });
   document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.shark) shark(); else preset(+b.dataset.work, +b.dataset.rest); }); });
 
-  // full screen (hidden where the browser cannot do it, like iPhone Safari)
+  // full screen. On a computer or TV: the browser's full screen. On a phone: full screen turned sideways.
+  // Android can lock the screen sideways; iPhone cannot, so there the timer itself is turned sideways.
   var root = document.documentElement;
   var reqFS = root.requestFullscreen || root.webkitRequestFullscreen;
-  if (!reqFS) fullBtn.hidden = true;
+  function isPhone() { return window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; }
+  if (!reqFS && !isPhone()) fullBtn.hidden = true;
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function phoneFull(on) { root.classList.toggle('phonefull', on); showControls(); window.scrollTo(0, 0); }
   function toggleFull() {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-    if (fsEl) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else { try { var p = reqFS.call(app); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    if (root.classList.contains('phonefull') || fsEl()) {
+      phoneFull(false);
+      if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+      try { screen.orientation.unlock(); } catch (e) {}
+      return;
+    }
+    if (isPhone()) {
+      phoneFull(true);
+      if (reqFS) {
+        try {
+          var p = reqFS.call(root);
+          if (p && p.then) p.then(function () { if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape'); }).catch(function () {});
+        } catch (e) {}
+      }
+      return;
+    }
+    try { var p2 = reqFS.call(app); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {}
   }
   fullBtn.addEventListener('click', toggleFull);
 
-  // in full screen on a big screen, fade the buttons away while it runs; any touch, click or key brings them back
-  var cleanT = null;
-  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  // in full screen, fade the buttons away while it runs; any touch, click or key brings them back
+  var cleanT = null, wasClean = false;
+  function isFull() { return !!fsEl() || root.classList.contains('phonefull'); }
   function armClean() { clearTimeout(cleanT); cleanT = setTimeout(function () { if (running && isFull()) app.classList.add('clean'); }, 4000); }
   function showControls() { app.classList.remove('clean'); if (running) armClean(); }
+  // a tap while the buttons are hidden only brings them back (it does not also pause)
+  document.addEventListener('pointerdown', function () { wasClean = app.classList.contains('clean'); }, true);
   ['pointerdown', 'mousemove', 'keydown'].forEach(function (ev) { document.addEventListener(ev, showControls, { passive: true }); });
-  document.addEventListener('fullscreenchange', showControls);
-  document.addEventListener('webkitfullscreenchange', showControls);
+  function fsChange() { if (!fsEl() && root.classList.contains('phonefull') && reqFS && isPhone()) phoneFull(false); showControls(); }
+  document.addEventListener('fullscreenchange', fsChange);
+  document.addEventListener('webkitfullscreenchange', fsChange);
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;

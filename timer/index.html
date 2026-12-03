@@ -344,7 +344,7 @@ html.phonefull .about { display: none; }
   var sounds = {
     start: function (at) { [0, 0.22, 0.44].forEach(function (d) { bell((at || 0) + d, 620, 1.6, 0.55); }); }, // boxing bell, three hits
     end: function (at) { [0, 0.26, 0.52].forEach(function (d) { bell((at || 0) + d, 430, 2, 0.6); }); }, // the same bell, lower
-    tick: function (at) { tone(1000, at || 0, 0.12, 'sine', 0.45); }, // soft pip
+    tick: function (at) { tone(1000, at || 0, 0.18, 'sine', 0.95); tone(2000, at || 0, 0.12, 'sine', 0.25); }, // pip, loud enough to sit with the bells
     swap: function (at) { [0, 0.32].forEach(function (d) { d += at || 0; tone(1318, d, 1.1, 'sine', 0.55); tone(2637, d, 0.6, 'sine', 0.18); tone(1975, d, 0.8, 'triangle', 0.15); }); }, // shark tank switch
     thirty: function () { // calm "thirty seconds" in the device's own voice
       if ('speechSynthesis' in window) {

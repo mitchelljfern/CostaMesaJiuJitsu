@@ -275,7 +275,7 @@ html.phonefull .about { display: none; }
       <li>Tap the clock to start or pause.</li>
       <li>A 10 second Get Ready countdown runs before the first round. Tap Get Ready to turn it off.</li>
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
-      <li>A bell starts each round, beeps count down the last 5 seconds, a buzzer ends it, and a voice calls out "30 seconds" when there are 30 seconds left in the round.</li>
+      <li>A boxing bell starts and ends each round, soft pips count down the last 5 seconds, and a calm voice calls out "30 seconds" when there are 30 seconds left in the round.</li>
     </ul>
     <p>Want someone to roll with? Costa Mesa Jiu Jitsu has classes for adults and kids, all levels welcome.</p>
     <a class="cta" href="/free-trial/">Try 3 days free</a>
@@ -324,21 +324,32 @@ html.phonefull .about { display: none; }
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
   }
+  function noise(start, dur, vol, freq, q) {
+    var c = audio(); if (!c) return;
+    var t = c.currentTime + start, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    var src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t + dur);
+  }
+  function bell(start, f, len, vol) { // a struck boxing ring bell: metal partials with a long ring
+    [[1, 1], [2.76, 0.5], [5.4, 0.28], [8.93, 0.16], [13.3, 0.08]].forEach(function (p) { tone(f * p[0], start, len / Math.sqrt(p[0]), 'sine', vol * p[1]); });
+    noise(start, 0.03, 0.25, f * 4, 2);
+  }
   var sounds = {
-    start: function () { // bright double bell
-      [0, 0.32].forEach(function (d) { tone(1318, d, 1.1, 'sine', 0.55); tone(2637, d, 0.6, 'sine', 0.18); tone(1975, d, 0.8, 'triangle', 0.15); });
-    },
-    tick: function () { tone(880, 0, 0.22, 'square', 0.22); tone(880, 0, 0.22, 'sine', 0.35); },
-    end: function () { // long low buzzer
-      tone(196, 0, 1.4, 'sawtooth', 0.32); tone(233, 0, 1.4, 'square', 0.16); tone(98, 0, 1.4, 'sine', 0.4);
-    },
-    thirty: function () {
+    start: function () { [0, 0.22, 0.44].forEach(function (d) { bell(d, 620, 1.6, 0.55); }); }, // boxing bell, three hits
+    end: function () { [0, 0.22, 0.44].forEach(function (d) { bell(d, 620, 1.6, 0.55); }); },
+    tick: function () { tone(1000, 0, 0.12, 'sine', 0.45); }, // soft pip
+    swap: function () { [0, 0.32].forEach(function (d) { tone(1318, d, 1.1, 'sine', 0.55); tone(2637, d, 0.6, 'sine', 0.18); tone(1975, d, 0.8, 'triangle', 0.15); }); }, // shark tank switch
+    thirty: function () { // calm "thirty seconds" in the device's own voice
       if ('speechSynthesis' in window) {
         try {
           speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance('30 seconds'); u.rate = 1; u.pitch = 1; u.volume = 1; u.lang = 'en-US';
-          var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)US/i.test(v.lang); });
-          if (vs.length) u.voice = vs.filter(function (v) { return v.localService; })[0] || vs[0];
+          var u = new SpeechSynthesisUtterance('Thirty seconds'); u.rate = 0.85; u.pitch = 1.05; u.volume = 0.75; u.lang = 'en-US';
+          var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)(US|GB|AU)/i.test(v.lang); });
+          var soft = vs.filter(function (v) { return /Samantha|Ava|Allison|Susan|Karen|Moira|Serena|Google US English|Aria|Jenny|Zira/i.test(v.name); });
+          if (soft.length || vs.length) u.voice = soft[0] || vs.filter(function (v) { return v.localService; })[0] || vs[0];
           speechSynthesis.speak(u); return;
         } catch (e) {}
       }
@@ -407,8 +418,8 @@ html.phonefull .about { display: none; }
     while (rem <= 0 && guard++ < 50) {
       if (phase === 'work') {
         if (S.rest > 0) { phase = 'rest'; endAt += S.rest * 1000; play('end'); }
-        else if (S.shark) { round++; endAt += S.work * 1000; play('start'); } // shark tank: one sound at each switch
-        else { round++; endAt += S.work * 1000; play('end'); setTimeout(function () { play('start'); }, 900); }
+        else if (S.shark) { round++; endAt += S.work * 1000; play('swap'); } // shark tank: one sound at each switch
+        else { round++; endAt += S.work * 1000; play('end'); setTimeout(function () { play('start'); }, 1800); }
       } else if (phase === 'prep') { phase = 'work'; endAt += S.work * 1000; play('start'); }
       else { phase = 'work'; round++; endAt += S.work * 1000; play('start'); }
       called30 = false; lastSec = null; rem = endAt - now;

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Free Jiu Jitsu Round Timer">
 <meta property="og:description" content="Live rounds, drilling and situationals on your phone or gym TV. Free from Costa Mesa Jiu Jitsu.">
 <meta property="og:url" content="https://costamesajiujitsu.com/timer/">
-<meta property="og:image" content="https://costamesajiujitsu.com/photos/brand/og-share-2026.jpg">
+<meta property="og:image" content="https://costamesajiujitsu.com/photos/brand/og-timer.jpg">
 <meta name="theme-color" content="#06090b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* app shell: fills the screen */
-.app { --pad: max(16px, env(safe-area-inset-left, 0px)); position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; padding: max(10px, env(safe-area-inset-top, 0px)) var(--pad) max(14px, env(safe-area-inset-bottom, 0px)); isolation: isolate; }
+.app { --pad: max(16px, env(safe-area-inset-left, 0px)); position: relative; min-height: 100vh; min-height: 100dvh; height: 100vh; height: 100dvh; container: app / size; display: grid; grid-template-rows: auto 1fr; padding: max(10px, env(safe-area-inset-top, 0px)) var(--pad) max(14px, env(safe-area-inset-bottom, 0px)); isolation: isolate; }
 .app::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .5s ease; opacity: 0;
   background: radial-gradient(ellipse 80% 60% at 50% 42%, color-mix(in srgb, var(--phase) 22%, transparent), transparent 70%); }
 .app[data-state="running"]::before { opacity: 1; }
@@ -55,11 +55,14 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .app[data-phase="rest"] { --phase: var(--rest); }
 .app[data-phase="prep"] { --phase: var(--prep); }
 
+/* stage and controls: stacked, or side by side on a phone held sideways */
+.main { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+
 /* top bar */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); min-width: 0; }
 .brand img { width: 120px; height: auto; flex: none; }
-.clock { font: 400 clamp(26px, 3.4vw, 44px)/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clock { margin-right: 6px; font: 400 clamp(22px, 3cqw, 40px)/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tools { display: flex; gap: 8px; align-items: center; }
 .icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--chip); }
 .icon-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -69,24 +72,27 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 
 /* the big clock */
 .stage { cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; padding: 8px 0; }
-.phase { font: 800 clamp(22px, min(4.2vw, 6vh), 64px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--phase); display: flex; align-items: center; gap: .45em; }
+.phase { font: 800 clamp(22px, min(4.2cqw, 6cqh), 64px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--phase); display: flex; align-items: center; gap: .45em; }
 .phase .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--phase); box-shadow: 0 0 0 .12em color-mix(in srgb, var(--phase) 30%, transparent); }
 .app[data-state="paused"] .phase .dot { animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
-.time { --block: #10d2e6; font: 900 clamp(76px, min(33vw, 30vh), 620px)/0.9 var(--font-display); letter-spacing: -0.03em; color: #06090b; background: var(--block); border-radius: .12em; padding: .07em .14em .03em; display: flex; justify-content: center; margin: .06em 0 .14em; transition: background-color .3s ease; }
+.time { --block: #10d2e6; font: 900 clamp(76px, min(33cqw, 30cqh), 620px)/0.9 var(--font-display); letter-spacing: -0.03em; color: #06090b; background: var(--block); border-radius: .12em; padding: .07em .14em .03em; display: flex; justify-content: center; margin: .06em 0 .14em; transition: background-color .3s ease; }
 .app[data-phase="rest"] .time { --block: #ff2a24; }
 .app[data-phase="prep"] .time { --block: #f9d1a8; }
+.app .time.warn { --block: #ffd60a; }
+.app .time.warn.dim { --block: #c79a00; }
+.app .time.warn { transition-duration: .12s; }
 .app[data-state="paused"] .time { opacity: .55; }
-.time.long { font-size: clamp(60px, min(25vw, 30vh), 620px); }
+.time.long { font-size: clamp(60px, min(25cqw, 30cqh), 620px); }
 .time span { display: inline-block; width: .69em; text-align: center; }
 .time span.colon { width: .3em; position: relative; top: -.06em; }
 .app[data-state="running"] .time { box-shadow: 0 0 .25em color-mix(in srgb, var(--block) 35%, transparent); }
 html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .time.final { animation: pulse 1s ease-out infinite; }
 @keyframes pulse { 0% { transform: scale(1.04); } 40%, 100% { transform: scale(1); } }
-.bar { width: min(100%, 1100px); height: clamp(8px, 1.4vh, 16px); border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar { width: min(100%, 1100px); height: clamp(8px, 1.4cqh, 16px); border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--phase); border-radius: inherit; }
-.next { margin-top: 14px; font: 700 clamp(15px, min(1.8vw, 2.6vh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
+.next { margin-top: 14px; font: 700 clamp(15px, min(1.8cqw, 2.6cqh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
 .next b { color: var(--fg-body); }
 
 /* controls */
@@ -96,7 +102,7 @@ html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .btn.prep small { font: 400 20px/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg-muted); }
 .btn.prep[aria-pressed="true"] { border-color: var(--prep); box-shadow: inset 0 0 0 1px var(--prep); }
 .btn.prep[aria-pressed="true"] small { color: var(--prep); }
-.btn { min-height: 64px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--chip); color: var(--fg); font: 800 clamp(18px, 2vw, 24px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn { min-height: 64px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--chip); color: var(--fg); font: 800 clamp(18px, 2cqw, 24px)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .btn svg { width: 1.1em; height: 1.1em; fill: currentColor; }
 .btn.go { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent); }
 .btn.go:hover { background: var(--glow); border-color: var(--glow); }
@@ -125,48 +131,50 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 @media (pointer: coarse) { .hint { display: none; } }
 
 /* TV and landscape: clock in the middle, buttons in one row along the bottom */
-@media (min-aspect-ratio: 4/3) and (min-width: 700px) {
+@container app (min-aspect-ratio: 4/3) and (min-width: 700px) {
   .controls { max-width: 1700px; grid-template-columns: minmax(260px, 1.3fr) minmax(330px, 1.6fr) minmax(300px, 1.4fr); align-items: stretch; gap: 12px; }
   .controls .hint, .controls .sound-note { grid-column: 1 / -1; }
   .main-btns, .presets, .adjust { gap: 8px; }
   .presets { grid-template-columns: repeat(4, 1fr); }
   .btn, .preset, .adj, .adj button { min-height: 64px; height: 100%; }
   .adj { grid-template-columns: 44px 1fr 44px; }
-  .brand img { width: clamp(170px, 12vw, 280px); }
+  .brand img { width: clamp(170px, 12cqw, 280px); }
   .top { align-items: flex-start; }
-  .clock { margin-top: 8px; }
   .tools { margin-top: 4px; }
-  .time { font-size: clamp(100px, min(31vw, 47vh), 760px); }
-  .time.long { font-size: clamp(80px, min(24vw, 47vh), 760px); }
+  .time { font-size: clamp(100px, min(31cqw, 47cqh), 760px); }
+  .time.long { font-size: clamp(80px, min(24cqw, 47cqh), 760px); }
 }
 /* phone held sideways: tighten everything */
-@media (min-aspect-ratio: 4/3) and (max-height: 520px) {
-  .app { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+@container app (min-aspect-ratio: 4/3) and (max-height: 520px) {
   .top { min-height: 40px; }
   .brand img { width: 84px; }
   .icon-btn { width: 40px; height: 40px; }
+  .clock { font-size: 24px; }
+  .main { grid-template-rows: none; grid-template-columns: 1fr minmax(290px, 44cqw); column-gap: 14px; align-items: center; }
   .stage { padding: 0; }
   .phase { font-size: 18px; }
-  .time { font-size: clamp(70px, min(26vw, 36vh), 400px); margin: .03em 0 .1em; }
-  .time.long { font-size: clamp(60px, min(20vw, 36vh), 400px); }
-  .controls { grid-template-columns: 1.1fr 1.5fr 1.3fr; gap: 6px; max-width: none; }
-  .btn, .preset, .adj, .adj button { min-height: 46px; }
-  .btn { font-size: 14px; gap: 6px; }
-  .btn.prep { font-size: 9.5px; gap: 2px; }
+  .time { font-size: clamp(60px, min(16cqw, 34cqh), 300px); margin: .05em 0 .12em; }
+  .time.long { font-size: clamp(50px, min(12.5cqw, 34cqh), 300px); }
+  .next { margin-top: 8px; font-size: 13px; }
+  .controls { grid-template-columns: 1fr; gap: 6px; max-width: none; }
+  .btn, .adj, .adj button { min-height: 48px; }
+  .preset { min-height: 42px; }
+  .btn { font-size: 15px; gap: 6px; }
+  .btn.prep { font-size: 10px; gap: 2px; }
   .btn.prep small { font-size: 15px; }
-  .main-btns, .presets, .adjust { gap: 5px; }
-  .presets { grid-template-columns: repeat(4, 1fr); }
-  .preset { padding: 4px 2px; }
-  .preset b { font-size: 9.5px; letter-spacing: 0.03em; }
-  .preset small { font-size: 14px; }
-  .adj { grid-template-columns: 28px 1fr 28px; }
-  .adj button { font-size: 24px; }
+  .main-btns, .presets, .adjust { gap: 6px; }
+  .presets { grid-template-columns: repeat(2, 1fr); }
+  .preset { padding: 3px 4px; gap: 1px; }
+  .preset b { font-size: 10.5px; letter-spacing: 0.04em; white-space: nowrap; }
+  .preset small { font-size: 15px; white-space: nowrap; }
+  .adj { grid-template-columns: 40px 1fr 40px; }
+  .adj button { font-size: 26px; }
   .adj div small { font-size: 9px; }
-  .adj div output { font-size: 19px; }
-  .hint, .sound-note, .next { display: none !important; }
+  .adj div output { font-size: 20px; }
+  .hint, .sound-note { display: none !important; }
 }
 /* small phones upright */
-@media (max-width: 380px) {
+@container app (max-width: 380px) {
   .brand img { width: 96px; }
   .preset b { font-size: 11px; }
 }
@@ -174,8 +182,16 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 .app.clean .controls, .app.clean .top .tools, .app.clean .brand { opacity: 0; pointer-events: none; }
 .controls, .top .tools, .brand { transition: opacity .4s ease; }
 .app.clean { cursor: none; }
-.app:fullscreen { background: var(--bg); min-height: 100vh; }
-.app:-webkit-full-screen { background: var(--bg); min-height: 100vh; }
+.app:fullscreen { background: var(--bg); height: 100vh; }
+.app:-webkit-full-screen { background: var(--bg); height: 100vh; }
+
+/* phone full screen: hide the rest of the page, and if the phone is still upright, turn the timer sideways */
+html.phonefull, html.phonefull body { overflow: hidden; }
+html.phonefull .about { display: none; }
+@media (orientation: portrait) {
+  html.phonefull .app { position: fixed; top: 0; left: 0; z-index: 50; width: 100vh; width: 100dvh; height: 100vw; min-height: 0; background: var(--bg);
+    transform-origin: top left; transform: translateX(100vw) rotate(90deg); padding: 10px max(16px, env(safe-area-inset-top, 0px)) 10px max(16px, env(safe-area-inset-bottom, 0px)); }
+}
 
 /* about section below the app */
 .about { border-top: 1px solid var(--line); padding: 40px max(16px, env(safe-area-inset-left, 0px)) 48px; }
@@ -194,8 +210,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 <section class="app" id="app" data-state="ready" data-phase="work" aria-label="Round timer">
   <header class="top">
     <a class="brand" href="/" aria-label="Costa Mesa Jiu Jitsu home"><img src="/photos/brand/cmjj-logo-360.webp" width="360" height="246" alt="Costa Mesa Jiu Jitsu"></a>
-    <div class="clock" id="clock" aria-label="Current time">--:--</div>
     <div class="tools">
+      <div class="clock" id="clock" aria-label="Current time">--:--</div>
       <button class="icon-btn" id="mute" type="button" aria-pressed="false" title="Mute sound (M)">
         <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
@@ -208,6 +224,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     </div>
   </header>
 
+  <div class="main">
   <div class="stage" id="stage" title="Tap to start or pause">
     <div class="phase" id="phase"><span class="dot" aria-hidden="true"></span><span id="phaseText">Round 1</span></div>
     <div class="time" id="time" role="timer" aria-live="off">5:00</div>
@@ -246,6 +263,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     <p class="hint"><kbd>Space</kbd> start or pause &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>M</kbd> mute &nbsp; <kbd>F</kbd> full screen &nbsp; <kbd>G</kbd> get ready</p>
     <p class="sound-note">No sound? Turn off silent mode on your iPhone.</p>
   </div>
+  </div>
 </section>
 
 <section class="about">
@@ -260,7 +278,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       <li>Tap the clock to start or pause.</li>
       <li>A 10 second Get Ready countdown runs before the first round. Tap Get Ready to turn it off.</li>
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
-      <li>A bell starts each round, beeps count down the last 5 seconds, a buzzer ends it, and a voice calls out "30 seconds" when there are 30 seconds left in the round.</li>
+      <li>A boxing bell starts each round and a lower bell ends it, soft pips count down the last 5 seconds, and a calm voice says "thirty" when there are 30 seconds left in the round. The clock turns yellow for the last 30 seconds and flashes for the last 10.</li>
+      <li>The sounds keep playing when your phone screen turns off, so you can run it through a speaker with the phone in your pocket.</li>
     </ul>
     <p>Want someone to roll with? Costa Mesa Jiu Jitsu has classes for adults and kids, all levels welcome.</p>
     <a class="cta" href="/free-trial/">Try 3 days free</a>
@@ -283,7 +302,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   var S = { work: 300, rest: 60, muted: false, prep: true };
   var PREP = 10; // get ready countdown, seconds
   try { var saved = JSON.parse(localStorage.getItem('cmjj-timer') || 'null'); if (saved) { S.work = +saved.work || 300; S.rest = saved.rest >= 0 ? +saved.rest : 60; S.muted = !!saved.muted; S.prep = saved.prep !== false; S.shark = !!saved.shark; if (S.shark) { S.work = S.work === 20 ? 20 : 30; S.rest = 0; } } } catch (e) {}
-  function save() { try { localStorage.setItem('cmjj-timer', JSON.stringify(S)); } catch (e) {} }
+  function save() { try { localStorage.setItem('cmjj-timer', JSON.stringify(S)); } catch (e) {} if (typeof scheduleBuild === 'function') scheduleBuild(); }
 
   // ---------- timer state
   var phase = 'work', round = 1, running = false, started = false;
@@ -301,36 +320,125 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     if (ctx && ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
+  var OUT = null; // while the background track is being built, sounds are drawn into it instead of played
   function tone(freq, start, dur, type, vol) {
-    var c = audio(); if (!c) return;
-    var t = c.currentTime + start, o = c.createOscillator(), g = c.createGain();
+    var c = OUT || audio(); if (!c) return;
+    var t = (OUT ? 0 : c.currentTime) + start, o = c.createOscillator(), g = c.createGain();
     o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.5, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
   }
+  function noise(start, dur, vol, freq, q) {
+    var c = OUT || audio(); if (!c) return;
+    var t = (OUT ? 0 : c.currentTime) + start, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    var src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t + dur);
+  }
+  function bell(start, f, len, vol) { // a struck boxing ring bell: metal partials with a long ring
+    [[1, 1], [2.76, 0.5], [5.4, 0.28], [8.93, 0.16], [13.3, 0.08]].forEach(function (p) { tone(f * p[0], start, len / Math.sqrt(p[0]), 'sine', vol * p[1]); });
+    noise(start, 0.03, 0.25, f * 4, 2);
+  }
   var sounds = {
-    start: function () { // bright double bell
-      [0, 0.32].forEach(function (d) { tone(1318, d, 1.1, 'sine', 0.55); tone(2637, d, 0.6, 'sine', 0.18); tone(1975, d, 0.8, 'triangle', 0.15); });
-    },
-    tick: function () { tone(880, 0, 0.22, 'square', 0.22); tone(880, 0, 0.22, 'sine', 0.35); },
-    end: function () { // long low buzzer
-      tone(196, 0, 1.4, 'sawtooth', 0.32); tone(233, 0, 1.4, 'square', 0.16); tone(98, 0, 1.4, 'sine', 0.4);
-    },
-    thirty: function () {
+    start: function (at) { [0, 0.22, 0.44].forEach(function (d) { bell((at || 0) + d, 620, 1.6, 0.55); }); }, // boxing bell, three hits
+    end: function (at) { [0, 0.26, 0.52].forEach(function (d) { bell((at || 0) + d, 430, 2, 0.6); }); }, // the same bell, lower
+    tick: function (at) { tone(1000, at || 0, 0.18, 'sine', 0.95); tone(2000, at || 0, 0.12, 'sine', 0.25); }, // pip, loud enough to sit with the bells
+    swap: function (at) { [0, 0.32].forEach(function (d) { d += at || 0; tone(1318, d, 1.1, 'sine', 0.55); tone(2637, d, 0.6, 'sine', 0.18); tone(1975, d, 0.8, 'triangle', 0.15); }); }, // shark tank switch
+    thirty: function () { // calm "thirty seconds" in the device's own voice
       if ('speechSynthesis' in window) {
         try {
           speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance('30 seconds'); u.rate = 1; u.pitch = 1; u.volume = 1; u.lang = 'en-US';
-          var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)US/i.test(v.lang); });
-          if (vs.length) u.voice = vs.filter(function (v) { return v.localService; })[0] || vs[0];
+          var u = new SpeechSynthesisUtterance('Thirty'); u.rate = 0.8; u.pitch = 1.05; u.volume = 0.7; u.lang = 'en-US';
+          var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)(US|GB|AU)/i.test(v.lang); });
+          var soft = vs.filter(function (v) { return /Samantha|Ava|Allison|Susan|Karen|Moira|Serena|Google US English|Aria|Jenny|Zira/i.test(v.name); });
+          if (soft.length || vs.length) u.voice = soft[0] || vs.filter(function (v) { return v.localService; })[0] || vs[0];
           speechSynthesis.speak(u); return;
         } catch (e) {}
       }
       [0, 0.18, 0.36].forEach(function (d) { tone(1046, d, 0.14, 'sine', 0.45); });
     }
   };
-  function play(name) { if (!S.muted) sounds[name](); }
+  function play(name) {
+    if (S.muted) return;
+    if (name === 'thirty') { if (document.visibilityState === 'visible') sounds.thirty(); return; } // the voice only works with the screen on; the track has a soft pip too
+    if (!useTrack) sounds[name]();
+  }
+
+  // ---------- background sound track
+  // Phones pause web pages when the screen turns off, but they keep playing audio, like music.
+  // So the bells and pips for one round and one rest are built into an audio track that loops in time with the clock.
+  var SR = 22050, trackEl = new Audio(), introEl = new Audio(), trackKey = '', trackURL = '', introURL = '', useTrack = false, buildT = null;
+  trackEl.loop = true; trackEl.preload = 'auto'; introEl.preload = 'auto';
+  function restLen() { return S.shark ? 0 : S.rest; }
+  function render(len, draw) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) return Promise.reject();
+    var oc = new OAC(1, Math.max(1, Math.ceil(len * SR)), SR);
+    OUT = oc; try { draw(); } finally { OUT = null; }
+    return new Promise(function (ok, no) {
+      oc.oncomplete = function (e) { ok(e.renderedBuffer); };
+      var p = oc.startRendering(); if (p && p.then) p.then(ok, no);
+    });
+  }
+  function toWav(buf) {
+    var d = buf.getChannelData(0), n = d.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i;
+    function str(o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+    for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i] * 0.9)) * 32767, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  function pips(end, segLen) { if (segLen > 6) for (var i = 1; i <= 5; i++) sounds.tick(end - i); }
+  // the track is [rest][round]: the end bell at 0, the start bell where the round begins
+  function buildTrack() {
+    var key = [S.work, restLen(), S.shark].join(); if (key === trackKey) return;
+    var Rs = restLen(), W = S.work, L = Rs + W;
+    render(L, function () {
+      if (S.shark) { sounds.swap(0); return; }
+      if (Rs > 0) { sounds.end(0); pips(Rs, Rs); }
+      sounds.start(Rs); pips(L, W);
+      if (W >= 45) sounds.tick(L - 30);
+    }).then(function (buf) {
+      if (trackURL) URL.revokeObjectURL(trackURL);
+      trackURL = toWav(buf); trackEl.src = trackURL; trackKey = key;
+      if (running) syncAudio();
+    }).catch(function () { useTrack = false; });
+  }
+  function buildIntro() { // the 10 second get ready, for when the rest is too short to hold it
+    render(PREP, function () { pips(PREP, PREP); }).then(function (buf) { introURL = toWav(buf); introEl.src = introURL; }).catch(function () {});
+  }
+  function scheduleBuild() { clearTimeout(buildT); buildT = setTimeout(buildTrack, 250); }
+  function stopAudio() { trackEl.pause(); introEl.pause(); introEl.onended = null; useTrack = false; }
+  function syncAudio() { // line the track up with the clock and play it
+    if (!running || !trackKey || trackKey !== [S.work, restLen(), S.shark].join()) { if (!trackKey) useTrack = false; return; }
+    var Rs = restLen(), rem = Math.max(0, endAt - Date.now()) / 1000, p;
+    trackEl.muted = introEl.muted = S.muted;
+    function go(el, at) { try { el.currentTime = at; } catch (e) {} var pr = el.play(); useTrack = true; if (pr && pr.catch) pr.catch(function () { useTrack = false; }); }
+    introEl.onended = null;
+    if (phase === 'prep' && Rs < PREP + 3) { // the rest is too short to hold the get ready (and the end bell)
+      if (!introURL) { useTrack = false; return; }
+      trackEl.pause(); trackEl.muted = true; var pr0 = trackEl.play(); if (pr0 && pr0.then) pr0.then(function () { if (!introEl.paused) trackEl.pause(); trackEl.muted = S.muted; }, function () {}); // so the phone lets it start later
+      introEl.onended = function () { if (running) go(trackEl, Rs); }; go(introEl, PREP - rem); return;
+    }
+    introEl.pause();
+    p = phase === 'work' ? Rs + (S.work - rem) : Rs - rem; // in the get ready, the end of the rest doubles as the countdown
+    go(trackEl, Math.max(0, p));
+  }
+  function trackDrift(rem) { // keep the track in step with the clock, away from the bells
+    if (!useTrack || trackEl.paused || !introEl.paused || rem < 3000 || phaseLen() - rem < 3000) return;
+    var Rs = restLen(), p = phase === 'work' ? Rs + (S.work - rem / 1000) : Rs - rem / 1000;
+    if (Math.abs(trackEl.currentTime - p) > 0.3) { try { trackEl.currentTime = p; } catch (e) {} }
+  }
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Round timer', artist: 'Costa Mesa Jiu Jitsu' });
+      navigator.mediaSession.setActionHandler('play', function () { if (!running) start(); });
+      navigator.mediaSession.setActionHandler('pause', function () { if (running) pause(); });
+    } catch (e) {}
+  }
   function unlockSound() { // phones only allow sound after a tap, so prime it on the first press
     audio();
     if ('speechSynthesis' in window && !unlockSound.done) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
@@ -356,6 +464,9 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       timeEl.setAttribute('aria-label', str); timeEl.classList.toggle('long', str.length > 4);
     }
     timeEl.classList.toggle('final', running && sec <= 5 && sec > 0 && !(S.shark && phase === 'work'));
+    var warn = started && phase === 'work' && !S.shark && S.work > 30 && sec <= 30 && sec > 0;
+    timeEl.classList.toggle('warn', warn);
+    timeEl.classList.toggle('dim', warn && sec < 10 && Math.max(0, ms) % 1000 < 500); // flashes every half second
     var total = phaseLen();
     barEl.style.width = total ? (100 * (1 - Math.max(0, ms) / total)).toFixed(2) + '%' : '100%';
   }
@@ -392,8 +503,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     while (rem <= 0 && guard++ < 50) {
       if (phase === 'work') {
         if (S.rest > 0) { phase = 'rest'; endAt += S.rest * 1000; play('end'); }
-        else if (S.shark) { round++; endAt += S.work * 1000; play('start'); } // shark tank: one sound at each switch
-        else { round++; endAt += S.work * 1000; play('end'); setTimeout(function () { play('start'); }, 900); }
+        else if (S.shark) { round++; endAt += S.work * 1000; play('swap'); } // shark tank: one sound at each switch
+        else { round++; endAt += S.work * 1000; play('end'); setTimeout(function () { play('start'); }, 1800); }
       } else if (phase === 'prep') { phase = 'work'; endAt += S.work * 1000; play('start'); }
       else { phase = 'work'; round++; endAt += S.work * 1000; play('start'); }
       called30 = false; lastSec = null; rem = endAt - now;
@@ -403,7 +514,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     if (sec !== lastSec) {
       if (lastSec !== null && sec >= 1 && sec <= 5 && phaseLen() > 6000 && !(S.shark && phase === 'work')) play('tick');
       if (phase === 'work' && sec === 30 && !called30 && S.work >= 45 && lastSec !== null) { called30 = true; play('thirty'); }
-      lastSec = sec;
+      lastSec = sec; trackDrift(rem);
     }
     drawTime(rem);
   }
@@ -420,13 +531,15 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   // ---------- actions
   function start() {
     unlockSound();
-    if (!started) { started = true; round = 1; if (S.prep) { phase = 'prep'; remaining = PREP * 1000; } else { phase = 'work'; remaining = S.work * 1000; play('start'); } }
+    if (!started) { started = true; round = 1; if (S.prep) { phase = 'prep'; remaining = PREP * 1000; } else { phase = 'work'; remaining = S.work * 1000; } }
+    var fresh = phase === 'work' && remaining === S.work * 1000;
     endAt = Date.now() + remaining; lastSec = Math.ceil(remaining / 1000); running = true;
+    syncAudio(); if (fresh) play('start'); // the track has its own start bell
     wake(true); drawLabels(); loop(); armClean();
   }
-  function pause() { remaining = Math.max(0, endAt - Date.now()); running = false; wake(false); drawLabels(); drawTime(remaining); showControls(); }
+  function pause() { remaining = Math.max(0, endAt - Date.now()); running = false; stopAudio(); wake(false); drawLabels(); drawTime(remaining); showControls(); }
   function reset() {
-    running = false; started = false; phase = 'work'; round = 1; called30 = false;
+    running = false; started = false; phase = 'work'; round = 1; called30 = false; stopAudio();
     remaining = S.work * 1000; wake(false); drawLabels(); drawTime(remaining); showControls();
   }
   function toggle() { running ? pause() : start(); }
@@ -447,10 +560,10 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   }
   function preset(w, r) { S.shark = false; S.work = w; S.rest = r; save(); reset(); }
   function shark() { S.work = S.shark && S.work === 30 ? 20 : 30; S.rest = 0; S.shark = true; save(); reset(); }
-  function toggleMute() { S.muted = !S.muted; save(); if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
+  function toggleMute() { S.muted = !S.muted; save(); trackEl.muted = introEl.muted = S.muted; if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
-  $('stage').addEventListener('click', toggle); // tap the clock to start or pause
+  $('stage').addEventListener('click', function () { if (wasClean) { wasClean = false; return; } toggle(); }); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
@@ -458,25 +571,46 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });
   document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.shark) shark(); else preset(+b.dataset.work, +b.dataset.rest); }); });
 
-  // full screen (hidden where the browser cannot do it, like iPhone Safari)
+  // full screen. On a computer or TV: the browser's full screen. On a phone: full screen turned sideways.
+  // Android can lock the screen sideways; iPhone cannot, so there the timer itself is turned sideways.
   var root = document.documentElement;
   var reqFS = root.requestFullscreen || root.webkitRequestFullscreen;
-  if (!reqFS) fullBtn.hidden = true;
+  function isPhone() { return window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; }
+  if (!reqFS && !isPhone()) fullBtn.hidden = true;
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function phoneFull(on) { root.classList.toggle('phonefull', on); showControls(); window.scrollTo(0, 0); }
   function toggleFull() {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-    if (fsEl) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else { try { var p = reqFS.call(app); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    if (root.classList.contains('phonefull') || fsEl()) {
+      phoneFull(false);
+      if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+      try { screen.orientation.unlock(); } catch (e) {}
+      return;
+    }
+    if (isPhone()) {
+      phoneFull(true);
+      if (reqFS) {
+        try {
+          var p = reqFS.call(root);
+          if (p && p.then) p.then(function () { if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape'); }).catch(function () {});
+        } catch (e) {}
+      }
+      return;
+    }
+    try { var p2 = reqFS.call(app); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {}
   }
   fullBtn.addEventListener('click', toggleFull);
 
-  // in full screen on a big screen, fade the buttons away while it runs; any touch, click or key brings them back
-  var cleanT = null;
-  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  // in full screen, fade the buttons away while it runs; any touch, click or key brings them back
+  var cleanT = null, wasClean = false;
+  function isFull() { return !!fsEl() || root.classList.contains('phonefull'); }
   function armClean() { clearTimeout(cleanT); cleanT = setTimeout(function () { if (running && isFull()) app.classList.add('clean'); }, 4000); }
   function showControls() { app.classList.remove('clean'); if (running) armClean(); }
+  // a tap while the buttons are hidden only brings them back (it does not also pause)
+  document.addEventListener('pointerdown', function () { wasClean = app.classList.contains('clean'); }, true);
   ['pointerdown', 'mousemove', 'keydown'].forEach(function (ev) { document.addEventListener(ev, showControls, { passive: true }); });
-  document.addEventListener('fullscreenchange', showControls);
-  document.addEventListener('webkitfullscreenchange', showControls);
+  function fsChange() { if (!fsEl() && root.classList.contains('phonefull') && reqFS && isPhone()) phoneFull(false); showControls(); }
+  document.addEventListener('fullscreenchange', fsChange);
+  document.addEventListener('webkitfullscreenchange', fsChange);
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -489,6 +623,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   });
 
   reset();
+  buildTrack(); buildIntro();
 })();
 </script>
 </body>

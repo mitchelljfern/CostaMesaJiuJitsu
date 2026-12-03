@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/photos/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;700;800&family=Montserrat:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;700;800&family=Montserrat:wght@800;900&display=swap">
 <script>(function(){try{var m=localStorage.getItem("cmjj-mode");if(m==="light")document.documentElement.setAttribute("data-mode","light");}catch(e){}})();</script>
 <style>
 :root {
@@ -72,12 +72,15 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .phase .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--phase); box-shadow: 0 0 0 .12em color-mix(in srgb, var(--phase) 30%, transparent); }
 .app[data-state="paused"] .phase .dot { animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
-.time { font: 400 clamp(110px, min(50vw, 40vh), 620px)/0.86 var(--font-condensed); color: var(--fg); display: flex; justify-content: center; margin: .06em 0 .04em; }
-.time span { display: inline-block; width: .5em; text-align: center; }
-.time span.colon { width: .24em; }
-.app[data-state="running"] .time { text-shadow: 0 0 .12em color-mix(in srgb, var(--phase) 35%, transparent); }
-html[data-mode="light"] .app[data-state="running"] .time { text-shadow: none; }
-.time.final { color: var(--phase); animation: pulse 1s ease-out infinite; }
+.time { --block: #10d2e6; font: 900 clamp(76px, min(33vw, 30vh), 620px)/0.9 var(--font-display); letter-spacing: -0.03em; color: #06090b; background: var(--block); border-radius: .12em; padding: .07em .14em .03em; display: flex; justify-content: center; margin: .06em 0 .14em; transition: background-color .3s ease; }
+.app[data-phase="rest"] .time { --block: #ff2a24; }
+.app[data-state="paused"] .time { opacity: .55; }
+.time.long { font-size: clamp(60px, min(25vw, 30vh), 620px); }
+.time span { display: inline-block; width: .69em; text-align: center; }
+.time span.colon { width: .3em; position: relative; top: -.06em; }
+.app[data-state="running"] .time { box-shadow: 0 0 .25em color-mix(in srgb, var(--block) 35%, transparent); }
+html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
+.time.final { animation: pulse 1s ease-out infinite; }
 @keyframes pulse { 0% { transform: scale(1.04); } 40%, 100% { transform: scale(1); } }
 .bar { width: min(100%, 1100px); height: clamp(8px, 1.4vh, 16px); border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--phase); border-radius: inherit; }
@@ -115,36 +118,37 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
 .ios .hint { display: none; }
 @media (pointer: coarse) { .hint { display: none; } }
 
-/* TV and landscape: clock on the left, controls in a column on the right */
+/* TV and landscape: clock in the middle, buttons in one row along the bottom */
 @media (min-aspect-ratio: 4/3) and (min-width: 700px) {
-  .app { grid-template-columns: 1fr minmax(300px, 30vw); grid-template-rows: auto 1fr; column-gap: clamp(16px, 3vw, 48px); }
-  .top { grid-column: 1 / -1; }
-  .stage { grid-column: 1; }
-  .controls { grid-column: 2; align-self: center; max-width: 440px; }
-  .time { font-size: clamp(120px, min(28vw, 62vh), 760px); }
-  .presets { grid-template-columns: 1fr; }
-  .preset { grid-template-columns: 1fr auto; place-content: stretch; align-items: center; text-align: left; padding: 8px 16px; min-height: 50px; }
-  .adjust { grid-template-columns: 1fr; }
+  .controls { max-width: 1700px; grid-template-columns: minmax(260px, 1.3fr) minmax(330px, 1.6fr) minmax(300px, 1.4fr); align-items: stretch; gap: 12px; }
+  .controls .hint, .controls .sound-note { grid-column: 1 / -1; }
+  .main-btns, .presets, .adjust { gap: 8px; }
+  .btn, .preset, .adj, .adj button { min-height: 64px; height: 100%; }
+  .adj { grid-template-columns: 44px 1fr 44px; }
+  .time { font-size: clamp(100px, min(31vw, 47vh), 760px); }
+  .time.long { font-size: clamp(80px, min(24vw, 47vh), 760px); }
 }
 /* phone held sideways: tighten everything */
 @media (min-aspect-ratio: 4/3) and (max-height: 520px) {
-  .app { grid-template-columns: 1fr minmax(260px, 38vw); column-gap: 16px; padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
-  .top { grid-column: 1 / -1; min-height: 40px; }
-  .stage { grid-column: 1; }
-  .controls { grid-column: 2; align-self: center; gap: 6px; }
+  .app { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  .top { min-height: 40px; }
   .brand img { width: 84px; }
   .icon-btn { width: 40px; height: 40px; }
-  .time { font-size: clamp(90px, min(28vw, 60vh), 400px); }
-  .btn { min-height: 46px; font-size: 16px; }
-  .main-btns { gap: 6px; }
-  .presets { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .preset { display: grid; grid-template-columns: 1fr; place-content: center; text-align: center; min-height: 44px; padding: 4px; }
-  .preset b { font-size: 10.5px; }
-  .preset small { font-size: 16px; }
-  .adjust { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .adj { grid-template-columns: 34px 1fr 34px; }
-  .adj button { height: 44px; font-size: 26px; }
-  .adj div output { font-size: 22px; }
+  .stage { padding: 0; }
+  .phase { font-size: 18px; }
+  .time { font-size: clamp(70px, min(26vw, 36vh), 400px); margin: .03em 0 .1em; }
+  .time.long { font-size: clamp(60px, min(20vw, 36vh), 400px); }
+  .controls { grid-template-columns: 1.1fr 1.5fr 1.3fr; gap: 6px; max-width: none; }
+  .btn, .preset, .adj, .adj button { min-height: 46px; }
+  .btn { font-size: 14px; gap: 6px; }
+  .main-btns, .presets, .adjust { gap: 5px; }
+  .preset { padding: 4px 2px; }
+  .preset b { font-size: 9.5px; letter-spacing: 0.03em; }
+  .preset small { font-size: 14px; }
+  .adj { grid-template-columns: 28px 1fr 28px; }
+  .adj button { font-size: 24px; }
+  .adj div small { font-size: 9px; }
+  .adj div output { font-size: 19px; }
   .hint, .sound-note, .next { display: none !important; }
 }
 /* small phones upright */
@@ -328,7 +332,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     if (str !== shown) {
       shown = str;
       timeEl.innerHTML = str.split('').map(function (ch) { return ch === ':' ? '<span class="colon">:</span>' : '<span>' + ch + '</span>'; }).join('');
-      timeEl.setAttribute('aria-label', str);
+      timeEl.setAttribute('aria-label', str); timeEl.classList.toggle('long', str.length > 4);
     }
     timeEl.classList.toggle('final', running && sec <= 3 && sec > 0);
     var total = phaseLen();

@@ -369,7 +369,7 @@ html.phonefull .about { display: none; }
   };
   function play(name) {
     if (S.muted) return;
-    if (name === 'thirty') { if (document.visibilityState === 'visible') sounds.thirty(); return; } // the voice only works with the screen on; the track has a soft pip too
+    if (name === 'thirty') { if (S.music) sounds.tick(); else if (document.visibilityState === 'visible') sounds.thirty(); return; } // in music mode a pip, since the voice would stop the music // the voice only works with the screen on; the track has a soft pip too
     if (!useTrack) sounds[name]();
   }
 
@@ -448,7 +448,7 @@ html.phonefull .about { display: none; }
   }
   function unlockSound() { // phones only allow sound after a tap, so prime it on the first press
     audio();
-    if ('speechSynthesis' in window && !unlockSound.done) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+    if ('speechSynthesis' in window && !unlockSound.done && !S.music) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
     unlockSound.done = true;
   }
 
@@ -570,14 +570,18 @@ html.phonefull .about { display: none; }
   function setSession() { // music mode asks the phone to mix the timer sounds in with other audio
     try { if (navigator.audioSession) navigator.audioSession.type = S.music ? 'ambient' : 'auto'; } catch (e) {}
   }
-  function toggleMusic() { S.music = !S.music; save(); setSession(); syncAudio(); drawLabels(); }
+  function toggleMusic() { // the sound has to be restarted after the mode changes, or iPhone keeps treating it the old way
+    S.music = !S.music; save(); setSession();
+    if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+    audio(); syncAudio(); drawLabels();
+  }
   function toggleMute() { S.muted = !S.muted; save(); trackEl.muted = introEl.muted = S.muted; if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
   $('stage').addEventListener('click', function () { if (wasClean) { wasClean = false; return; } toggle(); }); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
-  $('music').addEventListener('click', function () { unlockSound(); toggleMusic(); });
+  $('music').addEventListener('click', function () { toggleMusic(); unlockSound(); });
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
   $('prep').addEventListener('click', togglePrep);
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });

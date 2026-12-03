@@ -409,12 +409,12 @@ html.phonefull .about { display: none; }
       if (W >= 45) sounds.tick(L - 30);
     }).then(function (buf) {
       if (trackURL) URL.revokeObjectURL(trackURL);
-      trackURL = toWav(buf); trackEl.src = trackURL; trackKey = key;
+      trackURL = toWav(buf); if (!S.music) trackEl.src = trackURL; trackKey = key;
       if (running) syncAudio();
     }).catch(function () { useTrack = false; });
   }
   function buildIntro() { // the 10 second get ready, for when the rest is too short to hold it
-    render(PREP, function () { pips(PREP, PREP); }).then(function (buf) { introURL = toWav(buf); introEl.src = introURL; }).catch(function () {});
+    render(PREP, function () { pips(PREP, PREP); }).then(function (buf) { introURL = toWav(buf); if (!S.music) introEl.src = introURL; }).catch(function () {});
   }
   function scheduleBuild() { clearTimeout(buildT); buildT = setTimeout(buildTrack, 250); }
   function stopAudio() { trackEl.pause(); introEl.pause(); introEl.onended = null; useTrack = false; }
@@ -439,12 +439,22 @@ html.phonefull .about { display: none; }
     var Rs = restLen(), p = phase === 'work' ? Rs + (S.work - rem / 1000) : Rs - rem / 1000;
     if (Math.abs(trackEl.currentTime - p) > 0.3) { try { trackEl.currentTime = p; } catch (e) {} }
   }
-  if ('mediaSession' in navigator) {
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Round timer', artist: 'Costa Mesa Jiu Jitsu' });
-      navigator.mediaSession.setActionHandler('play', function () { if (!running) start(); });
-      navigator.mediaSession.setActionHandler('pause', function () { if (running) pause(); });
-    } catch (e) {}
+  function mediaMode() { // in music mode the page must not act like a music player, or iPhone pauses the music for it
+    var ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+    if (S.music) {
+      [trackEl, introEl].forEach(function (el) { el.pause(); if (el.getAttribute('src')) { el.removeAttribute('src'); try { el.load(); } catch (e) {} } });
+      if (ms) { try { ms.metadata = null; ms.setActionHandler('play', null); ms.setActionHandler('pause', null); } catch (e) {} }
+    } else {
+      if (trackURL && trackEl.getAttribute('src') !== trackURL) trackEl.src = trackURL;
+      if (introURL && introEl.getAttribute('src') !== introURL) introEl.src = introURL;
+      if (ms) {
+        try {
+          ms.metadata = new MediaMetadata({ title: 'Round timer', artist: 'Costa Mesa Jiu Jitsu' });
+          ms.setActionHandler('play', function () { if (!running) start(); });
+          ms.setActionHandler('pause', function () { if (running) pause(); });
+        } catch (e) {}
+      }
+    }
   }
   function unlockSound() { // phones only allow sound after a tap, so prime it on the first press
     audio();
@@ -571,7 +581,7 @@ html.phonefull .about { display: none; }
     try { if (navigator.audioSession) navigator.audioSession.type = S.music ? 'ambient' : 'auto'; } catch (e) {}
   }
   function toggleMusic() { // the sound has to be restarted after the mode changes, or iPhone keeps treating it the old way
-    S.music = !S.music; save(); setSession();
+    S.music = !S.music; save(); setSession(); mediaMode();
     if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
     audio(); syncAudio(); drawLabels();
   }
@@ -638,7 +648,7 @@ html.phonefull .about { display: none; }
     else if (k === 'g') togglePrep();
   });
 
-  reset(); setSession();
+  reset(); setSession(); mediaMode();
   buildTrack(); buildIntro();
 })();
 </script>

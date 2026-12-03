@@ -323,7 +323,7 @@ html.phonefull .about { display: none; }
   var ctx = null;
   function audio() {
     if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') { try { ctx.resume(); } catch (e) {} } // also wakes it after music or a call interrupts it
     return ctx;
   }
   var OUT = null; // while the background track is being built, sounds are drawn into it instead of played

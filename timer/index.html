@@ -81,6 +81,7 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .app[data-phase="prep"] .time { --block: #f9d1a8; }
 .app .time.warn { --block: #ffd60a; }
 .app .time.warn.dim { --block: #c79a00; }
+.app .time.warn { transition-duration: .12s; }
 .app[data-state="paused"] .time { opacity: .55; }
 .time.long { font-size: clamp(60px, min(25cqw, 30cqh), 620px); }
 .time span { display: inline-block; width: .69em; text-align: center; }
@@ -465,7 +466,7 @@ html.phonefull .about { display: none; }
     timeEl.classList.toggle('final', running && sec <= 5 && sec > 0 && !(S.shark && phase === 'work'));
     var warn = started && phase === 'work' && !S.shark && S.work > 30 && sec <= 30 && sec > 0;
     timeEl.classList.toggle('warn', warn);
-    timeEl.classList.toggle('dim', warn && sec < 10 && sec % 2 === 1);
+    timeEl.classList.toggle('dim', warn && sec < 10 && Math.max(0, ms) % 1000 < 500); // flashes every half second
     var total = phaseLen();
     barEl.style.width = total ? (100 * (1 - Math.max(0, ms) / total)).toFixed(2) + '%' : '100%';
   }

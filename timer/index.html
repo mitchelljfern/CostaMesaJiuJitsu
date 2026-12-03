@@ -69,6 +69,7 @@ html[data-mode="light"] :focus-visible { outline-color: var(--work); }
 .icon-btn[aria-pressed="true"] { background: var(--rest); border-color: var(--rest); color: #fff; }
 .icon-btn .on, .icon-btn[aria-pressed="true"] .off { display: none; }
 .icon-btn[aria-pressed="true"] .on { display: block; }
+.icon-btn.music[aria-pressed="true"] { background: var(--work); border-color: var(--work); color: #06090b; }
 
 /* the big clock */
 .stage { cursor: pointer; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; padding: 8px 0; }
@@ -94,6 +95,7 @@ html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .bar i { display: block; height: 100%; width: 0; background: var(--phase); border-radius: inherit; }
 .next { margin-top: 14px; font: 700 clamp(15px, min(1.8cqw, 2.6cqh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
 .next b { color: var(--fg-body); }
+.next a { color: var(--work); }
 
 /* controls */
 .controls { display: grid; gap: 12px; width: 100%; max-width: 760px; margin-inline: auto; }
@@ -212,6 +214,10 @@ html.phonefull .about { display: none; }
     <a class="brand" href="/" aria-label="Costa Mesa Jiu Jitsu home"><img src="/photos/brand/cmjj-logo-360.webp" width="360" height="246" alt="Costa Mesa Jiu Jitsu"></a>
     <div class="tools">
       <div class="clock" id="clock" aria-label="Current time">--:--</div>
+      <button class="icon-btn music" id="music" type="button" aria-pressed="false" title="Playing music on this phone? Turn this on so the timer sounds play over it (keep the screen on)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span class="sr-only">Music mode</span>
+      </button>
       <button class="icon-btn" id="mute" type="button" aria-pressed="false" title="Mute sound (M)">
         <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
@@ -280,6 +286,7 @@ html.phonefull .about { display: none; }
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
       <li>A boxing bell starts each round and a lower bell ends it, soft pips count down the last 5 seconds, and a calm voice says "thirty" when there are 30 seconds left in the round. The clock turns yellow for the last 30 seconds and flashes for the last 10.</li>
       <li>The sounds keep playing when your phone screen turns off, so you can run it through a speaker with the phone in your pocket.</li>
+      <li>Playing music from the same phone? Tap the music note at the top. The timer sounds then play over your music instead of pausing it. Keep the screen on in this mode (the timer keeps it awake while it runs), and on iPhone make sure the silent switch is off.</li>
     </ul>
     <p>Want someone to roll with? Costa Mesa Jiu Jitsu has classes for adults and kids, all levels welcome.</p>
     <a class="cta" href="/free-trial/">Try 3 days free</a>
@@ -301,7 +308,7 @@ html.phonefull .about { display: none; }
   // ---------- settings (remembered on this device)
   var S = { work: 300, rest: 60, muted: false, prep: true };
   var PREP = 10; // get ready countdown, seconds
-  try { var saved = JSON.parse(localStorage.getItem('cmjj-timer') || 'null'); if (saved) { S.work = +saved.work || 300; S.rest = saved.rest >= 0 ? +saved.rest : 60; S.muted = !!saved.muted; S.prep = saved.prep !== false; S.shark = !!saved.shark; if (S.shark) { S.work = S.work === 20 ? 20 : 30; S.rest = 0; } } } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem('cmjj-timer') || 'null'); if (saved) { S.work = +saved.work || 300; S.rest = saved.rest >= 0 ? +saved.rest : 60; S.muted = !!saved.muted; S.prep = saved.prep !== false; S.music = !!saved.music; S.shark = !!saved.shark; if (S.shark) { S.work = S.work === 20 ? 20 : 30; S.rest = 0; } } } catch (e) {}
   function save() { try { localStorage.setItem('cmjj-timer', JSON.stringify(S)); } catch (e) {} if (typeof scheduleBuild === 'function') scheduleBuild(); }
 
   // ---------- timer state
@@ -317,7 +324,7 @@ html.phonefull .about { display: none; }
   var ctx = null;
   function audio() {
     if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') { try { ctx.resume(); } catch (e) {} } // also wakes it after music or a call interrupts it
     return ctx;
   }
   var OUT = null; // while the background track is being built, sounds are drawn into it instead of played
@@ -363,7 +370,7 @@ html.phonefull .about { display: none; }
   };
   function play(name) {
     if (S.muted) return;
-    if (name === 'thirty') { if (document.visibilityState === 'visible') sounds.thirty(); return; } // the voice only works with the screen on; the track has a soft pip too
+    if (name === 'thirty') { if (S.music) sounds.tick(); else if (document.visibilityState === 'visible') sounds.thirty(); return; } // in music mode a pip, since the voice would stop the music // the voice only works with the screen on; the track has a soft pip too
     if (!useTrack) sounds[name]();
   }
 
@@ -403,16 +410,17 @@ html.phonefull .about { display: none; }
       if (W >= 45) sounds.tick(L - 30);
     }).then(function (buf) {
       if (trackURL) URL.revokeObjectURL(trackURL);
-      trackURL = toWav(buf); trackEl.src = trackURL; trackKey = key;
+      trackURL = toWav(buf); if (!S.music) trackEl.src = trackURL; trackKey = key;
       if (running) syncAudio();
     }).catch(function () { useTrack = false; });
   }
   function buildIntro() { // the 10 second get ready, for when the rest is too short to hold it
-    render(PREP, function () { pips(PREP, PREP); }).then(function (buf) { introURL = toWav(buf); introEl.src = introURL; }).catch(function () {});
+    render(PREP, function () { pips(PREP, PREP); }).then(function (buf) { introURL = toWav(buf); if (!S.music) introEl.src = introURL; }).catch(function () {});
   }
   function scheduleBuild() { clearTimeout(buildT); buildT = setTimeout(buildTrack, 250); }
   function stopAudio() { trackEl.pause(); introEl.pause(); introEl.onended = null; useTrack = false; }
   function syncAudio() { // line the track up with the clock and play it
+    if (S.music) { trackEl.pause(); introEl.pause(); introEl.onended = null; useTrack = false; return; } // music mode: plain sounds that mix with the music
     if (!running || !trackKey || trackKey !== [S.work, restLen(), S.shark].join()) { if (!trackKey) useTrack = false; return; }
     var Rs = restLen(), rem = Math.max(0, endAt - Date.now()) / 1000, p;
     trackEl.muted = introEl.muted = S.muted;
@@ -432,16 +440,26 @@ html.phonefull .about { display: none; }
     var Rs = restLen(), p = phase === 'work' ? Rs + (S.work - rem / 1000) : Rs - rem / 1000;
     if (Math.abs(trackEl.currentTime - p) > 0.3) { try { trackEl.currentTime = p; } catch (e) {} }
   }
-  if ('mediaSession' in navigator) {
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Round timer', artist: 'Costa Mesa Jiu Jitsu' });
-      navigator.mediaSession.setActionHandler('play', function () { if (!running) start(); });
-      navigator.mediaSession.setActionHandler('pause', function () { if (running) pause(); });
-    } catch (e) {}
+  function mediaMode() { // in music mode the page must not act like a music player, or iPhone pauses the music for it
+    var ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+    if (S.music) {
+      [trackEl, introEl].forEach(function (el) { el.pause(); if (el.getAttribute('src')) { el.removeAttribute('src'); try { el.load(); } catch (e) {} } });
+      if (ms) { try { ms.metadata = null; ms.setActionHandler('play', null); ms.setActionHandler('pause', null); } catch (e) {} }
+    } else {
+      if (trackURL && trackEl.getAttribute('src') !== trackURL) trackEl.src = trackURL;
+      if (introURL && introEl.getAttribute('src') !== introURL) introEl.src = introURL;
+      if (ms) {
+        try {
+          ms.metadata = new MediaMetadata({ title: 'Round timer', artist: 'Costa Mesa Jiu Jitsu' });
+          ms.setActionHandler('play', function () { if (!running) start(); });
+          ms.setActionHandler('pause', function () { if (running) pause(); });
+        } catch (e) {}
+      }
+    }
   }
   function unlockSound() { // phones only allow sound after a tap, so prime it on the first press
     audio();
-    if ('speechSynthesis' in window && !unlockSound.done) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+    if ('speechSynthesis' in window && !unlockSound.done && !S.music) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
     unlockSound.done = true;
   }
 
@@ -474,7 +492,7 @@ html.phonefull .about { display: none; }
     app.dataset.phase = phase;
     app.dataset.state = running ? 'running' : (started ? 'paused' : 'ready');
     phaseText.textContent = (phase === 'work' ? (S.shark ? (started ? 'Survived ' + (round - 1) : 'Shark Tank') : 'Round ' + round) : phase === 'prep' ? 'Get Ready' : 'Rest') + (started && !running ? ' · Paused' : '');
-    if (!started) nextEl.innerHTML = 'Tap the clock or press start';
+    if (!started) nextEl.innerHTML = S.music ? (noMix() ? 'On iPhone, only Safari can play the timer over your music. <a href="x-safari-https://costamesajiujitsu.com/timer/">Open in Safari</a>' : 'Music mode: sounds play over your music. Keep the screen on.') : 'Tap the clock or press start';
     else if (phase === 'prep') nextEl.innerHTML = 'Next: <b>round 1 \u00b7 ' + fmt(S.work) + '</b>';
     else if (S.shark) nextEl.innerHTML = 'Shark Tank: <b>new partner every ' + fmt(S.work) + '</b>';
     else if (phase === 'work') nextEl.innerHTML = S.rest ? 'Next: <b>rest ' + fmt(S.rest) + '</b>' : 'Next: <b>round ' + (round + 1) + '</b>';
@@ -489,7 +507,7 @@ html.phonefull .about { display: none; }
     });
     document.querySelectorAll('.preset').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.shark ? S.shark : !S.shark && +b.dataset.work === S.work && +b.dataset.rest === S.rest)); });
     $('sharkOut').textContent = (S.shark ? fmt(S.work) : '0:30') + ' each';
-    muteBtn.setAttribute('aria-pressed', String(S.muted));
+    muteBtn.setAttribute('aria-pressed', String(S.muted)); $('music').setAttribute('aria-pressed', String(!!S.music));
     $('prep').setAttribute('aria-pressed', String(S.prep)); $('prepOut').textContent = S.prep ? '10s \u00b7 On' : 'Off';
     muteBtn.title = S.muted ? 'Sound off (M)' : 'Mute sound (M)';
   }
@@ -560,12 +578,26 @@ html.phonefull .about { display: none; }
   }
   function preset(w, r) { S.shark = false; S.work = w; S.rest = r; save(); reset(); }
   function shark() { S.work = S.shark && S.work === 30 ? 20 : 30; S.rest = 0; S.shark = true; save(); reset(); }
+  function noMix() { // iPhone browsers other than Safari keep their own sound rules and pause music
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return ios && (/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua) || !navigator.audioSession);
+  }
+  function setSession() { // music mode asks the phone to mix the timer sounds in with other audio
+    try { if (navigator.audioSession) navigator.audioSession.type = S.music ? 'ambient' : 'auto'; } catch (e) {}
+  }
+  function toggleMusic() { // the sound has to be restarted after the mode changes, or iPhone keeps treating it the old way
+    S.music = !S.music; save(); setSession(); mediaMode();
+    if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+    audio(); syncAudio(); drawLabels();
+  }
   function toggleMute() { S.muted = !S.muted; save(); trackEl.muted = introEl.muted = S.muted; if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
   $('stage').addEventListener('click', function () { if (wasClean) { wasClean = false; return; } toggle(); }); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
+  nextEl.addEventListener('click', function (e) { if (e.target.tagName === 'A') e.stopPropagation(); });
+  $('music').addEventListener('click', function () { toggleMusic(); unlockSound(); });
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
   $('prep').addEventListener('click', togglePrep);
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });
@@ -622,7 +654,7 @@ html.phonefull .about { display: none; }
     else if (k === 'g') togglePrep();
   });
 
-  reset();
+  reset(); setSession(); mediaMode();
   buildTrack(); buildIntro();
 })();
 </script>

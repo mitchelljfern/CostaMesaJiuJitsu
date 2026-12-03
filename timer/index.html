@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Jiu Jitsu Round Timer | Costa Mesa Jiu Jitsu</title>
-<meta name="description" content="A free jiu jitsu round timer for your phone or gym TV. Live rounds, drilling and situational presets, a 30 second call, 5 second countdown beeps and a mute button. From Costa Mesa Jiu Jitsu.">
+<meta name="description" content="A free jiu jitsu round timer for your phone or gym TV. Live rounds, drilling, situationals and shark tank presets, a 30 second call, 5 second countdown beeps and a mute button. From Costa Mesa Jiu Jitsu.">
 <link rel="canonical" href="https://costamesajiujitsu.com/timer/">
 <meta property="og:title" content="Free Jiu Jitsu Round Timer">
 <meta property="og:description" content="Live rounds, drilling and situationals on your phone or gym TV. Free from Costa Mesa Jiu Jitsu.">
@@ -101,7 +101,7 @@ html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .btn.go { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent); }
 .btn.go:hover { background: var(--glow); border-color: var(--glow); }
 .app[data-state="running"] .btn.go { background: var(--chip); border-color: var(--line-strong); color: var(--fg); }
-.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .preset { min-height: 56px; padding: 8px 6px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--chip); display: grid; gap: 2px; place-content: center; text-align: center; }
 .preset b { font: 800 13px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg); }
 .preset small { font: 400 19px/1 var(--font-condensed); letter-spacing: 0.04em; color: var(--fg-muted); }
@@ -129,6 +129,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   .controls { max-width: 1700px; grid-template-columns: minmax(260px, 1.3fr) minmax(330px, 1.6fr) minmax(300px, 1.4fr); align-items: stretch; gap: 12px; }
   .controls .hint, .controls .sound-note { grid-column: 1 / -1; }
   .main-btns, .presets, .adjust { gap: 8px; }
+  .presets { grid-template-columns: repeat(4, 1fr); }
   .btn, .preset, .adj, .adj button { min-height: 64px; height: 100%; }
   .adj { grid-template-columns: 44px 1fr 44px; }
   .brand img { width: clamp(170px, 12vw, 280px); }
@@ -154,6 +155,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   .btn.prep { font-size: 9.5px; gap: 2px; }
   .btn.prep small { font-size: 15px; }
   .main-btns, .presets, .adjust { gap: 5px; }
+  .presets { grid-template-columns: repeat(4, 1fr); }
   .preset { padding: 4px 2px; }
   .preset b { font-size: 9.5px; letter-spacing: 0.03em; }
   .preset small { font-size: 14px; }
@@ -227,6 +229,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       <button class="preset" type="button" data-work="300" data-rest="60" aria-pressed="false"><b>Live Rounds</b><small>5:00 / 1:00</small></button>
       <button class="preset" type="button" data-work="180" data-rest="30" aria-pressed="false"><b>Drilling</b><small>3:00 / 0:30</small></button>
       <button class="preset" type="button" data-work="60" data-rest="20" aria-pressed="false"><b>Situationals</b><small>1:00 / 0:20</small></button>
+      <button class="preset" type="button" data-shark="1" aria-pressed="false" title="Tap again to switch between 30 and 20 seconds"><b>Shark Tank</b><small id="sharkOut">0:30 each</small></button>
     </div>
     <div class="adjust">
       <div class="adj work">
@@ -253,6 +256,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       <li><b>Live Rounds:</b> 5 minute rounds, 1 minute rest (the default)</li>
       <li><b>Drilling:</b> 3 minutes on, 30 seconds rest</li>
       <li><b>Situationals:</b> 1 minute on, 20 seconds rest</li>
+      <li><b>Shark Tank:</b> one person stays in while fresh partners rotate in every 30 seconds (tap it again for 20), with no rest. A bell sounds at each switch and the counter shows how many rounds they have survived.</li>
       <li>Tap the clock to start or pause.</li>
       <li>A 10 second Get Ready countdown runs before the first round. Tap Get Ready to turn it off.</li>
       <li>Use the + and &minus; buttons to change round or rest time, even mid round.</li>
@@ -278,7 +282,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   // ---------- settings (remembered on this device)
   var S = { work: 300, rest: 60, muted: false, prep: true };
   var PREP = 10; // get ready countdown, seconds
-  try { var saved = JSON.parse(localStorage.getItem('cmjj-timer') || 'null'); if (saved) { S.work = +saved.work || 300; S.rest = saved.rest >= 0 ? +saved.rest : 60; S.muted = !!saved.muted; S.prep = saved.prep !== false; } } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem('cmjj-timer') || 'null'); if (saved) { S.work = +saved.work || 300; S.rest = saved.rest >= 0 ? +saved.rest : 60; S.muted = !!saved.muted; S.prep = saved.prep !== false; S.shark = !!saved.shark; if (S.shark) { S.work = S.work === 20 ? 20 : 30; S.rest = 0; } } } catch (e) {}
   function save() { try { localStorage.setItem('cmjj-timer', JSON.stringify(S)); } catch (e) {} }
 
   // ---------- timer state
@@ -351,16 +355,17 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
       timeEl.innerHTML = str.split('').map(function (ch) { return ch === ':' ? '<span class="colon">:</span>' : '<span>' + ch + '</span>'; }).join('');
       timeEl.setAttribute('aria-label', str); timeEl.classList.toggle('long', str.length > 4);
     }
-    timeEl.classList.toggle('final', running && sec <= 5 && sec > 0);
+    timeEl.classList.toggle('final', running && sec <= 5 && sec > 0 && !(S.shark && phase === 'work'));
     var total = phaseLen();
     barEl.style.width = total ? (100 * (1 - Math.max(0, ms) / total)).toFixed(2) + '%' : '100%';
   }
   function drawLabels() {
     app.dataset.phase = phase;
     app.dataset.state = running ? 'running' : (started ? 'paused' : 'ready');
-    phaseText.textContent = (phase === 'work' ? 'Round ' + round : phase === 'prep' ? 'Get Ready' : 'Rest') + (started && !running ? ' · Paused' : '');
+    phaseText.textContent = (phase === 'work' ? (S.shark ? (started ? 'Survived ' + (round - 1) : 'Shark Tank') : 'Round ' + round) : phase === 'prep' ? 'Get Ready' : 'Rest') + (started && !running ? ' · Paused' : '');
     if (!started) nextEl.innerHTML = 'Tap the clock or press start';
     else if (phase === 'prep') nextEl.innerHTML = 'Next: <b>round 1 \u00b7 ' + fmt(S.work) + '</b>';
+    else if (S.shark) nextEl.innerHTML = 'Shark Tank: <b>new partner every ' + fmt(S.work) + '</b>';
     else if (phase === 'work') nextEl.innerHTML = S.rest ? 'Next: <b>rest ' + fmt(S.rest) + '</b>' : 'Next: <b>round ' + (round + 1) + '</b>';
     else nextEl.innerHTML = 'Next: <b>round ' + (round + 1) + ' · ' + fmt(S.work) + '</b>';
     goText.textContent = running ? 'Pause' : (started ? 'Resume' : 'Start');
@@ -369,9 +374,10 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     $('restOut').value = fmt(S.rest); $('restOut').textContent = fmt(S.rest);
     document.querySelectorAll('[data-adj]').forEach(function (b) {
       var k = b.dataset.adj, d = +b.dataset.dir;
-      b.disabled = d < 0 && (k === 'work' ? S.work <= 15 : S.rest <= 0);
+      b.disabled = S.shark ? (k === 'rest' || (k === 'work' && (d < 0 ? S.work <= 20 : S.work >= 30))) : d < 0 && (k === 'work' ? S.work <= 15 : S.rest <= 0);
     });
-    document.querySelectorAll('.preset').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.work === S.work && +b.dataset.rest === S.rest)); });
+    document.querySelectorAll('.preset').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.shark ? S.shark : !S.shark && +b.dataset.work === S.work && +b.dataset.rest === S.rest)); });
+    $('sharkOut').textContent = (S.shark ? fmt(S.work) : '0:30') + ' each';
     muteBtn.setAttribute('aria-pressed', String(S.muted));
     $('prep').setAttribute('aria-pressed', String(S.prep)); $('prepOut').textContent = S.prep ? '10s \u00b7 On' : 'Off';
     muteBtn.title = S.muted ? 'Sound off (M)' : 'Mute sound (M)';
@@ -386,6 +392,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     while (rem <= 0 && guard++ < 50) {
       if (phase === 'work') {
         if (S.rest > 0) { phase = 'rest'; endAt += S.rest * 1000; play('end'); }
+        else if (S.shark) { round++; endAt += S.work * 1000; play('start'); } // shark tank: one sound at each switch
         else { round++; endAt += S.work * 1000; play('end'); setTimeout(function () { play('start'); }, 900); }
       } else if (phase === 'prep') { phase = 'work'; endAt += S.work * 1000; play('start'); }
       else { phase = 'work'; round++; endAt += S.work * 1000; play('start'); }
@@ -394,7 +401,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     }
     var sec = Math.ceil(rem / 1000);
     if (sec !== lastSec) {
-      if (lastSec !== null && sec >= 1 && sec <= 5 && phaseLen() > 6000) play('tick');
+      if (lastSec !== null && sec >= 1 && sec <= 5 && phaseLen() > 6000 && !(S.shark && phase === 'work')) play('tick');
       if (phase === 'work' && sec === 30 && !called30 && S.work >= 45 && lastSec !== null) { called30 = true; play('thirty'); }
       lastSec = sec;
     }
@@ -424,7 +431,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   }
   function toggle() { running ? pause() : start(); }
   function adjust(kind, dir) {
-    var step = kind === 'work' ? workStep(dir) : 10, before = S[kind];
+    var step = kind === 'work' ? (S.shark ? 10 : workStep(dir)) : 10, before = S[kind];
+    if (S.shark && kind === 'rest') return;
     S[kind] = Math.max(kind === 'work' ? 15 : 0, Math.min(60 * 60, before + dir * step));
     var delta = (S[kind] - before) * 1000;
     if (!delta) return;
@@ -437,7 +445,8 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
     }
     drawLabels(); drawTime(running ? endAt - Date.now() : remaining);
   }
-  function preset(w, r) { S.work = w; S.rest = r; save(); reset(); }
+  function preset(w, r) { S.shark = false; S.work = w; S.rest = r; save(); reset(); }
+  function shark() { S.work = S.shark && S.work === 30 ? 20 : 30; S.rest = 0; S.shark = true; save(); reset(); }
   function toggleMute() { S.muted = !S.muted; save(); if (S.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); drawLabels(); }
 
   goBtn.addEventListener('click', toggle);
@@ -447,7 +456,7 @@ html[data-mode="light"] .preset[aria-pressed="true"] { border-color: var(--work)
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
   $('prep').addEventListener('click', togglePrep);
   document.querySelectorAll('[data-adj]').forEach(function (b) { b.addEventListener('click', function () { adjust(b.dataset.adj, +b.dataset.dir); }); });
-  document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { preset(+b.dataset.work, +b.dataset.rest); }); });
+  document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.shark) shark(); else preset(+b.dataset.work, +b.dataset.rest); }); });
 
   // full screen (hidden where the browser cannot do it, like iPhone Safari)
   var root = document.documentElement;

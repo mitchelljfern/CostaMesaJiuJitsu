@@ -95,6 +95,7 @@ html[data-mode="light"] .app[data-state="running"] .time { box-shadow: none; }
 .bar i { display: block; height: 100%; width: 0; background: var(--phase); border-radius: inherit; }
 .next { margin-top: 14px; font: 700 clamp(15px, min(1.8cqw, 2.6cqh), 26px)/1.2 var(--font-body); color: var(--fg-muted); letter-spacing: 0.02em; }
 .next b { color: var(--fg-body); }
+.next a { color: var(--work); }
 
 /* controls */
 .controls { display: grid; gap: 12px; width: 100%; max-width: 760px; margin-inline: auto; }
@@ -491,7 +492,7 @@ html.phonefull .about { display: none; }
     app.dataset.phase = phase;
     app.dataset.state = running ? 'running' : (started ? 'paused' : 'ready');
     phaseText.textContent = (phase === 'work' ? (S.shark ? (started ? 'Survived ' + (round - 1) : 'Shark Tank') : 'Round ' + round) : phase === 'prep' ? 'Get Ready' : 'Rest') + (started && !running ? ' · Paused' : '');
-    if (!started) nextEl.innerHTML = S.music ? 'Music mode: sounds play over your music. Keep the screen on.' : 'Tap the clock or press start';
+    if (!started) nextEl.innerHTML = S.music ? (noMix() ? 'On iPhone, only Safari can play the timer over your music. <a href="x-safari-https://costamesajiujitsu.com/timer/">Open in Safari</a>' : 'Music mode: sounds play over your music. Keep the screen on.') : 'Tap the clock or press start';
     else if (phase === 'prep') nextEl.innerHTML = 'Next: <b>round 1 \u00b7 ' + fmt(S.work) + '</b>';
     else if (S.shark) nextEl.innerHTML = 'Shark Tank: <b>new partner every ' + fmt(S.work) + '</b>';
     else if (phase === 'work') nextEl.innerHTML = S.rest ? 'Next: <b>rest ' + fmt(S.rest) + '</b>' : 'Next: <b>round ' + (round + 1) + '</b>';
@@ -577,6 +578,10 @@ html.phonefull .about { display: none; }
   }
   function preset(w, r) { S.shark = false; S.work = w; S.rest = r; save(); reset(); }
   function shark() { S.work = S.shark && S.work === 30 ? 20 : 30; S.rest = 0; S.shark = true; save(); reset(); }
+  function noMix() { // iPhone browsers other than Safari keep their own sound rules and pause music
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return ios && (/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua) || !navigator.audioSession);
+  }
   function setSession() { // music mode asks the phone to mix the timer sounds in with other audio
     try { if (navigator.audioSession) navigator.audioSession.type = S.music ? 'ambient' : 'auto'; } catch (e) {}
   }
@@ -591,6 +596,7 @@ html.phonefull .about { display: none; }
   $('stage').addEventListener('click', function () { if (wasClean) { wasClean = false; return; } toggle(); }); // tap the clock to start or pause
   $('reset').addEventListener('click', reset);
   muteBtn.addEventListener('click', function () { unlockSound(); toggleMute(); });
+  nextEl.addEventListener('click', function (e) { if (e.target.tagName === 'A') e.stopPropagation(); });
   $('music').addEventListener('click', function () { toggleMusic(); unlockSound(); });
   function togglePrep() { S.prep = !S.prep; save(); drawLabels(); }
   $('prep').addEventListener('click', togglePrep);

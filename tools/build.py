@@ -424,7 +424,7 @@ trial_ok = '''<div class="form-ok" id="formOk" hidden>
         <p class="kicker">You're in</p>
         <p class="display">See you on the mat</p>
         <p>Thanks, <span data-ok-name>friend</span>. We'll text <span data-ok-phone></span> shortly to confirm <span data-ok-class></span>. Show up 10 minutes early and wear something comfortable with no zippers.</p>
-        <p><a href="/waiver/">Sign your waiver online</a> before you come.</p>
+        <p>Save time at the front desk: <a href="/waiver/">sign your waiver online</a> before you come.</p>
         <p class="form-fine">Questions before then? Call or text 949-556-1178.</p>
       </div>'''
 
@@ -472,7 +472,7 @@ ft_body = f'''<section class="page-hero">
       {crumbs('Free trial')}
       <p class="kicker">Free trial<span class="tiny-star" aria-hidden="true"></span>Costa Mesa, CA</p>
       <h1 class="display h1">Your first 3 days are <em>free</em></h1>
-      <p class="lead">Try any class, kids or adults, Gi or NoGi. Beginners welcome.</p>
+      <p class="lead">Whether you're a beginner, an experienced practitioner, or someone seeking a fun way to stay active, our gym offers options for everyone.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#book">Get my free 3-day pass</a>
         <a class="btn btn-outline" href="/#schedule">See the schedule</a>
@@ -486,9 +486,9 @@ ft_body = f'''<section class="page-hero">
 <section class="section">
   <div class="wrap">
     <div class="cards3">
-      <div class="info-card reveal"><span class="num">01</span><h3>Small classes</h3><p>Coaches know your name and watch your technique.</p></div>
-      <div class="info-card reveal"><span class="num">02</span><h3>Beginner friendly</h3><p>Most of our students started with zero experience. Coaches walk you through everything.</p></div>
-      <div class="info-card reveal"><span class="num">03</span><h3>Family friendly</h3><p>Parents, kids and adults of every level train in the same ego-free gym.</p></div>
+      <div class="info-card reveal"><span class="num">01</span><h3>Small class sizes</h3><p>Get more one-on-one attention from coaches in a focused, supportive learning environment where you're never just a number.</p></div>
+      <div class="info-card reveal"><span class="num">02</span><h3>Risk-free trial</h3><p>Try any class free for 3 days. No pressure, no contracts, just a chance to experience what makes our community so special.</p></div>
+      <div class="info-card reveal"><span class="num">03</span><h3>Family-friendly culture</h3><p>Our gym is built on a welcoming, ego-free atmosphere where parents, kids, and adults of all skill levels train and grow together.</p></div>
     </div>
   </div>
 </section>
@@ -498,8 +498,10 @@ ft_body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="form-grid">
       <div class="form-side">
+        <p class="kicker">Free trial sign up</p>
         <h2 class="display h2">Pick your first class</h2>
-        <p class="lead">Your 3 days start the day you sign up.</p>
+        <p class="lead">Your 3 days start the day you sign up. Show up 10 minutes early and we will take it from there.</p>
+        {checks(["Any program, kids or adults", "Small classes, so coaches actually know your name", "Gear available in adult and kid sizes if you need it", "Parents welcome to watch from the mat edge"])}
         <p class="form-fine">Prefer to talk to a person? Call or text <a href="tel:{PHONE_TEL}" style="color:var(--fg)">{PHONE}</a>.</p>
       </div>
       {trial_form}
@@ -510,7 +512,7 @@ ft_body = f'''<section class="page-hero">
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head center"><h2 class="display h2">Good to know</h2></div>
+    <div class="section-head center"><p class="kicker">Questions</p><h2 class="display h2">Good to know</h2></div>
 {faq_html(ft_faq)}
   </div>
 </section>'''
@@ -538,7 +540,7 @@ pr_body = f'''<section class="page-hero">
       {crumbs('Pricing')}
       <p class="kicker">Memberships<span class="tiny-star" aria-hidden="true"></span>6-month, month-to-month, prepay, or a class pack</p>
       <h1 class="display h1">Simple <em>pricing</em></h1>
-      <p class="lead">Train unlimited, add a family member, or buy a 10-class pack. Your first 3 days are free.</p>
+      <p class="lead">Costa Mesa Jiu Jitsu membership options. Train unlimited, add a family member, or buy a 10-class pack. Your first 3 days are always free.</p>
     </div>
   </div>
 </section>
@@ -551,7 +553,7 @@ pr_body = f'''<section class="page-hero">
         <span class="plan-for">Not sure yet?</span>
         <div class="plan-name">3-Day Pass</div>
         <div class="plan-price"><b>Free</b><span>no card required</span></div>
-        <p>Try adult or kids classes for 3 days before you join.</p>
+        <p>Try adult or kids classes for 3 days before you join. No experience needed and no pressure to sign up.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="/free-trial/">Get a free 3-day pass</a></div>
       </div>
       <div class="panel reveal">
@@ -568,7 +570,7 @@ pr_body = f'''<section class="page-hero">
 
 <section class="section section-dark">
   <div class="wrap">
-    <div class="section-head center"><h2 class="display h2">Good to know</h2></div>
+    <div class="section-head center"><p class="kicker">Questions</p><h2 class="display h2">Good to know</h2></div>
 {faq_html(pr_faq)}
   </div>
 </section>'''
@@ -604,8 +606,9 @@ BRADY_FORM = r'''<section class="section form-band" id="request">
   <div class="wrap">
     <div class="form-grid">
       <div class="form-side">
+        <p class="kicker">Interested in a private lesson?</p>
         <h2 class="display h2">Train with Brady</h2>
-        <p class="lead">Tell us what you want to work on and Brady will reach out to find a time. Pricing varies by coach.</p>
+        <p class="lead">Tell us a little about what you want to work on and Brady will reach out to find a time. Pricing varies by coach.</p>
         <p class="form-fine">Rather talk now? Call or text <a href="tel:+19495561178">949-556-1178</a>.</p>
       </div>
       '''+private_form("Coach Brady Fink")+r'''
@@ -615,6 +618,7 @@ BRADY_FORM = r'''<section class="section form-band" id="request">
 </section>'''
 BRADY_CTA = r'''<section class="section form-band">
   <div class="wrap cta-band">
+    <p class="kicker">Train at Costa Mesa Jiu Jitsu</p>
     <h2 class="display h2">Your first 3 days are free</h2>
     <p class="lead" style="margin-inline:auto">Kids and adults, Gi and NoGi, with black belt coaching in Costa Mesa.</p>
     <div class="hero-actions">
@@ -635,7 +639,7 @@ pl_body = f'''<section class="page-hero">
       {crumbs('Private lessons')}
       <p class="kicker">Private lessons<span class="tiny-star" aria-hidden="true"></span>Kids, adults and families</p>
       <h1 class="display h1">Train private, <em>split the cost</em></h1>
-      <p class="lead">The fastest way to get better, with Coach Tony's full attention. Come solo, or bring up to 3 more people and split the cost.</p>
+      <p class="lead">The fastest way to get better, with Coach Tony's full attention. Come solo, or bring up to 3 more people and split the cost: a training partner, your kid, or the whole family.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#request">Request a private lesson</a>
         <a class="btn btn-outline" href="#team">Meet Coach Tony</a>
@@ -647,7 +651,7 @@ pl_body = f'''<section class="page-hero">
 
 <section class="section section-dark" id="team">
   <div class="wrap">
-    <div class="section-head center"><h2 class="display h2">{"Choose your coach" if BRADY_PRIVATES else "Coach Tony Misitano"}</h2></div>
+    <div class="section-head center"><p class="kicker">{"Black belt coaches" if BRADY_PRIVATES else "Your coach"}</p><h2 class="display h2">{"Choose your coach" if BRADY_PRIVATES else "Coach Tony Misitano"}</h2></div>
     <div class="coach-grid{"" if BRADY_PRIVATES else " one"}">
       <div class="coach reveal">
         <div class="coach-photo"><img src="/photos/coach-tony.webp" width="640" height="640" alt="Coach Tony Misitano smiling in a black gi" loading="lazy" decoding="async"></div>
@@ -667,8 +671,9 @@ pl_body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="form-grid">
       <div class="form-side">
+        <p class="kicker">Request a lesson</p>
         <h2 class="display h2">Tell us what you want to work on</h2>
-        {checks(["Parent and kid lessons: learn together, practice at home", "Kids and adults, any level, built around your goals"])}
+        {checks(["Groups of 2, 3 or 4 split the cost", "Parent and kid lessons: learn together, practice at home", "Family lessons when parents train along with the kids", "Kids and adults, any level, built around your goals"])}
         <p class="form-fine">Rather talk now? Call or text <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
       </div>
       {private_form()}
@@ -679,7 +684,7 @@ pl_body = f'''<section class="page-hero">
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head center"><h2 class="display h2">Good to know</h2></div>
+    <div class="section-head center"><p class="kicker">Questions</p><h2 class="display h2">Good to know</h2></div>
 {faq_html(pl_faq)}
   </div>
 </section>
@@ -697,7 +702,7 @@ bf_body = f'''<section class="page-hero">
       {crumbs('Coach Brady Fink')}
       <p class="kicker">Brazilian Jiu Jitsu black belt<span class="tiny-star" aria-hidden="true"></span>MMA coach</p>
       <h1 class="display h1">Coach <em>Brady Fink</em></h1>
-      <p class="lead">Brazilian Jiu Jitsu black belt with more than 20 years competing and coaching in jiu jitsu and MMA.</p>
+      <p class="lead">Brady Fink is a Brazilian Jiu Jitsu Black Belt &amp; Martial Artist with over two decades of experience in competing in Brazilian Jiu Jitsu, MMA, and coaching at the highest levels of the sport.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="{'#request' if BRADY_PRIVATES else '/free-trial/'}">{'Book a private with Brady' if BRADY_PRIVATES else 'Try 3 days free'}</a>
         <a class="btn btn-outline" href="{'/free-trial/' if BRADY_PRIVATES else '/#schedule'}">{'Try 3 days free' if BRADY_PRIVATES else 'See the schedule'}</a>
@@ -712,8 +717,9 @@ bf_body = f'''<section class="page-hero">
     <div class="split2">
       <div class="bio reveal">
         <p class="kicker">About Brady</p>
-        <p>Brady has coached some of the best fighters in the world on striking, grappling and strategy, including former UFC Middleweight Champion Michael Bisping.</p>
-        <p>He teaches everyday students with the same care he gives champions.</p>
+        <p>Brady combines his technical expertise with years of experience training elite fighters, making him a sought-after mentor in the martial arts world.</p>
+        <p>Brady has played a pivotal role in the careers of some of the top fighters globally, including former UFC Middleweight Champion Michael Bisping. His deep understanding of MMA striking, grappling, and strategy has helped fighters excel in the Octagon and beyond.</p>
+        <p>With a proven history of guiding both champions and everyday practitioners, Brady's coaching provides an inspiring and supportive environment for anyone looking to grow in martial arts.</p>
       </div>
       <div class="panel reveal">
         <p class="kicker">At a glance</p>
@@ -763,7 +769,7 @@ kids_body = f'''<section class="page-hero">
       {crumbs('Kids jiu jitsu')}
       <p class="kicker">Ages 4 to 12<span class="tiny-star" aria-hidden="true"></span>Costa Mesa, CA</p>
       <h1 class="display h1">Kids <em>Jiu Jitsu</em></h1>
-      <p class="lead">Confidence that lasts longer than a trophy. We teach kids to stay safe, stay calm and treat people well.</p>
+      <p class="lead">Confidence that lasts longer than a trophy. Our kids program is built around three things: staying safe, staying calm, and treating people well.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#book">Try 3 days free</a>
         <a class="btn btn-outline" href="#programs">See class times</a>
@@ -776,7 +782,7 @@ kids_body = f'''<section class="page-hero">
 
 <section class="section" id="programs" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><h2 class="display h2">Find the right class</h2></div>
+    <div class="section-head"><p class="kicker">Two programs by age</p><h2 class="display h2">Find the right class</h2></div>
     <div class="programs programs-2">
       {kid_cards}
     </div>
@@ -785,7 +791,7 @@ kids_body = f'''<section class="page-hero">
 
 <section class="section section-dark">
   <div class="wrap">
-    <div class="section-head"><h2 class="display h2">What your kid gets out of it</h2></div>
+    <div class="section-head"><p class="kicker">For parents</p><h2 class="display h2">What your kid gets out of it</h2></div>
     {reasons}
     </div>
   </div>
@@ -793,7 +799,7 @@ kids_body = f'''<section class="page-hero">
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2 class="display h2">Pricing</h2></div>
+    <div class="section-head"><p class="kicker">Kids memberships</p><h2 class="display h2">Simple pricing</h2></div>
     <div class="split2">
       <div class="panel reveal">
         <span class="plan-for">Kids</span>
@@ -808,7 +814,7 @@ kids_body = f'''<section class="page-hero">
         <span class="plan-for">Families</span>
         <div class="plan-name">Family Add-On</div>
         <div class="plan-price"><b>$120</b><span>/ month</span></div>
-        <p>Add a sibling or a parent to any unlimited membership.</p>
+        <p>Add a sibling or a parent to any unlimited membership and train together.</p>
         <div class="hero-actions"><a class="btn btn-ghost" href="tel:{PHONE_TEL}">Call to add</a></div>
         <p class="form-fine" style="margin:0">{PHONE} or <a href="mailto:{EMAIL}">email us</a></p>
       </div>
@@ -821,9 +827,10 @@ kids_body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="form-grid">
       <div class="form-side">
+        <p class="kicker">Free 3-day kids pass</p>
         <h2 class="display h2">Your child's first 3 days are on us</h2>
-        <p class="lead">Come as often as you like for 3 days, starting the day you sign up. No card, no contract.</p>
-        {checks(["Small classes, so coaches know your kid's name", "Parents can watch from the mat edge"])}
+        <p class="lead">Pick a first class and come as often as you like for 3 days, starting the day you sign up. No card, no contract, no pressure.</p>
+        {checks(["Little Ninjas (4 to 6) and Youth (7 to 12)", "Small classes, so coaches actually know your kid's name", "Kids gear available if you need it", "Parents welcome to watch from the mat edge"])}
         <p class="form-fine">Prefer to talk to a person? Call or text <a href="tel:{PHONE_TEL}" style="color:var(--fg)">{PHONE}</a>.</p>
       </div>
       {kid_form}
@@ -834,7 +841,7 @@ kids_body = f'''<section class="page-hero">
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head center"><h2 class="display h2">Good to know</h2></div>
+    <div class="section-head center"><p class="kicker">Parents ask</p><h2 class="display h2">Good to know</h2></div>
 {faq_html(kids_faq)}
   </div>
 </section>'''

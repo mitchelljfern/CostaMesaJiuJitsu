@@ -4,11 +4,11 @@
  *   1. This script catches the click/submit first, before HighLevel's tracker can see it.
  *   2. It checks the form is filled in, gets an invisible Cloudflare Turnstile token (no puzzle),
  *      and sends everything to the Google Apps Script (tools/google-sheet-backup.gs).
- *   3. The Apps Script verifies the token, scores the lead and saves it:
- *        real lead -> "Leads" tab, and this script releases the submission so HighLevel captures it
- *        spam      -> "Spam" tab only; HighLevel never sees it and the bot just gets a thank-you screen
- *   The browser also runs the same warning-sign check, so obvious bots are stopped even if the Apps Script
- *   doesn't answer. If neither flags it, the lead goes through, so nothing real is lost.
+ *   3. The visitor sees the thank-you at once. In the background the Apps Script verifies the token, scores the lead and saves it:
+ *        real lead -> "Leads" tab, alert email and client dashboard
+ *        spam      -> "Spam" tab only
+ *   The browser runs the same warning-sign check and decides on the spot: a clean submission is released
+ *   so HighLevel captures it, a flagged one just gets a thank-you screen and never reaches HighLevel.
  *
  * Settings: TURNSTILE_SITEKEY (public key from Cloudflare) and SHEET_URL (Apps Script web app URL).
  */
@@ -150,7 +150,7 @@
     if (invalid(f)) return;
     f.__sending = true; busy(f, true);
     getToken(f, function (token) {
-      var d = new URLSearchParams(new FormData(f)), t = adTags(), settled = false;
+      var d = new URLSearchParams(new FormData(f)), t = adTags();
       d.set('form', label(f)); d.set('page', location.pathname); d.set('referrer', document.referrer || '');
       Object.keys(t).forEach(function (k) { d.set(k, t[k]); });
       d.set('hp', d.get(HP) || ''); d.delete(HP);
@@ -159,17 +159,14 @@
       if (d.get('people')) d.set('who', [d.get('who'), d.get('people')].filter(Boolean).join(', '));   // group size shows in the sheet and alert email
       var flags = suspect(d), localSpam = flags.length >= 2;
       d.set('client_flags', flags.join(','));
-      function finish(spam) {
-        if (settled) return; settled = true;
-        f.__sending = false; busy(f, false); resetToken(f);
-        if (spam) quietThanks(f); else release(f);
+      // Send to the Apps Script in the background and show the thank-you right away. The Apps Script takes
+      // several seconds to answer, so the visitor no longer waits for it. It still sorts spam into the Spam tab;
+      // the browser check above decides whether HighLevel sees the lead.
+      if (SHEET_URL && window.fetch) {
+        try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(function () {}); } catch (e) {}
       }
-      if (!SHEET_URL || !window.fetch) return finish(localSpam);
-      var timer = setTimeout(function () { finish(localSpam); }, 9000);   // no answer: go with the local check
-      fetch(SHEET_URL, { method: 'POST', body: d })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { clearTimeout(timer); finish(localSpam || !!(j && j.spam)); })
-        .catch(function () { clearTimeout(timer); finish(localSpam); });
+      f.__sending = false; busy(f, false); resetToken(f);
+      if (localSpam) quietThanks(f); else release(f);
     });
   }
 

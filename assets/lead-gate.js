@@ -156,6 +156,8 @@
       d.set('hp', d.get(HP) || ''); d.delete(HP);
       d.set('ms', String(Date.now() - started)); d.set('touched', touched ? '1' : '0');
       d.set('cf_token', token); d.set('host', location.hostname);
+      var sms = f.querySelector('[name="sms_consent"]');
+      if (sms) d.set('sms_consent', sms.checked ? 'Yes' : 'No');   // optional box: record a clear Yes or No
       if (d.get('people')) d.set('who', [d.get('who'), d.get('people')].filter(Boolean).join(', '));   // group size shows in the sheet and alert email
       var flags = suspect(d), localSpam = flags.length >= 2;
       d.set('client_flags', flags.join(','));

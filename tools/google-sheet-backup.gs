@@ -44,13 +44,16 @@ function doPost(e) {
     const classOrItem = p.cls || (p.size ? [p.size, p.rank ? p.rank + ' belt' : ''].filter(String).join(', ') : '');
     const row = [
       new Date(), p.form, p.name, p.phone, p.email, p.age || p.who, classOrItem, p.when, p.goal, p.coach,
-      p.heard, p.page, p.utm_source, p.utm_medium, p.utm_campaign, p.utm_content, p.utm_term, p.referrer
+      p.heard, p.page, p.utm_source, p.utm_medium, p.utm_campaign, p.utm_content, p.utm_term, p.referrer,
+      p.sms_consent || ''
     ].map((v, i) => (i === 0 ? v : clean(v)));
 
     if (verdict.spam) {
-      spamSheet().appendRow(row.concat([verdict.reasons.join(', ')]));
+      spamSheet().appendRow(row.slice(0, 18).concat([verdict.reasons.join(', ')]));   // Spam tab keeps its old columns
     } else {
-      SpreadsheetApp.getActive().getSheetByName(SHEET_NAME).appendRow(row);
+      const leads = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+      if (!leads.getRange(1, 19).getValue()) leads.getRange(1, 19).setValue('SMS consent').setFontWeight('bold');
+      leads.appendRow(row);
       sendToDashboard(p, classOrItem);
       if (ALERT_EMAIL) {
         MailApp.sendEmail({
@@ -58,6 +61,7 @@ function doPost(e) {
           subject: 'New CMJJ Site Lead: ' + (p.form || 'form') + ' from ' + (p.name || 'someone'),
           body: ['Form: ' + p.form, 'Name: ' + p.name, 'Phone: ' + p.phone, 'Email: ' + p.email,
                  'Who / age: ' + (p.age || p.who || ''), 'Class: ' + classOrItem, 'Page: ' + p.page,
+                 'OK to text: ' + (p.sms_consent || 'n/a'),
                  'Source: ' + [p.utm_source, p.utm_campaign].filter(String).join(' / ')].join('\n')
         });
       }

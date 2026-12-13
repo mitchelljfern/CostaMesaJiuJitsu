@@ -139,8 +139,10 @@ for p in pages:
         if not box:
             bad(f'{p}: form "{fid}" asks for a phone number but has no text message consent checkbox.')
         else:
-            if 'required' not in box.group(0):
-                bad(f'{p}: form "{fid}": the consent checkbox must be required.')
+            if re.search(r'\srequired', box.group(0)):
+                bad(f'{p}: form "{fid}": the consent checkbox must NOT be required. Texting is optional (Twilio/carrier rule).')
+            if 'promotion' in form:
+                bad(f'{p}: form "{fid}": the consent wording must not mention promotions. Texts are transactional only.')
             if re.search(r'\schecked', box.group(0)):
                 bad(f'{p}: form "{fid}": the consent checkbox must NOT be pre-checked.')
             if CONSENT not in form:
@@ -152,6 +154,8 @@ LEGAL = ['No mobile information will be shared with third parties/affiliates for
          'Msg &amp; data rates may apply.', 'Carriers are not liable for delayed or undelivered messages.']
 for p in ('privacy-policy/index.html', 'terms-of-service/index.html'):
     s = rd(p)
+    if re.search(r'occasional promotions|marketing text messages is not', s):
+        bad(f'{p}: the texting section mentions promotional texts. The program is transactional/customer care only.')
     for line in LEGAL:
         if line not in s:
             bad(f'{p}: a carrier-required line is missing or reworded: "{line[:60]}..."')

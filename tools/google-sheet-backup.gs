@@ -18,6 +18,9 @@
  *   4. Optional: put an email address in ALERT_EMAIL below to get an email for every real lead.
  *      Real leads are also copied to the client dashboard at dashboard.socialupgrades.com (see sendToDashboard).
  *      Nothing to set up for that: no key or password. Spam is never sent.
+ *   4b. El Dojo CRM (free-trial forms only): Script Properties > Add
+ *        Property: ELDOJO_LEAD_WEBHOOK    Value: the Airtable lead-intake webhook URL
+ *      Without that property, nothing is sent to El Dojo. HighLevel is unchanged. Spam is never sent.
  *   5. Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  *      The URL stays the same, so the website needs no change.
  *      (First time ever: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.)
@@ -55,6 +58,7 @@ function doPost(e) {
       if (!leads.getRange(1, 19).getValue()) leads.getRange(1, 19).setValue('SMS consent').setFontWeight('bold');
       leads.appendRow(row);
       sendToDashboard(p, classOrItem);
+      sendToElDojo(p, classOrItem);
       if (ALERT_EMAIL) {
         MailApp.sendEmail({
           to: ALERT_EMAIL,
@@ -141,6 +145,39 @@ function sendToDashboard(p, classOrItem) {
         who: p.age || p.who, cls: classOrItem, when: p.when, goal: p.goal, coach: p.coach, heard: p.heard,
         page: p.page, utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign,
         utm_content: p.utm_content, utm_term: p.utm_term, referrer: p.referrer
+      })
+    });
+  } catch (err) {}
+}
+
+/**
+ * Copy a real free-trial lead into the El Dojo CRM (Airtable People). Runs after the sheet save.
+ * A problem here never stops the lead: the sheet, the alert email and HighLevel carry on as before.
+ * The webhook URL lives in Script Properties, not in this file. Only free-class forms are sent.
+ */
+function sendToElDojo(p, classOrItem) {
+  try {
+    if (!/free class/i.test(String(p.form || ''))) return;
+    const url = PropertiesService.getScriptProperties().getProperty('ELDOJO_LEAD_WEBHOOK');
+    if (!url) return;
+    const answers = {
+      name: p.name || '',
+      phone: p.phone || '',
+      email: p.email || '',
+      age: p.age || p.who || '',
+      cls: classOrItem || '',
+      heard: p.heard || '',
+      sms_consent: p.sms_consent || ''
+    };
+    UrlFetchApp.fetch(url, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({
+        channel: 'website',
+        form: p.form || 'Free class',
+        created_time: new Date().toISOString(),
+        campaign: p.utm_campaign || '',
+        ad: p.utm_content || '',
+        answers_json: JSON.stringify(answers)
       })
     });
   } catch (err) {}

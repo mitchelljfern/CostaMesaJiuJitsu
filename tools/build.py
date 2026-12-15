@@ -242,6 +242,7 @@ header_socials = grab('<div class="header-socials">', '</div>')
 theme_btn = grab('<button class="icon-btn theme-btn" type="button" data-theme-toggle', '</button>')
 menu_socials = grab('<div class="menu-socials">', '</div>')
 account_btn = grab('<a class="icon-btn account-btn"', '</a>')
+header_app = grab('<a class="app-badge header-app"', '</a>')
 cta_svgs = re.findall(r'<a class="tab[^"]*" href="[^"]+">(<svg.*?</svg>)', grab('<nav class="cta-bar"', '</nav>'), re.S)
 
 NAV = [('Programs', '/#programs'), ('Schedule', '/#schedule'),
@@ -267,6 +268,7 @@ def header(active):
     <div class="header-tools">
       {header_socials}
       {theme_btn}
+      {header_app}
       {account_btn}
       <a class="btn btn-primary header-cta" href="/free-trial/">Try 3 days free</a>
       <button class="menu-btn" type="button" id="menuOpen" aria-expanded="false" aria-controls="menu">

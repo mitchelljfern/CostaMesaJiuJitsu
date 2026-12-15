@@ -241,6 +241,7 @@ html[data-mode="light"] .grip img { filter: drop-shadow(0 8px 14px rgba(5,20,25,
 .nav a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translate(-50%, 4px); opacity: 0; transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
 .nav a:hover::after, .nav a.active::after { opacity: 1; transform: translate(-50%, 0); }
 .header-cta { display: none; }
+.header-app { display: none; }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: transparent; color: var(--hfg); border: 1px solid currentColor; border-radius: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .menu-btn svg { width: 20px; height: 20px; }
 @media (min-width: 1100px) {
@@ -248,6 +249,7 @@ html[data-mode="light"] .grip img { filter: drop-shadow(0 8px 14px rgba(5,20,25,
   .header-cta { display: inline-flex; min-height: 48px; padding: 0 16px; font-size: 12px; }
   .menu-btn { display: none; }
   .brand-name { white-space: nowrap; }
+  .header-app { display: inline-flex; height: 48px; margin-right: 4px; }
 }
 @media (min-width: 1100px) and (max-width: 1319px) {
   .brand img { width: 110px; height: auto; }
@@ -656,7 +658,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
 .footer-brand img:last-child { width: 150px; height: auto; }
 .footer-app { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
 .footer-app p { margin: 0; }
-.app-badge { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 11px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; line-height: 1; }
+.app-badge { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 11px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; flex: none; white-space: nowrap; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; line-height: 1; }
 .app-badge:hover { border-color: #fff; }
 .app-badge svg { width: 19px; height: 24px; flex: none; }
 .app-badge span { display: flex; flex-direction: column; gap: 2px; text-align: left; }

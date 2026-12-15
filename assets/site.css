@@ -160,6 +160,7 @@ button { font: inherit; }
 html[data-mode="light"] .theme-btn .sun { display: block; }
 .header-socials { display: none; }
 .account-btn { width: auto; min-width: 44px; gap: 8px; padding: 0 10px; text-decoration: none; }
+@media (max-width: 899px) { .header .account-btn { border-color: currentColor; } }
 .account-btn svg { width: 20px; height: 20px; flex: none; }
 .account-btn span { display: none; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 @media (min-width: 900px) { .account-btn { border-color: var(--line-strong); min-height: 48px; padding: 0 14px; } .account-btn span { display: inline; } .account-btn:hover { border-color: var(--accent); color: var(--accent-ink); } }
@@ -241,7 +242,6 @@ html[data-mode="light"] .grip img { filter: drop-shadow(0 8px 14px rgba(5,20,25,
 .nav a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translate(-50%, 4px); opacity: 0; transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
 .nav a:hover::after, .nav a.active::after { opacity: 1; transform: translate(-50%, 0); }
 .header-cta { display: none; }
-.header-app { display: none; }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: transparent; color: var(--hfg); border: 1px solid currentColor; border-radius: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .menu-btn svg { width: 20px; height: 20px; }
 @media (min-width: 1100px) {
@@ -249,7 +249,9 @@ html[data-mode="light"] .grip img { filter: drop-shadow(0 8px 14px rgba(5,20,25,
   .header-cta { display: inline-flex; min-height: 48px; padding: 0 16px; font-size: 12px; }
   .menu-btn { display: none; }
   .brand-name { white-space: nowrap; }
-  .header-app { display: inline-flex; height: 48px; margin-right: 4px; }
+  .header-app { height: 48px; margin-right: 4px; }
+  .header .theme-btn { width: 48px; height: 48px; border-color: var(--line-strong); }
+  .header .theme-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
 }
 @media (min-width: 1100px) and (max-width: 1319px) {
   .brand img { width: 110px; height: auto; }

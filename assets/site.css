@@ -399,6 +399,7 @@ html[data-mode="light"] .grip img { filter: drop-shadow(0 8px 14px rgba(5,20,25,
 /* Schedule */
 .schedule-note { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14px; color: var(--fg-muted); margin-top: 18px; }
 .schedule-note b { color: var(--white); font-weight: 600; }
+.schedule-note a { color: var(--accent-ink); }
 .week { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 16px; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding-left: var(--gutter-l); padding-right: var(--gutter-r); scrollbar-width: none; }
 .week::-webkit-scrollbar { display: none; }
 .day { flex: 0 0 84%; max-width: 360px; scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; display: grid; gap: 8px; align-content: start; }
@@ -653,6 +654,14 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
 .footer-brand img:first-child { width: 132px; height: auto; }
 .footer-brand .sep { width: 1px; height: 40px; background: var(--line-strong); }
 .footer-brand img:last-child { width: 150px; height: auto; }
+.footer-app { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+.footer-app p { margin: 0; }
+.app-badge { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 11px; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 9px; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; line-height: 1; }
+.app-badge:hover { border-color: #fff; }
+.app-badge svg { width: 19px; height: 24px; flex: none; }
+.app-badge span { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.app-badge small { font-size: 10px; letter-spacing: .02em; }
+.app-badge b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .footer-links a { color: var(--fg-body); text-decoration: none; }
 .footer-links a:hover { color: var(--accent-ink); }
@@ -764,7 +773,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
   .socials { justify-content: center; }
   .contact-card .btn { width: 100%; }
   .footer .wrap { justify-items: center; text-align: center; }
-  .footer-brand, .footer-links { justify-content: center; }
+  .footer-brand, .footer-links, .footer-app { justify-content: center; }
 }
 @media (min-width: 640px) and (max-width: 899px) {
   .hero .hero-actions, .section-head .hero-actions { justify-content: center; }

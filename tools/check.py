@@ -50,7 +50,8 @@ elif stale:
     notes.append('Rebuilt from your edits (commit these along with your change): ' + ', '.join(stale))
 
 pages = [p for p in ('index.html', 'free-trial/index.html', 'kids-jiu-jitsu/index.html', 'pricing/index.html',
-                     'private-lessons/index.html', 'brady-fink/index.html', 'upcoming-tournaments/index.html',
+                     'private-lessons/index.html', 'brady-fink/index.html', 'jiu-jitsu-newport-beach/index.html',
+                     'jiu-jitsu-santa-ana/index.html', 'jiu-jitsu-irvine/index.html', 'upcoming-tournaments/index.html',
                      'privacy-policy/index.html', 'terms-of-service/index.html', 'waiver/index.html', '404.html')
          if os.path.exists(os.path.join(REPO, p))]
 home = rd('index.html')
@@ -106,7 +107,7 @@ else:
             listed.add((DAYS.index(mm.group(1)), mm.group(2)))
     for d, t in sorted(sched - listed):
         bad(f'{DAYS[d]} {t} is in the schedule but missing from the free class form\'s class list.')
-    for p in ('free-trial/index.html', 'kids-jiu-jitsu/index.html'):
+    for p in ('free-trial/index.html', 'kids-jiu-jitsu/index.html', 'jiu-jitsu-newport-beach/index.html', 'jiu-jitsu-santa-ana/index.html', 'jiu-jitsu-irvine/index.html'):
         if os.path.exists(p):
             o2 = options(rd(p))
             if o2 is not None and not set(o2) <= set(home_opts):   # the kids page lists only the kids classes

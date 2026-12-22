@@ -11,7 +11,7 @@ REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.
 OLD = sys.argv[2] if len(sys.argv) > 2 else '/no-old-pages'   # folder of old WordPress pages, no longer used
 SITE = 'https://costamesajiujitsu.com'            # canonical domain (search engines)
 SHARE = SITE  # domain now on Netlify
-TODAY = '2026-11-03'
+TODAY = '2026-12-22'
 GTAG = 'GT-5TGJHX46'
 PHONE, PHONE_TEL, EMAIL = '949-556-1178', '+19495561178', 'info@costamesajiujitsu.com'
 BOOK = 'https://eldojo.ossdojo.com/member'
@@ -348,7 +348,8 @@ ORG = {"@type": "SportsActivityLocation", "@id": SITE + "/#gym", "name": "Costa 
        "url": SITE + "/", "telephone": "+1-949-556-1178", "email": EMAIL,
        "image": SHARE + "/photos/brand/og-share-2026b.jpg", "logo": SITE + "/photos/brand/cmjj-logo-1600.png",
        "address": {"@type": "PostalAddress", "streetAddress": "2428 Newport Blvd, Unit 7", "addressLocality": "Costa Mesa",
-                   "addressRegion": "CA", "postalCode": "92627", "addressCountry": "US"}}
+                   "addressRegion": "CA", "postalCode": "92627", "addressCountry": "US"},
+       "areaServed": [{"@type": "City", "name": c + ", CA"} for c in ("Costa Mesa", "Newport Beach", "Santa Ana", "Irvine")]}
 
 def crumbs_ld(name, path):
     return {"@type": "BreadcrumbList", "itemListElement": [
@@ -852,12 +853,132 @@ w('kids-jiu-jitsu/index.html', page(
     og_title='Kids Jiu Jitsu in Costa Mesa | 3 Days Free',
     ld=[ORG, crumbs_ld('Kids jiu jitsu', '/kids-jiu-jitsu/'), faq_ld(kids_faq),
         {"@type": "Service", "name": "Kids Jiu Jitsu Classes", "serviceType": "Kids Brazilian Jiu Jitsu classes", "provider": {"@id": SITE + "/#gym"},
-         "areaServed": "Costa Mesa, CA", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 12},
+         "areaServed": ORG["areaServed"], "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 12},
          "offers": [{"@type": "Offer", "name": "Free 3-day pass", "price": "0", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, 6-month commitment", "price": "179", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, month-to-month", "price": "219", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Unlimited Kids Jiu Jitsu, 12 months paid in full", "price": "1930", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "10-Class Pack", "price": "250", "priceCurrency": "USD"}]}]))
+
+# ================================================================ nearby city pages
+# One page per nearby city. Each needs directions and answers that only make sense for people from that city.
+# Do not add a city by copying a page and swapping the name: Google treats those as spam ("doorway pages").
+# Miles are driving distance to the gym, checked December 22, 2026. Class times come from var SCHED in index.html.
+CITY_DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays']
+
+def class_time(name):
+    """'Little Ninjas' -> ('Monday to Friday', '4:15 PM'), read from var SCHED so it always matches the schedule."""
+    rows = [(int(d), int(h), int(m)) for d, h, m, n in re.findall(r"\[(\d),(\d+),(\d+),'([^']+)'", grab('var SCHED = [', '];')) if name in n]
+    days, times = sorted({r[0] for r in rows}), {r[1:] for r in rows}
+    if not days or len(times) != 1:
+        sys.exit(f'City pages: "{name}" no longer has one start time all week. Update class_time() in tools/build.py.')
+    h, m = times.pop()
+    label = 'Monday to Friday' if days == [1, 2, 3, 4, 5] else ', '.join(CITY_DAYS[d] for d in days)
+    return label, f"{h % 12 or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}"
+
+NINJA_T, YOUTH_T, ADULT_T, OPEN_T = (class_time(n)[1] for n in ('Little Ninjas', 'Youth Jiu Jitsu', 'Gi Jiu Jitsu', 'Open Mat'))
+
+def route(start, miles, steps):
+    q = 'https://www.google.com/maps/dir/?api=1&amp;origin=' + start.replace(' ', '+') + ',+CA&amp;destination=Costa+Mesa+Jiu+Jitsu,+2428+Newport+Blvd,+Costa+Mesa,+CA+92627'
+    return (f'<div class="info-card reveal"><span class="num">{miles} miles</span><h3>From {start.split(",")[0]}</h3><p>{steps}</p>'
+            f'<p><a class="link" href="{q}" target="_blank" rel="noopener">Directions with live traffic →</a></p></div>')
+
+CITIES = [
+    dict(city='Newport Beach', path='/jiu-jitsu-newport-beach/',
+         lead='Our gym is in Costa Mesa, right on Newport Blvd, about 4 miles from the Newport Pier.',
+         img='g-coaching', alt='Coach helping two kids in white gis with a technique at Costa Mesa Jiu Jitsu',
+         desc='Kids and adult jiu jitsu on Newport Blvd in Costa Mesa, about 4 miles from the Newport Pier. Black belt coaching, Gi and NoGi. Try 3 days free.',
+         routes=[('Newport Pier, Newport Beach', '4', 'Take Newport Blvd north. Where it becomes the 55, take the Victoria St / 22nd St exit and stay on Newport Blvd. We are on the right.'),
+                 ('Fashion Island, Newport Beach', '6 1/2', 'Take Jamboree Rd to Bristol St, then turn left on Newport Blvd. Turn left at Vanguard Way and left again to come back up Newport Blvd.')],
+         faq=[('Is the gym in Newport Beach?', 'No, we are next door in Costa Mesa, at 2428 Newport Blvd, Unit 7. From the Balboa Peninsula it is the same road most of the way.'),
+              ('Can siblings of different ages come on the same trip?', f'Yes. Little Ninjas (ages 4 to 6) starts at {NINJA_T} and Youth (ages 7 to 12) at {YOUTH_T}, Monday to Friday. Parents are welcome to watch from the edge of the mat.'),
+              ('Can we book a private lesson as a family?', 'Yes. <a href="/private-lessons/">Private lessons</a> with Coach Tony are for 1 to 4 people, and you split the cost.')]),
+    dict(city='Santa Ana', path='/jiu-jitsu-santa-ana/',
+         lead='Our gym is in Costa Mesa, about 3 miles past South Coast Plaza.',
+         img='g-kids-row', alt='Kids in white gis watching a coach demonstrate at Costa Mesa Jiu Jitsu',
+         desc='Kids and adult jiu jitsu in Costa Mesa, about 3 miles from South Coast Plaza and 7 1/2 miles from Downtown Santa Ana. Try 3 days free.',
+         routes=[('Downtown Santa Ana', '7 1/2', 'Take Main St south to MacArthur Blvd, then the 55 south. Exit at Del Mar Ave / Fair Dr and stay on Newport Blvd. Turn left at Vanguard Way and left again.'),
+                 ('South Coast Plaza, Costa Mesa', '3', 'No freeway needed. Take Bristol St to Newport Blvd and turn right. Turn left at Vanguard Way and left again.')],
+         faq=[('Can I make the adult class after work?', f'Adult classes start at {ADULT_T}, Monday to Friday. Weeknight traffic on the 55 can be slow, so check the live directions above before you leave.'),
+              ('What if weeknights do not work?', f'Come to Open Mat on Saturday at {OPEN_T}. It is free and open to all ages.'),
+              ('What does it cost for a family?', 'Unlimited Kids is $179 a month and Unlimited Adult is $189 a month with a 6-month commitment. A second family member is $120 a month. <a href="/pricing/">See all pricing</a>.')]),
+    dict(city='Irvine', path='/jiu-jitsu-irvine/',
+         lead='Our gym is in Costa Mesa, about 6 miles from UC Irvine.',
+         img='beginners-tall', alt='Two adults drilling NoGi jiu jitsu at Costa Mesa Jiu Jitsu',
+         desc='Adult and kids jiu jitsu in Costa Mesa, about 6 miles from UC Irvine and 7 miles from Woodbridge. Beginners welcome. Try 3 days free.',
+         routes=[('UC Irvine, Irvine', '6', 'Take Bison Ave to the 73 north, then the 55 south. Exit at Del Mar Ave / Fair Dr and stay on Newport Blvd. Turn left at Vanguard Way and left again.'),
+                 ('Woodbridge, Irvine', '7', 'Take Culver Dr to the 405 north, then the 55 south. Exit at Del Mar Ave / Fair Dr and stay on Newport Blvd. Turn left at Vanguard Way and left again.')],
+         faq=[('Can my kid and I both train in one trip?', f'Yes. Youth class (ages 7 to 12) starts at {YOUTH_T} and the adult class follows at {ADULT_T}, Monday to Friday.'),
+              ('Is there an option if I cannot come every week?', 'Yes. The 10-class pack is $250, paid up front and valid 90 days. It does not auto-renew, so it can suit a busy work or school schedule. <a href="/pricing/">See all pricing</a>.'),
+              ('Can teens train?', 'Yes. Teens 13 and up train in the adult classes.')]),
+]
+for c in CITIES:
+    city = c['city']
+    c_body = f"""<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-copy">
+      {crumbs(city)}
+      <h1 class="display h1">Jiu Jitsu near <em>{city}</em></h1>
+      <p class="lead">{c['lead']} Kids from age 4 and adults, Gi and NoGi, with black belt coaching.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book">Try 3 days free</a>
+        <a class="btn btn-outline" href="#directions">Get directions</a>
+      </div>
+    </div>
+    <div class="page-hero-media"><img src="/photos/{c['img']}.webp" width="{900 if c['img'] == 'beginners-tall' else 800}" height="{1200 if c['img'] == 'beginners-tall' else 800}" alt="{c['alt']}" fetchpriority="high" decoding="async"></div>
+  </div>
+</section>
+
+<section class="section section-dark" id="directions">
+  <div class="wrap">
+    <div class="section-head"><h2 class="display h2">Getting here from {city}</h2></div>
+    <div class="split2">
+      {route(*c['routes'][0])}
+      {route(*c['routes'][1])}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split2" style="row-gap:56px">
+      <div>
+        <div class="section-head"><h2 class="display h2">Class times</h2></div>
+        <div class="panel">
+          <div class="times" style="border-top:0;padding-top:0;margin-top:0">
+            <div><b>Little Ninjas, ages 4 to 6</b><span>Mon to Fri, {NINJA_T}</span></div>
+            <div><b>Youth, ages 7 to 12</b><span>Mon to Fri, {YOUTH_T}</span></div>
+            <div><b>Adults and teens 13+</b><span>Mon to Fri, {ADULT_T}</span></div>
+            <div><b>Open Mat, free</b><span>Saturday, {OPEN_T}</span></div>
+          </div>
+          <a class="link" href="/#schedule">Full schedule →</a>
+        </div>
+      </div>
+      <div>
+        <div class="section-head"><h2 class="display h2">Good to know</h2></div>
+{faq_html(c['faq'])}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section form-band mat-band" id="book">
+  {mat_bg}
+  <div class="wrap">
+    <div class="form-grid">
+      <div class="form-side">
+        <h2 class="display h2">Your first 3 days are free</h2>
+        <p class="lead">Your 3 days start the day you sign up.</p>
+        <p class="form-fine">Prefer to talk to a person? Call or text <a href="tel:{PHONE_TEL}" style="color:var(--fg)">{PHONE}</a>.</p>
+      </div>
+      {trial_form}
+      {trial_ok}
+    </div>
+  </div>
+</section>"""
+    w(c['path'].strip('/') + '/index.html', page(
+        f'Jiu Jitsu near {city} | Kids & Adult BJJ | Costa Mesa Jiu Jitsu', c['desc'], c['path'], c_body,
+        ld=[ORG, crumbs_ld(city, c['path']), faq_ld(c['faq'])]))
 
 # ================================================================ /waiver/
 # Online liability waiver. Agreement text: tools/waiver-terms.html. Page: tools/waiver-page.html. Script: assets/waiver.js.
@@ -1000,7 +1121,7 @@ w('404.html', '''<!doctype html>
 ''')
 
 urls = [('/', '1.0', 'weekly'), ('/free-trial/', '0.9', 'monthly'), ('/kids-jiu-jitsu/', '0.9', 'monthly'),
-        ('/pricing/', '0.8', 'monthly'), ('/private-lessons/', '0.8', 'monthly'), ('/brady-fink/', '0.6', 'yearly'), ('/upcoming-tournaments/', '0.7', 'weekly'), ('/timer/', '0.5', 'monthly'),
+        ('/pricing/', '0.8', 'monthly'), ('/private-lessons/', '0.8', 'monthly'), ('/brady-fink/', '0.6', 'yearly'), ('/jiu-jitsu-newport-beach/', '0.7', 'monthly'), ('/jiu-jitsu-santa-ana/', '0.7', 'monthly'), ('/jiu-jitsu-irvine/', '0.7', 'monthly'), ('/upcoming-tournaments/', '0.7', 'weekly'), ('/timer/', '0.5', 'monthly'),
         ('/privacy-policy/', '0.2', 'yearly'), ('/terms-of-service/', '0.2', 'yearly')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u, p, c in urls) + '</urlset>\n'

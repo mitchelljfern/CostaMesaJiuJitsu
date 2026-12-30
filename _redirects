@@ -15,8 +15,8 @@
 /author/coach-brady      /brady-fink/              301
 /beginners               /free-trial/              301
 /beginner                /free-trial/              301
-/beginners-classes       /free-trial/              301
-/beginners-classes/*     /free-trial/              301
+/beginners-classes       /beginners-course/        301
+/beginners-classes/*     /beginners-course/        301
 /free-class              /free-trial/              301
 /privates                /private-lessons/         301
 /memberships             /pricing/                 301

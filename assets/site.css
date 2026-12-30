@@ -697,7 +697,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
 .feature-body { padding: 18px 18px 20px; gap: 12px; }
 .feature-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
 .feature-body { container-type: inline-size; }
-.feature-title { font-size: clamp(14px, 4.1vw, 26px); font-size: clamp(14px, 5.8cqi, 28px); line-height: 1.05; margin-top: 6px; white-space: nowrap; }
+.feature-title { font-size: clamp(18px, 4.1vw, 26px); font-size: clamp(18px, 5.8cqi, 28px); line-height: 1.05; margin-top: 6px; }
 .feature .price-tag { gap: 8px; }
 .feature .price-tag .display { font-family: var(--font-condensed); font-weight: 400; font-size: 44px; line-height: 1; }
 .feature .price-tag small { font-size: 12px; }
@@ -828,6 +828,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
 }
 @media (max-width: 899px) {
   .page-hero-copy { justify-items: center; text-align: center; }
+  .page-hero-copy .kicker { justify-content: center; }
   .page-hero-copy .lead { margin-inline: auto; }
   .page-hero-copy .hero-actions { justify-self: stretch; justify-content: center; }
   .page-hero-copy .checks { text-align: left; }

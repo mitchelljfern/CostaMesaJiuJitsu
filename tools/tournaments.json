@@ -1,218 +1,7 @@
 {
- "checked": "2026-11-24",
- "note": "IBJJF has only posted its calendar through March 2027. Worlds, Masters Worlds, Jiu-Jitsu CON and the summer and fall opens in Los Angeles, Orange County and San Diego will be added as they're announced, along with NABJJF's spring events, the JJWL 2027 season and any UFC BJJ Open stops near Southern California.",
+ "checked": "2026-12-30",
+ "note": "IBJJF's calendar is posted through mid-May 2027, with no other Southern California events on it yet. Worlds, Masters Worlds, Jiu-Jitsu CON and the summer and fall opens in Los Angeles, Orange County and San Diego will be added as IBJJF posts them, along with more NABJJF, ADCC, NAGA and JJWL dates near Southern California.",
  "events": [
-  {
-   "org": "JJWL",
-   "org_full": "Jiu Jitsu World League",
-   "org_url": "https://www.jjworldleague.com",
-   "name": "California Championship II",
-   "start": "2026-11-07",
-   "end": "2026-11-07",
-   "city": "Long Beach, CA",
-   "venue": "Long Beach Arena",
-   "address": "300 E Ocean Blvd, Long Beach, CA 90802",
-   "street": "300 E Ocean Blvd",
-   "locality": "Long Beach",
-   "style": [
-    "Gi",
-    "NoGi"
-   ],
-   "style_note": "Separate Gi and NoGi brackets on the same day.",
-   "kids": true,
-   "adults": true,
-   "levels_short": "Youth to masters",
-   "divisions": "Youth (toddler to juvenile), adults and masters",
-   "levels": "Youth Gi by belt (white, gray, yellow, orange, green, blue). Youth NoGi by level: beginner, intermediate, advanced. Adults white to black belt.",
-   "closed": true,
-   "closed_note": "This event is sold out. Spectators can buy tickets at the door.",
-   "prices": [
-    {
-     "label": "Early",
-     "amount": "$139",
-     "until": "2026-10-27"
-    },
-    {
-     "label": "Final",
-     "amount": "$149",
-     "until": "2026-10-29"
-    }
-   ],
-   "price_note": "Register for Gi and get 10% off NoGi.",
-   "deadlines": [
-    {
-     "label": "Registration closed",
-     "date": "2026-10-29"
-    }
-   ],
-   "notes": [
-    "Check in first for a wristband, then weigh in at least 1 hour before your first match.",
-    "0.9 lb weight allowance.",
-    "Bracket times are texted the Thursday night before."
-   ],
-   "event_url": "https://www.jjworldleague.com/events/ca-champ-II-gi-adults",
-   "register_url": "https://www.jjworldleague.com/events/ca-champ-II-gi-adults"
-  },
-  {
-   "org": "NABJJF",
-   "org_full": "North American Brazilian Jiu-Jitsu Federation",
-   "org_url": "https://nabjjf.com",
-   "name": "North American Grand Finale 2026",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "city": "Norwalk, CA",
-   "venue": "Cerritos College",
-   "address": "11110 Alondra Blvd, Norwalk, CA 90650",
-   "street": "11110 Alondra Blvd",
-   "locality": "Norwalk",
-   "style": [
-    "Gi",
-    "NoGi"
-   ],
-   "style_note": "Gi and NoGi divisions at one event.",
-   "kids": true,
-   "adults": true,
-   "levels_short": "All belts",
-   "divisions": "Kids, juveniles, adults and masters",
-   "levels": "All belts, white to black.",
-   "prices": [
-    {
-     "label": "First 250 kids and 150 adults",
-     "amount": "$49.99",
-     "until": "2026-09-03",
-     "sold_out": true
-    },
-    {
-     "label": "Early",
-     "amount": "$79.99",
-     "until": "2026-09-24"
-    },
-    {
-     "label": "Early",
-     "amount": "$89.99",
-     "until": "2026-10-14"
-    },
-    {
-     "label": "Includes a free shirt",
-     "amount": "$99.99",
-     "until": "2026-10-28"
-    },
-    {
-     "label": "Regular",
-     "amount": "$109.99",
-     "until": "2026-11-11"
-    },
-    {
-     "label": "Final",
-     "amount": "$119.99",
-     "until": "2026-11-25"
-    }
-   ],
-   "price_note": "Optional registration insurance is $7.99 per athlete.",
-   "deadlines": [
-    {
-     "label": "Registration closes",
-     "date": "2026-11-25"
-    },
-    {
-     "label": "Division change deadline",
-     "date": "2026-11-28",
-     "text": "on SmoothComp"
-    },
-    {
-     "label": "Brackets posted",
-     "date": "2026-12-03"
-    }
-   ],
-   "notes": [
-    "Season finale worth 3x ranking points.",
-    "Same-day weigh-in from 7:30 AM. Kids get a 2 lb allowance; juveniles, adults and masters 0 lb.",
-    "Spectators $15 at the door (card only). Kids 6 and under free."
-   ],
-   "event_url": "https://nabjjf.com/events/the-2026-north-american-grand-finale",
-   "register_url": "https://nabjjf.smoothcomp.com/en/event/33469",
-   "register_label": "SmoothComp"
-  },
-  {
-   "org": "JJWL",
-   "org_full": "Jiu Jitsu World League",
-   "org_url": "https://www.jjworldleague.com",
-   "name": "The Finals SoCal 2026",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "city": "Del Mar, CA",
-   "venue": "Del Mar Fairgrounds",
-   "address": "2260 Jimmy Durante Blvd, Del Mar, CA 92014",
-   "street": "2260 Jimmy Durante Blvd",
-   "locality": "Del Mar",
-   "style": [
-    "Gi",
-    "NoGi"
-   ],
-   "style_note": "Separate Gi and NoGi brackets on the same day.",
-   "kids": true,
-   "adults": true,
-   "levels_short": "Youth to masters",
-   "divisions": "Youth (toddler to juvenile), adults and masters",
-   "levels": "Youth Gi by belt (white, gray, yellow, orange, green, blue). Youth NoGi by level: beginner, intermediate, advanced. Adults white to black belt.",
-   "prices": [
-    {
-     "label": "Presale",
-     "amount": "$119",
-     "until": "2026-11-05"
-    },
-    {
-     "label": "Early",
-     "amount": "$129",
-     "until": "2026-11-24"
-    },
-    {
-     "label": "Regular",
-     "amount": "$149",
-     "until": "2026-12-02"
-    }
-   ],
-   "price_note": "Same price for youth and adults. Register for Gi and get 10% off NoGi.",
-   "deadlines": [
-    {
-     "label": "Registration closes",
-     "date": "2026-12-02"
-    },
-    {
-     "label": "Weight class changes",
-     "text": "close 6 days before the event"
-    },
-    {
-     "label": "Bracket times",
-     "date": "2026-12-03",
-     "text": "sent by text"
-    }
-   ],
-   "notes": [
-    "Each youth competitor gets one free parent pass. Other spectators buy tickets at the door.",
-    "Check in for a wristband, then weigh in at least 1 hour before your first match. 0.9 lb allowance."
-   ],
-   "event_url": "https://www.jjworldleague.com/events/finals-2026-socal-gi-adults",
-   "register_links": [
-    {
-     "label": "Register: Youth Gi",
-     "url": "https://www.jjworldleague.com/registration/1000"
-    },
-    {
-     "label": "Register: Youth NoGi",
-     "url": "https://www.jjworldleague.com/registration/1001"
-    },
-    {
-     "label": "Register: Adult Gi",
-     "url": "https://www.jjworldleague.com/registration/1002"
-    },
-    {
-     "label": "Register: Adult NoGi",
-     "url": "https://www.jjworldleague.com/registration/1003"
-    }
-   ],
-   "register_url": "https://www.jjworldleague.com/registration/1002"
-  },
   {
    "org": "NABJJF",
    "org_full": "North American Brazilian Jiu-Jitsu Federation",
@@ -401,7 +190,7 @@
    "adults": false,
    "levels_short": "Kids only",
    "divisions": "Kids: Mightymite, Peewee, Junior and Teen (born 2012 to 2023)",
-   "levels": "NoGi: grey belts for Mightymites, up to green belt for Teens. Gi divisions haven't been posted yet.",
+   "levels": "Mightymites grey belt; Peewees grey and yellow; Juniors up to orange; Teens up to green.",
    "prices": [
     {
      "label": "Gi or NoGi, early",
@@ -488,8 +277,7 @@
    ],
    "event_url": "https://www.nagafighter.com/event/san-diego-grappling-bjj-championship-san-diego-ca-7/",
    "register_url": "https://naga.smoothcomp.com/en/event/34870",
-   "register_label": "SmoothComp",
-   "checked": "2026-11-22"
+   "register_label": "SmoothComp"
   },
   {
    "org": "NAGA",
@@ -498,28 +286,38 @@
    "name": "Los Angeles Grappling & BJJ Championship",
    "start": "2027-02-20",
    "end": "2027-02-21",
-   "city": "Los Angeles, CA",
-   "venue": "",
-   "address": "",
+   "city": "Glendora, CA",
+   "venue": "Citrus College",
+   "address": "1000 W Foothill Blvd, Glendora, CA 91741",
    "style": [
     "Gi",
     "NoGi"
    ],
-   "style_note": "NAGA events usually run both Gi and NoGi. Details aren't posted yet.",
+   "style_note": "Kids and teens compete Saturday, Feb 20. Adults compete Sunday, Feb 21. 8 AM to 5 PM both days.",
    "kids": true,
    "adults": true,
-   "levels_short": "Details TBA",
-   "divisions": "Not posted yet",
+   "levels_short": "All levels",
+   "divisions": "Kids and teens (17 and under) on Saturday, adults (18 and over) on Sunday",
    "levels": "",
    "prices": [],
-   "price_note": "Not published yet. These dates are from NAGA's 2027 calendar, which notes dates can change.",
+   "price_note": "NAGA posts prices and deadlines on its SmoothComp registration pages.",
    "deadlines": [],
-   "notes": [
-    "Venue not announced yet. NAGA's recent LA events were at the Los Angeles Convention Center."
-   ],
-   "event_url": "https://www.nagafighter.com/wp-content/uploads/nagacalendar.pdf",
-   "register_url": "https://www.nagafighter.com/wp-content/uploads/nagacalendar.pdf",
-   "register_label": "NAGA's calendar"
+   "notes": [],
+   "event_url": "https://www.nagafighter.com/event/los-angeles-grappling-bjj-championship-los-angeles-ca-5/",
+   "register_url": "https://naga.smoothcomp.com/en/event/36545",
+   "register_label": "SmoothComp",
+   "street": "1000 W Foothill Blvd",
+   "locality": "Glendora",
+   "register_links": [
+    {
+     "label": "Register: Kids and teens",
+     "url": "https://naga.smoothcomp.com/en/event/36544"
+    },
+    {
+     "label": "Register: Adults",
+     "url": "https://naga.smoothcomp.com/en/event/36545"
+    }
+   ]
   },
   {
    "org": "NABJJF",
@@ -666,50 +464,6 @@
    "org_full": "Grappling Industries",
    "org_url": "https://grapplingindustries.com",
    "name": "Grappling Industries San Diego",
-   "start": "2026-11-21",
-   "end": "2026-11-21",
-   "city": "San Marcos, CA",
-   "venue": "Play By Play Productions",
-   "address": "1601 San Elijo Rd, San Marcos, CA 92078",
-   "street": "1601 San Elijo Rd",
-   "locality": "San Marcos",
-   "style": [
-    "Gi",
-    "NoGi"
-   ],
-   "style_note": "Round robin format, so you get several matches per division.",
-   "kids": true,
-   "adults": true,
-   "levels_short": "All belts",
-   "divisions": "Kids, adults and masters, plus absolute for adults and masters (extra fee)",
-   "levels": "By belt rank. Gi competitors register at their true belt. NoGi competitors may register up one level.",
-   "prices": [
-    {
-     "label": "Entry",
-     "amount": "$90",
-     "until": "2026-11-17"
-    }
-   ],
-   "price_note": "Price is from the event listing; confirm it on SmoothComp when you register.",
-   "deadlines": [
-    {
-     "label": "Registration closes",
-     "date": "2026-11-17",
-     "text": "online only, 4 days before the event"
-    }
-   ],
-   "notes": [
-    "Spectators pay at the door."
-   ],
-   "event_url": "https://grapplingindustries.com/events/",
-   "register_url": "https://grapplingindustries.smoothcomp.com/en/event/27003",
-   "register_label": "SmoothComp"
-  },
-  {
-   "org": "Grappling Industries",
-   "org_full": "Grappling Industries",
-   "org_url": "https://grapplingindustries.com",
-   "name": "Grappling Industries San Diego",
    "start": "2027-01-30",
    "end": "2027-01-30",
    "city": "San Marcos, CA",
@@ -817,7 +571,7 @@
     "You need an active IBJJF membership and a registered team to compete."
    ],
    "event_url": "https://ibjjf.com/events/orange-county-winter-international-open-ibjjf-jiu-jitsu-championship-2027",
-   "register_url": "https://ibjjf.com/events/orange-county-winter-international-open-ibjjf-jiu-jitsu-championship-2027",
+   "register_url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3488&registrationId=false",
    "register_label": "IBJJF"
   },
   {
@@ -878,151 +632,8 @@
     "Kids need an active IBJJF membership and a registered team to compete."
    ],
    "event_url": "https://ibjjf.com/events/orange-county-winter-kids-international-open-ibjjf-jiu-jitsu-championship-2027",
-   "register_url": "https://ibjjf.com/events/orange-county-winter-kids-international-open-ibjjf-jiu-jitsu-championship-2027",
+   "register_url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3489&registrationId=false",
    "register_label": "IBJJF"
-  },
-  {
-   "org": "IBJJF",
-   "org_full": "International Brazilian Jiu-Jitsu Federation",
-   "org_url": "https://ibjjf.com",
-   "name": "World No-Gi Championship 2026",
-   "start": "2026-12-10",
-   "end": "2026-12-12",
-   "city": "Las Vegas, NV",
-   "venue": "Las Vegas Convention Center, Halls N3/N4",
-   "address": "300 Convention Center Dr, Las Vegas, NV 89109",
-   "street": "300 Convention Center Dr",
-   "locality": "Las Vegas",
-   "style": [
-    "NoGi"
-   ],
-   "style_note": "IBJJF's NoGi world championship. Kids compete in separate events on Dec 11 and 12.",
-   "kids": false,
-   "adults": true,
-   "levels_short": "Blue to black",
-   "divisions": "Juvenile (born 2009 and 2010), adult and masters 1 to 7",
-   "levels": "Juveniles blue and purple; adults and masters blue to black. No white belt divisions. Adult black belts need 30 IBJJF NoGi ranking points.",
-   "prices": [
-    {
-     "label": "Early",
-     "amount": "$153",
-     "until": "2026-08-23"
-    },
-    {
-     "label": "Regular",
-     "amount": "$186",
-     "until": "2026-10-04"
-    },
-    {
-     "label": "Final",
-     "amount": "$204",
-     "until": "2026-11-29"
-    }
-   ],
-   "price_note": "Spectators $25 per day. Kids 12 and under free. Athletes 17 and under can bring one companion free on the day they compete.",
-   "deadlines": [
-    {
-     "label": "Registration closes",
-     "date": "2026-11-29",
-     "text": "or earlier if it fills"
-    },
-    {
-     "label": "Athlete correction deadline",
-     "date": "2026-11-30"
-    },
-    {
-     "label": "Registration check day",
-     "date": "2026-12-04"
-    },
-    {
-     "label": "Schedule and brackets released",
-     "date": "2026-12-09"
-    }
-   ],
-   "notes": [
-    "About a 4 hour drive from Costa Mesa.",
-    "You need an active IBJJF membership and a registered team to compete."
-   ],
-   "event_url": "https://ibjjf.com/events/world-ibjjf-jiu-jitsu-no-gi-championship-2026",
-   "register_url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3033&registrationId=false",
-   "region": "NV"
-  },
-  {
-   "org": "IBJJF",
-   "org_full": "International Brazilian Jiu-Jitsu Federation",
-   "org_url": "https://ibjjf.com",
-   "name": "Kids International Las Vegas 2026",
-   "start": "2026-12-11",
-   "end": "2026-12-12",
-   "city": "Las Vegas, NV",
-   "venue": "Las Vegas Convention Center, Halls N3/N4",
-   "address": "300 Convention Center Dr, Las Vegas, NV 89109",
-   "street": "300 Convention Center Dr",
-   "locality": "Las Vegas",
-   "style": [
-    "Gi",
-    "NoGi"
-   ],
-   "style_note": "Kids Gi on Friday, Dec 11 and kids NoGi on Saturday, Dec 12, alongside the World No-Gi Championship.",
-   "kids": true,
-   "adults": false,
-   "levels_short": "Kids only",
-   "divisions": "Kids: Mightymite, Peewee, Junior and Teen (born 2011 to 2022)",
-   "levels": "Mightymites grey belt; Peewees grey and yellow; Juniors up to orange; Teens up to green.",
-   "prices": [
-    {
-     "label": "Gi or NoGi, early",
-     "amount": "$119",
-     "until": "2026-11-11"
-    },
-    {
-     "label": "Gi or NoGi, regular",
-     "amount": "$133",
-     "until": "2026-11-29"
-    },
-    {
-     "label": "Combo (both events), early",
-     "amount": "$203",
-     "until": "2026-11-11"
-    },
-    {
-     "label": "Combo (both events), regular",
-     "amount": "$227",
-     "until": "2026-11-29"
-    }
-   ],
-   "price_note": "No open class at the kids events. Spectators $25 per day; kids 12 and under free, and each athlete can bring one companion free on the day they compete.",
-   "deadlines": [
-    {
-     "label": "Registration closes",
-     "date": "2026-11-29"
-    },
-    {
-     "label": "Athlete correction deadline",
-     "date": "2026-11-30"
-    },
-    {
-     "label": "Schedule and brackets released",
-     "date": "2026-12-09"
-    }
-   ],
-   "notes": [
-    "About a 4 hour drive from Costa Mesa.",
-    "Kids need an active IBJJF membership and a registered team to compete."
-   ],
-   "event_url": "https://ibjjf.com/events/kids-international-ibjjf-jiu-jitsu-championship-las-vegas-2026",
-   "register_links": [
-    {
-     "label": "Register: Kids Gi",
-     "url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3381&registrationId=false"
-    },
-    {
-     "label": "Register: Kids NoGi",
-     "url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3382&registrationId=false"
-    }
-   ],
-   "register_url": "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3381&registrationId=false",
-   "region": "NV"
   },
   {
    "org": "IBJJF",
@@ -1094,6 +705,254 @@
    "register_url": "https://ibjjf.com/events/pan-ibjjf-jiu-jitsu-championship-2027",
    "region": "FL",
    "register_label": "IBJJF"
+  },
+  {
+   "org": "JJWL",
+   "org_full": "Jiu Jitsu World League",
+   "org_url": "https://www.jjworldleague.com",
+   "name": "California XIII",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "city": "Long Beach, CA",
+   "venue": "Long Beach Arena",
+   "address": "300 E Ocean Blvd, Long Beach, CA 90802",
+   "street": "300 E Ocean Blvd",
+   "locality": "Long Beach",
+   "style": [
+    "Gi",
+    "NoGi"
+   ],
+   "style_note": "Adults and masters compete Saturday, Feb 27. Youth competes Sunday, Feb 28. Separate Gi and NoGi brackets.",
+   "kids": true,
+   "adults": true,
+   "levels_short": "Youth to masters",
+   "divisions": "Youth (toddler to juvenile), adults and masters",
+   "levels": "Youth Gi by belt (white, gray, yellow, orange, green, blue). Youth NoGi by level: beginner, intermediate, advanced. Adults white to black belt.",
+   "prices": [
+    {
+     "label": "Early",
+     "amount": "$99",
+     "until": "2026-12-31"
+    },
+    {
+     "label": "Regular",
+     "amount": "$149",
+     "until": "2027-02-24"
+    }
+   ],
+   "price_note": "Same price for youth and adults. Register for Gi and get 10% off NoGi. Free ranked rash guard if you register by Jan 30.",
+   "deadlines": [
+    {
+     "label": "Registration closes",
+     "date": "2027-02-24",
+     "text": "or earlier if it sells out"
+    },
+    {
+     "label": "Weight class changes",
+     "text": "close 6 days before the event"
+    },
+    {
+     "label": "Bracket times",
+     "date": "2027-02-25",
+     "text": "sent by text"
+    }
+   ],
+   "notes": [
+    "Each youth competitor gets one free parent pass. Other spectators buy tickets at the door.",
+    "Check in for a wristband, then weigh in at least 1 hour before your first match. 0.9 lb allowance."
+   ],
+   "event_url": "https://www.jjworldleague.com/pages/group.php?group=281",
+   "register_links": [
+    {
+     "label": "Register: Youth Gi",
+     "url": "https://www.jjworldleague.com/registration/1025"
+    },
+    {
+     "label": "Register: Youth NoGi",
+     "url": "https://www.jjworldleague.com/registration/1026"
+    },
+    {
+     "label": "Register: Adult Gi",
+     "url": "https://www.jjworldleague.com/registration/1027"
+    },
+    {
+     "label": "Register: Adult NoGi",
+     "url": "https://www.jjworldleague.com/registration/1028"
+    }
+   ],
+   "register_url": "https://www.jjworldleague.com/registration/1027"
+  },
+  {
+   "org": "JJWL",
+   "org_full": "Jiu Jitsu World League",
+   "org_url": "https://www.jjworldleague.com",
+   "name": "San Diego XX",
+   "start": "2027-04-10",
+   "end": "2027-04-10",
+   "city": "Del Mar, CA",
+   "venue": "Del Mar Fairgrounds",
+   "address": "2260 Jimmy Durante Blvd, Del Mar, CA 92014",
+   "street": "2260 Jimmy Durante Blvd",
+   "locality": "Del Mar",
+   "style": [
+    "Gi",
+    "NoGi"
+   ],
+   "style_note": "Separate Gi and NoGi brackets on the same day.",
+   "kids": true,
+   "adults": true,
+   "levels_short": "Youth to masters",
+   "divisions": "Youth (toddler to juvenile), adults and masters",
+   "levels": "Youth Gi by belt (white, gray, yellow, orange, green, blue). Youth NoGi by level: beginner, intermediate, advanced. Adults white to black belt.",
+   "prices": [
+    {
+     "label": "Early",
+     "amount": "$99",
+     "until": "2026-12-31"
+    },
+    {
+     "label": "Regular",
+     "amount": "$149",
+     "until": "2027-04-07"
+    }
+   ],
+   "price_note": "Same price for youth and adults. Register for Gi and get 10% off NoGi. Free ranked rash guard if you register by Mar 12.",
+   "deadlines": [
+    {
+     "label": "Registration closes",
+     "date": "2027-04-07",
+     "text": "or earlier if it sells out"
+    },
+    {
+     "label": "Weight class changes",
+     "text": "close 6 days before the event"
+    },
+    {
+     "label": "Bracket times",
+     "date": "2027-04-08",
+     "text": "sent by text"
+    }
+   ],
+   "notes": [
+    "Each youth competitor gets one free parent pass. Other spectators buy tickets at the door.",
+    "Check in for a wristband, then weigh in at least 1 hour before your first match. 0.9 lb allowance."
+   ],
+   "event_url": "https://www.jjworldleague.com/events/san-diego-xx-gi-adults",
+   "register_links": [
+    {
+     "label": "Register: Youth Gi",
+     "url": "https://www.jjworldleague.com/registration/1029"
+    },
+    {
+     "label": "Register: Youth NoGi",
+     "url": "https://www.jjworldleague.com/registration/1030"
+    },
+    {
+     "label": "Register: Adult Gi",
+     "url": "https://www.jjworldleague.com/registration/1031"
+    },
+    {
+     "label": "Register: Adult NoGi",
+     "url": "https://www.jjworldleague.com/registration/1032"
+    }
+   ],
+   "register_url": "https://www.jjworldleague.com/registration/1031"
+  },
+  {
+   "org": "Grappling Industries",
+   "org_full": "Grappling Industries",
+   "org_url": "https://grapplingindustries.com",
+   "name": "Grappling Industries San Diego",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "city": "San Marcos, CA",
+   "venue": "",
+   "address": "",
+   "street": "",
+   "locality": "San Marcos",
+   "style": [
+    "Gi",
+    "NoGi"
+   ],
+   "style_note": "Round robin format, so you get several matches per division.",
+   "kids": true,
+   "adults": true,
+   "levels_short": "All belts",
+   "divisions": "Kids, adults and absolute",
+   "levels": "By belt rank.",
+   "prices": [],
+   "price_note": "See the SmoothComp registration page for prices and deadlines.",
+   "deadlines": [],
+   "notes": [
+    "The date is from Grappling Industries' calendar. The venue isn't confirmed here yet, so check the event page."
+   ],
+   "event_url": "https://grapplingindustries.com/events/",
+   "register_url": "https://grapplingindustries.smoothcomp.com/en/event/36230",
+   "register_label": "SmoothComp"
+  },
+  {
+   "org": "Grappling Industries",
+   "org_full": "Grappling Industries",
+   "org_url": "https://grapplingindustries.com",
+   "name": "Grappling Industries San Diego",
+   "start": "2027-08-14",
+   "end": "2027-08-14",
+   "city": "San Marcos, CA",
+   "venue": "",
+   "address": "",
+   "street": "",
+   "locality": "San Marcos",
+   "style": [
+    "Gi",
+    "NoGi"
+   ],
+   "style_note": "Round robin format, so you get several matches per division.",
+   "kids": true,
+   "adults": true,
+   "levels_short": "All belts",
+   "divisions": "Kids, adults and absolute",
+   "levels": "By belt rank.",
+   "prices": [],
+   "price_note": "See the SmoothComp registration page for prices and deadlines.",
+   "deadlines": [],
+   "notes": [
+    "The date is from Grappling Industries' calendar. The venue isn't confirmed here yet, so check the event page."
+   ],
+   "event_url": "https://grapplingindustries.com/events/",
+   "register_url": "https://grapplingindustries.smoothcomp.com/en/event/36226",
+   "register_label": "SmoothComp"
+  },
+  {
+   "org": "Grappling Industries",
+   "org_full": "Grappling Industries",
+   "org_url": "https://grapplingindustries.com",
+   "name": "Grappling Industries San Diego",
+   "start": "2027-11-14",
+   "end": "2027-11-14",
+   "city": "San Marcos, CA",
+   "venue": "",
+   "address": "",
+   "street": "",
+   "locality": "San Marcos",
+   "style": [
+    "Gi",
+    "NoGi"
+   ],
+   "style_note": "Round robin format, so you get several matches per division.",
+   "kids": true,
+   "adults": true,
+   "levels_short": "All belts",
+   "divisions": "Kids, adults and absolute",
+   "levels": "By belt rank.",
+   "prices": [],
+   "price_note": "See the SmoothComp registration page for prices and deadlines.",
+   "deadlines": [],
+   "notes": [
+    "The date is from Grappling Industries' calendar. The venue isn't confirmed here yet, so check the event page."
+   ],
+   "event_url": "https://grapplingindustries.com/events/",
+   "register_url": "https://grapplingindustries.smoothcomp.com/en/event/36231",
+   "register_label": "SmoothComp"
   }
  ]
 }

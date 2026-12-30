@@ -804,7 +804,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
 .feature-body { padding: 18px 18px 20px; gap: 12px; }
 .feature-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
 .feature-body { container-type: inline-size; }
-.feature-title { font-size: clamp(14px, 4.1vw, 26px); font-size: clamp(14px, 5.8cqi, 28px); line-height: 1.05; margin-top: 6px; white-space: nowrap; }
+.feature-title { font-size: clamp(18px, 4.1vw, 26px); font-size: clamp(18px, 5.8cqi, 28px); line-height: 1.05; margin-top: 6px; }
 .feature .price-tag { gap: 8px; }
 .feature .price-tag .display { font-family: var(--font-condensed); font-weight: 400; font-size: 44px; line-height: 1; }
 .feature .price-tag small { font-size: 12px; }
@@ -928,6 +928,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#programs">Programs</a>
+      <a href="/beginners-course/">Beginners</a>
       <a href="#schedule">Schedule</a>
       <a href="#pricing">Pricing</a>
       <a href="#kids">Kids</a>
@@ -964,6 +965,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
     <li><a href="https://eldojo.ossdojo.com/member" target="_blank" rel="noopener">Member account <span>→</span></a></li>
     <li><a href="https://apps.apple.com/app/id6845961185" target="_blank" rel="noopener">Get the iPhone app <span>→</span></a></li>
     <li><a href="#programs">Programs <span>→</span></a></li>
+    <li><a href="/beginners-course/">Beginners course <span>→</span></a></li>
     <li><a href="#schedule">Schedule <span>→</span></a></li>
     <li><a href="#pricing">Pricing <span>→</span></a></li>
     <li><a href="#kids">Kids <span>→</span></a></li>
@@ -1013,6 +1015,34 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
         <span class="nc-label" data-nc-label>Next Class</span>
         <div class="nc-row"><span class="nc-name" data-nc-name>Loading classes</span><span class="nc-sub" data-nc-sub></span></div>
         <span class="nc-time" data-nc-time>&nbsp;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="beginners">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="feature-photo"><img src="photos/beginners-tall.webp" width="900" height="1200" alt="Two adults drilling jiu jitsu at Costa Mesa Jiu Jitsu" loading="lazy" decoding="async"></div>
+      <div class="feature-body">
+        <div class="feature-top">
+          <div>
+            <div class="price-tag"><span class="display">$199</span><small>$399 value, gi included</small></div>
+            <h2 class="display feature-title">4-Week Adult Beginners Course</h2>
+          </div>
+        </div>
+        <p>For adults who have never trained before. Mondays and Wednesdays at 6:15 PM, 8 classes over 4 weeks, taught by Professor Tony. First session starts Monday, January 11, 2027.</p>
+        <ul class="checks checks-2">
+          <li>Zero experience expected</li>
+          <li>Your uniform (gi) is included</li>
+          <li>Register by Wednesday, January 6</li>
+          <li>A new course starts every 4 weeks</li>
+        </ul>
+        <div class="feature-actions">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/3cIbJ09kZ78TbsJawM3Nm2o" target="_blank" rel="noopener">Register</a>
+          <a class="btn btn-ghost btn-sm" href="/beginners-course/">Course details</a>
+          <span class="form-fine">2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1569,7 +1599,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
       <p>Get our member app, OSS Dojo. iPhone now, Android coming soon.</p>
     </div>
     <div class="footer-links">
-      <a href="https://eldojo.ossdojo.com/member" target="_blank" rel="noopener">Member account</a><a href="/free-trial/">Free trial</a><a href="/waiver/">Waiver</a><a href="/pricing/">Pricing</a><a href="/private-lessons/">Private lessons</a><a href="/upcoming-tournaments/">Tournaments</a><a href="/timer/">Round timer</a><a href="#schedule">Schedule</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="/terms-of-service/">SMS terms</a><a href="/privacy-policy/">Privacy</a>
+      <a href="https://eldojo.ossdojo.com/member" target="_blank" rel="noopener">Member account</a><a href="/free-trial/">Free trial</a><a href="/beginners-course/">Beginners course</a><a href="/waiver/">Waiver</a><a href="/pricing/">Pricing</a><a href="/private-lessons/">Private lessons</a><a href="/upcoming-tournaments/">Tournaments</a><a href="/timer/">Round timer</a><a href="#schedule">Schedule</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="/terms-of-service/">SMS terms</a><a href="/privacy-policy/">Privacy</a>
     </div>
     <p>© <span id="year">2026</span> Costa Mesa Jiu Jitsu. 2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627.</p>
   </div>
@@ -1844,7 +1874,7 @@ html[data-mode="light"] .faq-band { --scrim: rgba(245,245,246,0.86); }
   });
 
   // Active nav dot
-  var navLinks = $$('.nav a'), secs = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+  var navLinks = $$('.nav a'), secs = navLinks.map(function (a) { var h = a.getAttribute('href') || ''; return h.charAt(0) === '#' ? $(h) : null; });
   if ('IntersectionObserver' in window) {
     var nio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) navLinks.forEach(function (a, i) { a.classList.toggle('active', secs[i] === en.target); }); });

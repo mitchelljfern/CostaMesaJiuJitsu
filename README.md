@@ -76,7 +76,7 @@ AGENTS.md                the rulebook for AI tools and editors
 **Do not edit these by hand (the build writes them):**
 
 ```
-free-trial/  kids-jiu-jitsu/  pricing/  private-lessons/  brady-fink/
+free-trial/  beginners-course/  kids-jiu-jitsu/  pricing/  private-lessons/  brady-fink/
 upcoming-tournaments/  privacy-policy/  terms-of-service/  waiver/
 assets/site.css  assets/pages.js
 _redirects  sitemap.xml  robots.txt  404.html  llms.txt

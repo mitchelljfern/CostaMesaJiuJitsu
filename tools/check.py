@@ -49,7 +49,7 @@ if stale and not before.strip():
 elif stale:
     notes.append('Rebuilt from your edits (commit these along with your change): ' + ', '.join(stale))
 
-pages = [p for p in ('index.html', 'free-trial/index.html', 'kids-jiu-jitsu/index.html', 'pricing/index.html',
+pages = [p for p in ('index.html', 'free-trial/index.html', 'beginners-course/index.html', 'kids-jiu-jitsu/index.html', 'pricing/index.html',
                      'private-lessons/index.html', 'brady-fink/index.html', 'jiu-jitsu-newport-beach/index.html',
                      'jiu-jitsu-santa-ana/index.html', 'jiu-jitsu-irvine/index.html', 'upcoming-tournaments/index.html',
                      'privacy-policy/index.html', 'terms-of-service/index.html', 'waiver/index.html', '404.html')

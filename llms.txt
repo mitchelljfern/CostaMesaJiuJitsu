@@ -4,7 +4,8 @@
 
 ## Key facts
 - Location: 2428 Newport Blvd, Unit 7, Costa Mesa, California 92627. About 3 miles from South Coast Plaza, 4 miles from the Newport Pier, 6 miles from UC Irvine and 7 1/2 miles from Downtown Santa Ana.
-- Programs: Little Ninjas (ages 4 to 6), Youth Jiu Jitsu (ages 7 to 12), adult Gi and NoGi Jiu Jitsu, free Open Mat on Saturdays
+- Programs: Little Ninjas (ages 4 to 6), Youth Jiu Jitsu (ages 7 to 12), adult Gi and NoGi Jiu Jitsu, 4-Week Adult Beginners Course, free Open Mat on Saturdays
+- 4-Week Adult Beginners Course: for adults who have never trained before. $199 ($399 value), and your uniform (gi) is included. Mondays and Wednesdays at 6:15 PM, 8 classes over 4 weeks, taught by Professor Tony. First session starts Monday, January 11, 2027. Register by Wednesday, January 6 so we can order your gi. A new course starts every 4 weeks. Register at https://buy.stripe.com/3cIbJ09kZ78TbsJawM3Nm2o
 - Head coach: Tony Misitano, Brazilian Jiu Jitsu black belt. Black belt coaching every class.
 - Free trial: a free 3-day pass for kids and adults. The 3 days start the day you sign up.
 - Private lessons: 1 to 4 people per lesson, groups split the cost. Parent and kid lessons and family lessons are popular.
@@ -22,6 +23,7 @@
 ## Pages
 - [Home](https://costamesajiujitsu.com/): programs, schedule, pricing, coaches, FAQ, contact
 - [Free 3-day pass](https://costamesajiujitsu.com/free-trial/): get a free 3-day pass
+- [4-Week Adult Beginners Course](https://costamesajiujitsu.com/beginners-course/): 8 classes over 4 weeks for adults who have never trained, $199 with a gi included
 - [Kids and youth jiu jitsu](https://costamesajiujitsu.com/kids-jiu-jitsu/): Little Ninjas and Youth classes, ages 4 to 12
 - [Pricing](https://costamesajiujitsu.com/pricing/): memberships
 - [Private lessons](https://costamesajiujitsu.com/private-lessons/): private lessons for 1 to 4 people with a black belt coach; groups split the cost (parent and kid, family, or training partners)

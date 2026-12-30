@@ -2,7 +2,7 @@
 """Builds the Costa Mesa Jiu Jitsu landing pages from shared parts.
 
 Usage: python3 tools/build.py        (run from anywhere; no arguments needed)
-Writes: assets/site.css, assets/pages.js, the landing pages, terms-of-service,
+Writes: assets/site.css, assets/pages.js, the landing pages (including /beginners-course/), terms-of-service,
 privacy-policy (from tools/legal-*.html), _redirects, sitemap.xml, robots.txt.
 """
 import html, json, os, re, sys
@@ -18,6 +18,7 @@ BOOK = 'https://eldojo.ossdojo.com/member'
 STRIPE_KIDS = 'https://buy.stripe.com/14A8wO9kZ0Kv40heN23Nm1X'   # Unlimited Kids checkout (same link as the Kids card in index.html)   # El Dojo member portal: booking, memberships, payments
 STRIPE_KIDS_12 = 'https://buy.stripe.com/28E7sKap3al5aoFbAQ3Nm20'  # Kids, 12 months paid in full
 STRIPE_KIDS_M2M = 'https://buy.stripe.com/4gM3cuap33WH54lcEU3Nm26'  # Kids, month-to-month (same link as the Kids card in index.html)
+STRIPE_BEGINNERS = 'https://buy.stripe.com/3cIbJ09kZ78TbsJawM3Nm2o'  # 4-Week Adult Beginners Course
 
 index = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
 
@@ -50,6 +51,7 @@ css += '''
 }
 @media (max-width: 899px) {
   .page-hero-copy { justify-items: center; text-align: center; }
+  .page-hero-copy .kicker { justify-content: center; }
   .page-hero-copy .lead { margin-inline: auto; }
   .page-hero-copy .hero-actions { justify-self: stretch; justify-content: center; }
   .page-hero-copy .checks { text-align: left; }
@@ -245,7 +247,7 @@ account_btn = grab('<a class="icon-btn account-btn"', '</a>')
 header_app = grab('<a class="app-badge header-app"', '</a>')
 cta_svgs = re.findall(r'<a class="tab[^"]*" href="[^"]+">(<svg.*?</svg>)', grab('<nav class="cta-bar"', '</nav>'), re.S)
 
-NAV = [('Programs', '/#programs'), ('Schedule', '/#schedule'),
+NAV = [('Programs', '/#programs'), ('Beginners', '/beginners-course/'), ('Schedule', '/#schedule'),
        ('Pricing', '/pricing/'), ('Kids', '/kids-jiu-jitsu/'), ('FAQ', '/#faq'), ('Contact', '/#contact')]
 
 QUICK_TABS = [('tab tab-primary', '/free-trial/', '3 days free'), ('tab', '/#schedule', 'Schedule'),
@@ -292,6 +294,7 @@ def header(active):
     <li><a href="https://apps.apple.com/app/id6845961185" target="_blank" rel="noopener">Get the iPhone app <span>→</span></a></li>
     <li><a href="/">Home <span>→</span></a></li>
     <li><a href="/#programs">Programs <span>→</span></a></li>
+    <li><a href="/beginners-course/">Beginners course <span>→</span></a></li>
     <li><a href="/#schedule">Schedule <span>→</span></a></li>
     <li><a href="/pricing/">Pricing <span>→</span></a></li>
     <li><a href="/kids-jiu-jitsu/">Kids jiu jitsu <span>→</span></a></li>
@@ -310,7 +313,7 @@ def header(active):
 </div>
 '''
 
-FOOTER_LINKS = [('Member account', 'https://eldojo.ossdojo.com/member'), ('Home', '/'), ('Free trial', '/free-trial/'), ('Waiver', '/waiver/'), ('Pricing', '/pricing/'),
+FOOTER_LINKS = [('Member account', 'https://eldojo.ossdojo.com/member'), ('Home', '/'), ('Free trial', '/free-trial/'), ('Beginners course', '/beginners-course/'), ('Waiver', '/waiver/'), ('Pricing', '/pricing/'),
                 ('Kids jiu jitsu', '/kids-jiu-jitsu/'), ('Private lessons', '/private-lessons/'), ('Tournaments', '/upcoming-tournaments/'), ('Round timer', '/timer/'), ('Schedule', '/#schedule'),
                 ('FAQ', '/#faq'), ('SMS terms', '/terms-of-service/'), ('Privacy', '/privacy-policy/')]
 
@@ -1015,6 +1018,105 @@ w('waiver/terms/' + WAIVER_VERSION + '.html',
   '<title>Costa Mesa Jiu Jitsu waiver, version ' + WAIVER_VERSION + '</title></head>\n<body>\n<!--TERMS-->\n'
   + terms_frozen.strip() + '\n<!--/TERMS-->\n</body></html>\n')
 
+# ================================================================ /beginners-course/
+bc_faq = [
+    ("Who is this course for?", "Adults who have never trained before. If you have never stepped on a jiu jitsu mat, this course is built for you."),
+    ("Do I need any experience?", "No. Everyone in the course is starting from zero. Professor Tony teaches the basics step by step."),
+    ("What is included?", "Eight classes over 4 weeks, plus your uniform (gi). The course is $199, a $399 value."),
+    ("When does it meet?", "Mondays and Wednesdays at 6:15 PM. The first session is Monday, January 11, 2027."),
+    ("When should I register?", "Register by Wednesday, January 6 so we can order your gi."),
+    ("Will there be another course after this one?", "Yes. A new course starts every 4 weeks."),
+    ("What should I wear?", "Your gi is included with the course. Bring a water bottle."),
+    ("Can I try a class for free instead?", "Yes. The free 3-day pass is still available for regular classes. <a href=\"/free-trial/\">Get a free 3-day pass</a>."),
+    ("Where is the gym?", "2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627."),
+]
+bc_body = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-copy">
+      {crumbs('Beginners course')}
+      <p class="kicker">Starts January 11, 2027</p>
+      <h1 class="display h1">4-Week Adult <em>Beginners</em> Course</h1>
+      <div class="price-tag"><span class="display">$199</span><small>$399 value, gi included</small></div>
+      <p class="lead">For adults who have never trained before. Eight classes over 4 weeks of American Jiu Jitsu, taught by Professor Tony.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{STRIPE_BEGINNERS}" target="_blank" rel="noopener">Register</a>
+        <a class="btn btn-outline" href="#faq">Read the FAQ</a>
+      </div>
+      <p class="kicker">Gi included<span class="tiny-star" aria-hidden="true"></span>Mon and Wed, 6:15 PM</p>
+    </div>
+    <div class="page-hero-media"><img src="/photos/beginners-tall.webp" width="900" height="1200" alt="Two adults drilling jiu jitsu at Costa Mesa Jiu Jitsu" fetchpriority="high" decoding="async"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cards3">
+      <div class="info-card reveal"><span class="num">01</span><h3>Start from zero</h3><p>This course is for adults who have never trained before. You learn the basics with other first-timers.</p></div>
+      <div class="info-card reveal"><span class="num">02</span><h3>Gi included</h3><p>$199 covers 8 classes and your uniform. That is a $399 value. Register by Wednesday, January 6 so we can order your gi.</p></div>
+      <div class="info-card reveal"><span class="num">03</span><h3>Professor Tony</h3><p>Mondays and Wednesdays at 6:15 PM, 8 classes over 4 weeks. A new course starts every 4 weeks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="split2">
+      <div class="panel reveal">
+        <p class="kicker">What to expect</p>
+        <h2 class="display h3">A clear first month on the mats</h2>
+        {checks(["Friendly coaching from day one", "Safety first: tapping, posture and control", "The basic positions, taught in order", "Partner drilling at a beginner pace", "A small group of adults who are also new"])}
+      </div>
+      <div class="panel reveal">
+        <p class="kicker">Schedule and place</p>
+        <h2 class="display h3">When, where and how to join</h2>
+        <div class="times">
+          <div><b>Monday</b><span>6:15 PM</span></div>
+          <div><b>Wednesday</b><span>6:15 PM</span></div>
+        </div>
+        <p>8 classes over 4 weeks at 2428 Newport Blvd, Unit 7, Costa Mesa, CA 92627. First session starts Monday, January 11, 2027. Register by Wednesday, January 6 so we can order your gi.</p>
+        <a class="btn btn-primary" href="{STRIPE_BEGINNERS}" target="_blank" rel="noopener">Register</a>
+        <p class="form-fine">Questions? Call or text <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark mat-band faq-band" id="faq">
+  {mat_bg}
+  <div class="wrap">
+    <div class="section-head center"><h2 class="display h2">Good to know</h2></div>
+{faq_html(bc_faq)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cta-band">
+    <p class="kicker">$199<span class="tiny-star" aria-hidden="true"></span>Gi included<span class="tiny-star" aria-hidden="true"></span>Starts January 11, 2027</p>
+    <h2 class="display h2">Ready to start from zero?</h2>
+    <p class="lead" style="margin-inline:auto">Register by Wednesday, January 6 so we can order your gi. A new course starts every 4 weeks.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{STRIPE_BEGINNERS}" target="_blank" rel="noopener">Register</a>
+      <a class="btn btn-outline" href="/free-trial/">Try 3 days free instead</a>
+    </div>
+  </div>
+</section>'''
+w('beginners-course/index.html', page(
+    '4-Week Adult Beginners Course in Costa Mesa | BJJ, Gi Included',
+    '4-week adult beginners BJJ course in Costa Mesa for people who have never trained. $199 ($399 value) with a gi included. Mondays and Wednesdays at 6:15 PM. First session January 11, 2027.',
+    '/beginners-course/', bc_body, active_nav='/beginners-course/',
+    og_title='4-Week Adult Beginners Course | Costa Mesa Jiu Jitsu',
+    og_desc='Start Brazilian Jiu Jitsu from zero. 8 classes over 4 weeks, $199 with a gi included. Mondays and Wednesdays at 6:15 PM in Costa Mesa.',
+    ld=[ORG, crumbs_ld('Beginners course', '/beginners-course/'), faq_ld(bc_faq),
+        {"@type": "Course", "name": "4-Week Adult Beginners Course",
+         "description": "A 4-week American Jiu Jitsu course for adults who have never trained before. 8 classes, gi included.",
+         "provider": {"@id": SITE + "/#gym"},
+         "offers": {"@type": "Offer", "price": "199", "priceCurrency": "USD", "url": STRIPE_BEGINNERS,
+                    "availability": "https://schema.org/InStock"},
+         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite",
+                               "startDate": "2027-01-11", "endDate": "2027-02-03",
+                               "location": {"@id": SITE + "/#gym"},
+                               "instructor": {"@type": "Person", "name": "Tony Misitano"}}}]))
+
 # ================================================================ legal pages
 # Wording lives in tools/legal-privacy.html and tools/legal-sms-terms.html. It matches the El Dojo member
 # portal (eldojo.ossdojo.com/privacy and /sms-terms) and is what the phone carriers review for the texting
@@ -1046,8 +1148,8 @@ redirects = '''# Costa Mesa Jiu Jitsu redirects (Netlify)
 /author/coach-brady      /brady-fink/              301
 /beginners               /free-trial/              301
 /beginner                /free-trial/              301
-/beginners-classes       /free-trial/              301
-/beginners-classes/*     /free-trial/              301
+/beginners-classes       /beginners-course/        301
+/beginners-classes/*     /beginners-course/        301
 /free-class              /free-trial/              301
 /privates                /private-lessons/         301
 /memberships             /pricing/                 301
@@ -1120,7 +1222,7 @@ w('404.html', '''<!doctype html>
 </html>
 ''')
 
-urls = [('/', '1.0', 'weekly'), ('/free-trial/', '0.9', 'monthly'), ('/kids-jiu-jitsu/', '0.9', 'monthly'),
+urls = [('/', '1.0', 'weekly'), ('/free-trial/', '0.9', 'monthly'), ('/beginners-course/', '0.9', 'monthly'), ('/kids-jiu-jitsu/', '0.9', 'monthly'),
         ('/pricing/', '0.8', 'monthly'), ('/private-lessons/', '0.8', 'monthly'), ('/brady-fink/', '0.6', 'yearly'), ('/jiu-jitsu-newport-beach/', '0.7', 'monthly'), ('/jiu-jitsu-santa-ana/', '0.7', 'monthly'), ('/jiu-jitsu-irvine/', '0.7', 'monthly'), ('/upcoming-tournaments/', '0.7', 'weekly'), ('/timer/', '0.5', 'monthly'),
         ('/privacy-policy/', '0.2', 'yearly'), ('/terms-of-service/', '0.2', 'yearly')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
